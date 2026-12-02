@@ -21,8 +21,8 @@ whichever implementation ran first. **No x86 hardware was measured.**
 | CPUID DE/PSE | Not advertised (policy, not a bug) | FEX 2611 advertises them |
 | 32-bit vs 64-bit CPU | 32-bit sees "Virtual CPU", no AVX; 64-bit sees "AuthenticAMD" with AVX2 | — |
 | Inline-hooking `d3d11`/`dxgi` exports from **x64** | **Works and restores.** Exports are ARM64X fast-forward stubs that jump into ARM64EC code in the same DLL | Works under FEX |
-| Self-modifying code, rewrite of the very next instruction | **64-bit runs the OLD code; 32-bit runs the new** (three runs). The SDM requires the new | — |
-| x86 store ordering (message-passing litmus test; plain, SSE, x87, string stores) | **0 violations** in 2,097,152 per kind, 32- and 64-bit | — |
+| Self-modifying code, rewrite of the very next instruction | **64-bit runs the OLD code; 32-bit runs the new** (three runs). The SDM requires the new | Wine+FEX and Wine+Box64: NEW in every case ([`../COMPARISON.md`](../COMPARISON.md)). The gap is Prism's |
+| x86 store ordering (message-passing litmus test; plain, SSE, x87, string stores) | **0 violations** in 2,097,152 per kind, 32- and 64-bit | Wine+FEX: 0. Wine+Box64: violations in every kind, also with `BOX64_DYNAREC_STRONGMEM=1` and `=3` (`=3` run 64-bit only) ([`../COMPARISON.md`](../COMPARISON.md)) |
 | Hybrid system DLLs | 32-bit `ntdll`/`kernel32`/`kernelbase` are CHPE (hybrid); `user32` plain x86 | — |
 
 ## What each per-program setting changes
