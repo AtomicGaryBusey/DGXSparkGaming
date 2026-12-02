@@ -129,7 +129,22 @@ rd "$FT//game/./OptiScaler.ini"; wr "$INI"
                                  ck 0 "Read as dir//./a.ini, Write as dir/a.ini -> same file, allow" $?
 sleep 1; : >> "$INI"; touch "$INI"
 wr "$INI";                       ck 2 "rewritten on disk after the Read -> block (control)" $?
+bw() { ffg "{\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"sed -i s/x/y/ $1\"}}"; }
+rm -rf "$FT/cache"; mkdir -p "$FT/cache"
+# Under Git Bash $INI is the /tmp or /c/ form, which native Windows Python cannot
+# stat: this is the exact case that was ALLOWED unread on the RTX Spark, 2026-12-01.
+bw "$INI";                       ck 2 "Bash sed -i on an UNREAD foreign file -> block" $?
+rd "$INI"; bw "$INI";            ck 0 "Bash sed -i after a Read of the same file -> allow" $?
+# Simulate native Windows Python on ANY platform: a sitecustomize that makes
+# os.path.isfile always False. The guard must not depend on Python to stat the file.
+mkdir -p "$FT/blindpy"; printf 'import os.path\nos.path.isfile=lambda p: False\n' > "$FT/blindpy/sitecustomize.py"
+rm -rf "$FT/cache"; mkdir -p "$FT/cache"
+printf '%s' "{\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"sed -i s/x/y/ $INI\"}}" \
+  | PYTHONPATH="$FT/blindpy" XDG_CACHE_HOME="$FT/cache" bash guard-foreign-files.sh >/dev/null 2>&1
+ck 2 "Python cannot stat the path (native Windows vs /c/) -> still block" $?
 if command -v cygpath >/dev/null 2>&1; then
+  rm -rf "$FT/cache"; mkdir -p "$FT/cache"
+  bw "$(cygpath -m "$INI")";     ck 2 "Windows: Bash sed -i on unread C:/ form -> block" $?
   rm -rf "$FT/cache"; mkdir -p "$FT/cache"
   W="$(cygpath -w "$INI" | sed 's/\\/\\\\/g')"; M="$(cygpath -m "$INI")"
   rd "$W"; wr "$M";              ck 0 "Windows: Read C:\\..., Write C:/... -> allow" $?

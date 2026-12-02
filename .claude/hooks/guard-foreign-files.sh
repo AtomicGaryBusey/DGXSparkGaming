@@ -119,28 +119,34 @@ fi
 [ -z "$target" ] && exit 0
 
 # Resolve a concrete path when we only matched a basename inside a command.
-# Done in python: shell regex-building around paths with spaces and quotes was
-# silently producing nothing, so every Bash-side write sailed through.
-path="$target"
-if [ ! -f "$path" ]; then
-  path="$(TARGET="$target" CMDLINE="$CMD" "${PY[@]}" -c '
-import os,re,shlex,sys
+# Python SPLITS the command (shell regex-building around paths with spaces and quotes
+# was silently producing nothing, so every Bash-side write sailed through), but it
+# only LISTS candidates. Bash's own `[ -f ]` decides which one exists. On Windows a
+# Bash command names files as /c/Users/..., which Git Bash understands and native
+# Windows Python does not: os.path.isfile('/c/...') is False there, so the old
+# isfile check found nothing and the write was ALLOWED unread (measured on the RTX
+# Spark, 2026-12-01: /c/ form allowed, C:/ form blocked, same file).
+path=""
+if [ -f "$target" ]; then
+  path="$target"
+else
+  while IFS= read -r cand; do
+    [ -n "$cand" ] && [ -f "$cand" ] && { path="$cand"; break; }
+  done < <(TARGET="$target" CMDLINE="$CMD" "${PY[@]}" -c '
+import re,shlex,os
 t=os.environ["TARGET"]; c=os.environ["CMDLINE"]
-cands=[]
-try: cands=[w for w in shlex.split(c) if t in w]
+q="\"'"'"'"
+words=[]
+try: words=[w for w in shlex.split(c) if t in w]
 except Exception: pass
-if not cands: cands=[m for m in re.findall(r"\S+", c) if t in m]
-for w in cands:
-    w=w.strip("\"'"'"'")
-    if os.path.isfile(w): print(w); break
-else:
-    # path may contain spaces and have been split; fall back to a greedy scan
-    i=c.find(t)
-    if i!=-1:
-        for start in range(i,-1,-1):
-            cand=c[start:i+len(t)].strip().strip("\"'"'"'")
-            if os.path.isfile(cand): print(cand); break
-' 2>/dev/null)"
+words+= [m for m in re.findall(r"\S+", c) if t in m]
+for w in words: print(w.strip(q))
+# a path with spaces gets split: also offer every prefix ending at the name
+i=c.find(t)
+if i!=-1:
+    for start in range(i,-1,-1):
+        print(c[start:i+len(t)].strip().strip(q))
+' 2>/dev/null)
 fi
 [ -n "$path" ] && [ -f "$path" ] || exit 0
 

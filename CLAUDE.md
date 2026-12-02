@@ -158,7 +158,7 @@ failure it prevents — because that rationale is the point of this repo. Curren
 ### Enforced by hooks — not by your good intentions (added 2026-09-07)
 
 `.claude/hooks/` now blocks, at the tool call, the things this project keeps doing to
-itself. Registered in `.claude/settings.json`; both are tested by `test-guards.sh` (31 cases, 2026-12-01). Both fail CLOSED when no working Python is found (`find-python.sh` tries `python3`, `python`, `py -3`).
+itself. Registered in `.claude/settings.json`; both are tested by `test-guards.sh` (34 cases on Linux, +4 under Git Bash, 2026-12-01). Both fail CLOSED when no working Python is found (`find-python.sh` tries `python3`, `python`, `py -3`).
 
 - **`guard-bash.sh`** blocks: a game launch wrapped in `timeout`; `pgrep -f` / `pkill -f`;
   a bare `steam -applaunch` outside `game-run.sh`. Every one of those is a documented
@@ -542,7 +542,7 @@ run the tool, then act.**
 | wonder which JIT a title needs | **`tools/pick-runtime.py <exe>`** — `game-run.sh` runs it automatically | The rule is the RENDER API, not the word size. "Box64 for 32-bit" is wrong: Half-Life 2 is 32-bit and maxed at 5120x1440 on FEX via DXVK. What FEX cannot do is 32-bit **OpenGL** (0/320 pixel formats) |
 | test any id Tech 4 title | **`tools/idtech4-prep.sh <appid>`** | The engine prints its whole x87 environment one line before dying, and this log went months without turning the log on |
 | blame a game's launcher | **`tools/make-launcher-shim.sh`** | The engine usually works: Far Cry's Dunia renders fine when the exe is started directly, and Cyberpunk needed a 10 KB shim after ~10 failed hand-offs |
-| edit a guard hook | **`.claude/hooks/test-guards.sh`** | 31 cases, every one a real command, a real false positive, or a real fail-open (the RTX Spark laptop, 2026-12-01). Rule 3 once blocked an `echo` that merely CONTAINED `-applaunch` |
+| edit a guard hook | **`.claude/hooks/test-guards.sh`** | 34 cases (+4 Windows-only under Git Bash), every one a real command, a real false positive, or a real fail-open (the RTX Spark laptop, 2026-12-01). Rule 3 once blocked an `echo` that merely CONTAINED `-applaunch` |
 
 ## Common requests & how to handle them
 
@@ -624,7 +624,7 @@ new tool. It bit here twice in two days, once for `.sh` and once for `.S`.
 | `workflows/` | multi-agent research scripts, re-runnable |
 | `notes/` | their outputs, with provenance headers |
 | `evidence/` | run manifests + engine logs behind published claims |
-| `.claude/hooks/` | the guards, plus `test-guards.sh` (31 cases) |
+| `.claude/hooks/` | the guards, plus `test-guards.sh` (34 cases) |
 | `.claude/skills/log-result/` | the six questions to answer before publishing a claim |
 
 Not in git, on the machine: `~/dgx-gaming-work/runs/` (full Proton logs, GPU telemetry),
