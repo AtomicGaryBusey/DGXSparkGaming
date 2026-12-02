@@ -27,6 +27,19 @@
 # Escape hatch: # HOOK_OVERRIDE: <reason>  in the command.
 set -uo pipefail
 
+# FAIL CLOSED WHEN PYTHON IS BROKEN (2026-12-01)
+#   This hook parses its JSON with Python (chosen by find-python.sh). On the RTX Spark laptop `python3` was the
+#   Microsoft Store placeholder: it prints "Python was not found" and exits 49. Every
+#   parse went to /dev/null, came back empty, and empty meant "allow". So the guard
+#   allowed EVERYTHING, silently: 9 of 20 test cases, every must-block one. A guard
+#   that cannot read its input must block and say why, not wave the call through.
+. "$(dirname "$0")/find-python.sh"
+if [ "${#PY[@]}" -eq 0 ]; then
+  printf 'BLOCKED by %s: no working Python (tried python3, python, py -3), so this guard cannot read the tool call.\n' "$0" >&2
+  printf 'Install a real Python 3 (on Windows: python.org, not the Microsoft Store stub) and retry.\n' >&2
+  exit 2
+fi
+
 STATE="${XDG_CACHE_HOME:-$HOME/.cache}/dgx-guard"; mkdir -p "$STATE" 2>/dev/null
 
 # Files owned by another program. Substring match against absolute paths.
@@ -40,13 +53,13 @@ FOREIGN=(
 )
 
 INPUT="$(cat)"
-read -r EVENT TOOL <<<"$(printf '%s' "$INPUT" | python3 -c 'import json,sys
+read -r EVENT TOOL <<<"$(printf '%s' "$INPUT" | "${PY[@]}" -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     print(d.get("hook_event_name","") or "-", d.get("tool_name","") or "-")
 except Exception: print("- -")' 2>/dev/null)"
 
-payload() { printf '%s' "$INPUT" | python3 -c "
+payload() { printf '%s' "$INPUT" | "${PY[@]}" -c "
 import json,sys
 try: d=json.load(sys.stdin)
 except Exception: sys.exit()
@@ -56,7 +69,27 @@ print((ti.get('command','') or '').replace(chr(10),' '))
 "; }
 FP="$(payload | sed -n 1p)"; CMD="$(payload | sed -n 2p)"
 
-key() { printf '%s' "$1" | sha256sum | cut -c1-40; }
+# The key must name the FILE, not the spelling. It used to hash the raw string, so on
+# Windows (found by the RTX Spark session, 2026-12-01) `C:\x\a.ini`, `C:/x/a.ini` and
+# `/c/x/a.ini` were three different keys. A Read recorded one, a Bash-side write named
+# another, and the guard said "you have not Read it" right after a Read. That is a
+# false block, and a guard that cries wolf gets switched off. Linux had the milder form
+# (`dir//a.ini`, `./a.ini`, a relative path). Windows filesystems are case-insensitive,
+# so fold case there and only there. The lowercase step is load-bearing: `realpath -m`
+# keeps case, so `c:\USERS\...\readme.md` stayed distinct until it (measured on the RTX
+# Spark: uname -s = MINGW64_NT-10.0-28000-ARM64, while uname -m says x86_64 because the
+# bash itself runs under Prism. Branch on uname -s only).
+canon() {
+  local p="$1"
+  case "$(uname -s 2>/dev/null)" in
+    MINGW*|MSYS*|CYGWIN*)
+      p="$(cygpath -u "$p" 2>/dev/null || printf '%s' "$p")"
+      p="$(realpath -m -- "$p" 2>/dev/null || printf '%s' "$p")"
+      printf '%s' "$p" | tr '[:upper:]' '[:lower:]' ;;
+    *) realpath -m -- "$p" 2>/dev/null || printf '%s' "$p" ;;
+  esac
+}
+key() { canon "$1" | sha256sum | cut -c1-40; }
 mt()  { stat -c%Y "$1" 2>/dev/null || echo 0; }
 
 # --- record what we have seen -------------------------------------------------
@@ -90,7 +123,7 @@ fi
 # silently producing nothing, so every Bash-side write sailed through.
 path="$target"
 if [ ! -f "$path" ]; then
-  path="$(TARGET="$target" CMDLINE="$CMD" python3 -c '
+  path="$(TARGET="$target" CMDLINE="$CMD" "${PY[@]}" -c '
 import os,re,shlex,sys
 t=os.environ["TARGET"]; c=os.environ["CMDLINE"]
 cands=[]

@@ -29,15 +29,33 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
+# FAIL CLOSED WHEN PYTHON IS BROKEN (2026-12-01)
+#   This hook parses its JSON with Python (chosen by find-python.sh). On the RTX Spark laptop `python3` was the
+#   Microsoft Store placeholder: it prints "Python was not found" and exits 49. Every
+#   parse went to /dev/null, came back empty, and empty meant "allow". So the guard
+#   allowed EVERYTHING, silently: 9 of 20 test cases, every must-block one. A guard
+#   that cannot read its input must block and say why, not wave the call through.
+. "$(dirname "$0")/find-python.sh"
+if [ "${#PY[@]}" -eq 0 ]; then
+  printf 'BLOCKED by %s: no working Python (tried python3, python, py -3), so this guard cannot read the tool call.\n' "$0" >&2
+  printf 'Install a real Python 3 (on Windows: python.org, not the Microsoft Store stub) and retry.\n' >&2
+  exit 2
+fi
+
 INPUT="$(cat)"
-CMD="$(printf '%s' "$INPUT" | python3 -c 'import json,sys
+CMD="$(printf '%s' "$INPUT" | "${PY[@]}" -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     print(d.get("tool_input",{}).get("command","") if d.get("tool_name")=="Bash" else "")
 except Exception: print("")' 2>/dev/null)"
 [ -z "$CMD" ] && exit 0
 
-RULE="$(printf '%s' "$CMD" | python3 "$HERE/guard-bash-match.py" 2>/dev/null)"
+RULE="$(printf '%s' "$CMD" | "${PY[@]}" "$HERE/guard-bash-match.py" 2>/dev/null)"
+rc=$?
+if [ "$rc" -ne 0 ]; then
+  printf 'BLOCKED by .claude/hooks/guard-bash.sh: guard-bash-match.py failed (exit %s), so no verdict.\n' "$rc" >&2
+  exit 2
+fi
 [ -z "$RULE" ] && exit 0
 
 block() {
