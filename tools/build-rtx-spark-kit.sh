@@ -41,6 +41,11 @@ CC32="$BIN/i686-w64-mingw32-gcc-win32"
 CC64="$BIN/x86_64-w64-mingw32-gcc-win32"
 [ -x "$CC32" ] || { echo "!! no i686 mingw: MINGW_ARCH=i686 tools/setup-mingw.sh"; exit 2; }
 [ -x "$CC64" ] || { echo "!! no x86-64 mingw: tools/setup-mingw.sh"; exit 2; }
+# Every precondition is checked BEFORE the old kit is wiped: a failed run must leave the
+# previous kit intact, not half of a new one (it did, once, on 2026-12-01).
+WOAT="$HERE/Windows-on-ARM-Tools"
+[ -f "$WOAT/probes/arm64x-export-hook.c" ] || {
+  echo "!! $WOAT is not checked out -- run: git submodule update --init" >&2; exit 2; }
 
 rm -rf "$OUT"; mkdir -p "$OUT/src"
 fail=0
@@ -77,7 +82,20 @@ build fmt64.exe        "$CC64" -O1 -o "$OUT/fmt64.exe"   "$HERE/probes/wgl/wgl-f
 build x87ctx32.exe     "$CC32" -O0 -o "$OUT/x87ctx32.exe" "$HERE/fex-tests/x87-wine-context32.c"
 build namedobj32.exe   "$CC32" -O1 -o "$OUT/namedobj32.exe" "$HERE/probes/namedobj/namedobj32.c"
 build hook64.exe       "$CC64" -O0 -o "$OUT/hook64.exe" "$HERE/fex-tests/hook-inline-patch.c"
-build arm64x-hook64.exe "$CC64" -O0 -o "$OUT/arm64x-hook64.exe" "$HERE/win/arm64x-export-hook.c"
+
+# Windows-on-ARM-Tools (submodule since 2026-12-01, owned by the RTX Spark session) holds
+# the Prism-specific probes. Build them from the PINNED source, so a kit's binaries match a
+# tagged release rather than whatever was compiled by hand. (Its presence is checked at the
+# top: a kit that silently lacks these looks complete and is not.)
+echo "=== Windows-on-ARM-Tools probes ($(git -C "$WOAT" describe --tags --always 2>/dev/null)) ==="
+build arm64x-hook64.exe     "$CC64" -O0 -o "$OUT/arm64x-hook64.exe"     "$WOAT/probes/arm64x-export-hook.c"
+# i686 needs -msse2: the MOVUPS store kind clobbers xmm0, which plain i686 lacks.
+build prism-memorder32.exe  "$CC32" -O2 -msse2 -o "$OUT/prism-memorder32.exe" "$WOAT/probes/prism-memorder.c"
+build prism-memorder64.exe  "$CC64" -O2 -o "$OUT/prism-memorder64.exe" "$WOAT/probes/prism-memorder.c"
+build prism-smc32.exe       "$CC32" -O1 -o "$OUT/prism-smc32.exe"      "$WOAT/probes/prism-smc.c"
+build prism-smc64.exe       "$CC64" -O1 -o "$OUT/prism-smc64.exe"      "$WOAT/probes/prism-smc.c"
+build prism-env32.exe       "$CC32" -O1 -o "$OUT/prism-env32.exe"      "$WOAT/probes/prism-env.c" -lpsapi
+build prism-env64.exe       "$CC64" -O1 -o "$OUT/prism-env64.exe"      "$WOAT/probes/prism-env.c" -lpsapi
 
 cat > "$OUT/README-KIT.txt" <<'TXT'
 RTX Spark day-one probe kit, built by tools/build-rtx-spark-kit.sh in the DGXSparkGaming repo.
@@ -119,6 +137,11 @@ never from whichever runtime ran first. No game, GPU or install is involved.
    qemu-i386 pass x87prec and Box64 computes in doubles. In x87sw, PUC1 is unconfirmed on silicon.
 
 8. fmt32.exe -v / fmt64.exe -v: lists every REFUSED pixel format with its descriptor flags.
+
+9. prism-memorder32/64, prism-smc32/64, prism-env32/64 (from Windows-on-ARM-Tools, at the
+   pinned tag): memory ordering, self-modifying code and the CPU/CHPE environment, the probes
+   for the Prism settings the x87 and CPUID probes cannot see. Set flags with that repo's
+   prism-flags/Set-PrismFlags.ps1; Measure-PrismFlagEffects.ps1 runs the full flag matrix.
 
 Bring every output back to the repo verbatim. The probes' own source headers explain how to read them.
 TXT
