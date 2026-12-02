@@ -43,14 +43,14 @@ if [ "${#PY[@]}" -eq 0 ]; then
 fi
 
 INPUT="$(cat)"
-CMD="$(printf '%s' "$INPUT" | "${PY[@]}" -c 'import json,sys
+CMD="$(printf '%s' "$INPUT" | pyrun -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     print(d.get("tool_input",{}).get("command","") if d.get("tool_name")=="Bash" else "")
 except Exception: print("")' 2>/dev/null)"
 [ -z "$CMD" ] && exit 0
 
-RULE="$(printf '%s' "$CMD" | "${PY[@]}" "$HERE/guard-bash-match.py" 2>/dev/null)"
+RULE="$(printf '%s' "$CMD" | pyrun "$HERE/guard-bash-match.py" 2>/dev/null)"
 rc=$?
 if [ "$rc" -ne 0 ]; then
   printf 'BLOCKED by .claude/hooks/guard-bash.sh: guard-bash-match.py failed (exit %s), so no verdict.\n' "$rc" >&2

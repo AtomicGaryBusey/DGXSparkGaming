@@ -53,13 +53,13 @@ FOREIGN=(
 )
 
 INPUT="$(cat)"
-read -r EVENT TOOL <<<"$(printf '%s' "$INPUT" | "${PY[@]}" -c 'import json,sys
+read -r EVENT TOOL <<<"$(printf '%s' "$INPUT" | pyrun -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     print(d.get("hook_event_name","") or "-", d.get("tool_name","") or "-")
 except Exception: print("- -")' 2>/dev/null)"
 
-payload() { printf '%s' "$INPUT" | "${PY[@]}" -c "
+payload() { printf '%s' "$INPUT" | pyrun -c "
 import json,sys
 try: d=json.load(sys.stdin)
 except Exception: sys.exit()
@@ -132,7 +132,7 @@ if [ -f "$target" ]; then
 else
   while IFS= read -r cand; do
     [ -n "$cand" ] && [ -f "$cand" ] && { path="$cand"; break; }
-  done < <(TARGET="$target" CMDLINE="$CMD" "${PY[@]}" -c '
+  done < <(TARGET="$target" CMDLINE="$CMD" pyrun -c '
 import re,shlex,os
 t=os.environ["TARGET"]; c=os.environ["CMDLINE"]
 q="\"'"'"'"

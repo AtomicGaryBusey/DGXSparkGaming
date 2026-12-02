@@ -19,3 +19,11 @@ for _cand in "python3" "python" "py -3"; do
   fi
 done
 unset _cand
+
+# pyrun: run the chosen Python with its stdout stripped of \r. Native Windows Python
+# writes text-mode stdout as CRLF, and every consumer here reads that output with
+# `read`, `$(...)` or `sed`, all of which keep the \r. Measured on the RTX Spark,
+# 2026-12-01: `[ -f "/c/.../OptiScaler.ini\r" ]` was false, so an unread foreign file
+# was writable. Stripping once, here, covers every caller, including ones nobody has
+# audited. Under `set -o pipefail` Python's own exit status still comes through.
+pyrun() { "${PY[@]}" "$@" | tr -d '\r'; }

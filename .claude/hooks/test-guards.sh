@@ -28,7 +28,7 @@ fi
 # want = the rule id expected on stdout, or "" for "must be allowed"
 check() {
   local want="$1" desc="$2" cmd="$3" got
-  got=$(printf '%s' "$cmd" | "${PY[@]}" guard-bash-match.py 2>/dev/null)
+  got=$(printf '%s' "$cmd" | pyrun guard-bash-match.py 2>/dev/null)
   if [ "$got" = "$want" ]; then
     pass=$((pass+1))
   else
@@ -159,3 +159,17 @@ echo
 echo "pass=$pass fail=$fail"
 [ "$fail" -eq 0 ] || exit 1
 echo "all guard cases pass"
+
+# The WHOLE suite again, with Python's stdout forced to CRLF -- what native Windows
+# Python does. On 2026-12-01 a trailing \r made `[ -f "<path>\r" ]` false, so the
+# guard allowed a write to an unread foreign file; Linux could not see it. This
+# makes every case here fail the way Windows would if any consumer keeps the \r.
+if [ -z "${GUARD_CRLF:-}" ]; then
+  echo
+  echo "== whole suite again with CRLF Python stdout (native-Windows simulation) =="
+  CR="$(mktemp -d)"
+  printf 'import sys\nsys.stdout.reconfigure(newline="\\r\\n")\n' > "$CR/sitecustomize.py"
+  GUARD_CRLF=1 PYTHONPATH="$CR" bash "$0"; rc=$?
+  rm -rf "$CR"
+  exit $rc
+fi
