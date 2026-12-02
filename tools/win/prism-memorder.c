@@ -32,7 +32,9 @@
  *   non-zero, not one count against another.
  *
  * BUILD (no .data-sensitive code here; ordinary C):
- *   i686-w64-mingw32-gcc-win32   -O2 -o prism-memorder32.exe prism-memorder.c
+ *   i686-w64-mingw32-gcc-win32   -O2 -msse2 -o prism-memorder32.exe prism-memorder.c
+ *   (-msse2 is required: i686 mingw defaults to no SSE, and the MOVUPS kind clobbers xmm0. It
+ *   leaves -mfpmath=387, so the x87 kind is unaffected. Measured on the ZGX build, 2026-12-01.)
  *   x86_64-w64-mingw32-gcc-win32 -O2 -o prism-memorder64.exe prism-memorder.c
  *   -O2 is deliberate. The stores and loads are fenced against COMPILER reordering only
  *   (asm volatile "" ::: "memory"), never with mfence/lock, which would hide the very thing
