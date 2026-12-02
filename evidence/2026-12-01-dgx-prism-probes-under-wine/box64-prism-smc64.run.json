@@ -1,0 +1,10 @@
+{
+ "runtime_requested": "box64",
+ "exe": "prism-smc64.exe",
+ "rc": 0,
+ "seconds": 7.9,
+ "runtime_actual": [
+  "/usr/local/bin/box64"
+ ],
+ "box_banner_lines": 10
+}

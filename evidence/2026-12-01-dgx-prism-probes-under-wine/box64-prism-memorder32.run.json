@@ -1,0 +1,8 @@
+{
+ "runtime_requested": "box64",
+ "exe": "prism-memorder32.exe",
+ "rc": 1,
+ "seconds": 1.4,
+ "runtime_actual": [],
+ "box_banner_lines": 2
+}

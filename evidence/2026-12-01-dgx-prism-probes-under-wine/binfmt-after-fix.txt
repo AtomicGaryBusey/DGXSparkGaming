@@ -1,0 +1,7 @@
+binfmt_misc entries that match an x86 ELF:
+  32-bit  box32            /usr/local/bin/box64
+  64-bit  box64            /usr/local/bin/box64
+MEASURED: a 32-bit x86 ELF run by path is executed by: /usr/local/bin/box64
+MEASURED: a 64-bit x86 ELF run by path is executed by: /usr/local/bin/box64
+  FEX is never reached through binfmt here: use FEXBash / FEX explicitly.
+  Box64 is only certain when invoked explicitly: box64 <elf>.

@@ -1,0 +1,15 @@
+bits=32
+GetSystemInfo.cpus=20 arch=0
+GetNativeSystemInfo.cpus=20 arch=9
+GetActiveProcessorCount=20
+affinity.process.cpus=20 affinity.system.cpus=20
+threads.landed.distinct_cpus=20 (of 40 threads)
+threads.landed=several cpus
+IsWow64Process2.process=0x014c native=0x8664
+GetMachineTypeAttributes.I386=unavailable
+GetMachineTypeAttributes.AMD64=unavailable
+GetMachineTypeAttributes.ARM64=unavailable
+module.ntdll=C:\windows\system32\ntdll.dll machine=0x014c chpe=no load config
+module.kernel32=C:\windows\system32\kernel32.dll machine=0x014c chpe=no load config
+module.kernelbase=C:\windows\system32\kernelbase.dll machine=0x014c chpe=no load config
+module.user32=C:\windows\system32\user32.dll machine=0x014c chpe=no load config

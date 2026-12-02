@@ -30,9 +30,9 @@ the answer, where one does.
 | `CREATE_NEW` on an existing file, 32-bit (`namedobj32`) | `ERROR_FILE_EXISTS` (80) | 80 | **998 `ERROR_NOACCESS`**, stock and patchedᵉ | n/a (needs Win32) | 80 | — |
 | 32-bit OpenGL: `SetPixelFormat` succeeds (`fmt32`) | succeeds | **no**: `SetPixelFormat` fails on format 1 and on the chosen format, `GetLastError` 0 (320 formats offered)ᶠ | yes: format 1 and the chosen format; `GL_VERSION 4.6.0 NVIDIA 580.173.02`ᶠ | n/a | yes: 236/260, format 1 works; the 24 refused are bitmap-only, same in 64-bit | — |
 | Inline hook of `d3d11`/`dxgi` exports from x64 (`arm64x-hook64`) | hooks and restores | n/a (Windows' ARM64X DLLs; Wine's d3d11 is a different question) | n/a | n/a | hooks and restores | — |
-| Self-modifying code, rewrite of the very next instruction, 64-bit (`prism-smc64` D) | NEW code runs | **NEW**, all 5 cases (under Proton Wine)ᵍ | not runʰ | n/a (needs Win32) | **OLD** (3 runs) | *Strict self-modifying code support*, or the Strict / Very strict presets: NEW |
-| Same, 32-bit (`prism-smc32` D) | NEW | NEW, all 5 cases (under Proton Wine)ᵍ | not runʰ | n/a (needs Win32) | NEW | — |
-| x86-TSO message-passing litmus, 4 store kinds (`prism-memorder`) | 0 violations | 0 / 2,097,152 per kind, 32- and 64-bit (under Proton Wine)ᵍ | not runʰ | n/a (needs Win32) | 0 / 2,097,152 per kind, 32- and 64-bit | — |
+| Self-modifying code, rewrite of the very next instruction, 64-bit (`prism-smc64` D) | NEW code runs | **NEW**, all 5 cases (under Proton Wine)ᵍ | **NEW**, all 5 cases (under Proton Wine)ʰ | n/a (needs Win32) | **OLD** (3 runs) | *Strict self-modifying code support*, or the Strict / Very strict presets: NEW |
+| Same, 32-bit (`prism-smc32` D) | NEW | NEW, all 5 cases (under Proton Wine)ᵍ | NEW, all 5 cases (under Proton Wine)ʰ | n/a (needs Win32) | NEW | — |
+| x86-TSO message-passing litmus, 4 store kinds (`prism-memorder`) | 0 violations | 0 / 2,097,152 per kind, 32- and 64-bit (under Proton Wine)ᵍ | **violations in every kind**, 32- and 64-bit: e.g. 64-bit mov 854, sse 20,334 of 2,097,152; still present with `BOX64_DYNAREC_STRONGMEM=1` and `=3` (under Proton Wine)ʰ | n/a (needs Win32) | 0 / 2,097,152 per kind, 32- and 64-bit | — |
 
 DGX sources (FEX / Box64 / qemu-i386):
 - Cells without a footnote mark: [`../evidence/2026-12-01-dgx-comparison-baseline/`](../evidence/2026-12-01-dgx-comparison-baseline/),
@@ -52,8 +52,10 @@ DGX sources (FEX / Box64 / qemu-i386):
 - ᵍ [`../evidence/2026-12-01-dgx-prism-probes-under-wine/`](../evidence/2026-12-01-dgx-prism-probes-under-wine/):
   FEX 2611.1 under Proton Experimental's Wine, `runtime_actual` `/usr/bin/FEX` on every run. Wine is
   in this path and not in Prism's, so a NEW here is "FEX + Wine".
-- ʰ Box64 under Wine cannot start on this machine today: since 2026-09-27, binfmt hands x86 to
-  QEMU, not Box64 (same evidence folder). Freestanding Box64 cells above are unaffected.
+- ʰ Same folder: Box64 0.4.4 (this repo's patched build; the patches do not touch the memory model)
+  under Proton Experimental's Wine. These were measured after QEMU's x86 binfmt entries, which had
+  taken x86 over on 2026-09-27, were masked on 2026-12-01. The litmus is sound: the same binary
+  gives 0 under FEX and Prism, and the reader and writer were disassembled.
 - "not run": the probe has not been run on the DGX side. It is a Win32 PE, so it would run under
   Wine as well as the translator.
 

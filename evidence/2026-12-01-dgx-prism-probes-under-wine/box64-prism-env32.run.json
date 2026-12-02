@@ -1,0 +1,8 @@
+{
+ "runtime_requested": "box64",
+ "exe": "prism-env32.exe",
+ "rc": 0,
+ "seconds": 1.7,
+ "runtime_actual": [],
+ "box_banner_lines": 2
+}

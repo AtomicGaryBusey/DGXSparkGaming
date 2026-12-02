@@ -69,11 +69,13 @@ x86_handlers() {   # every enabled entry whose magic is an ELF with e_machine 3 
 measure_binfmt() { # $1 = 32|64 -> the binary that actually runs an x86 ELF executed by path
   local d; d=$(mktemp -d "${CLAUDE_JOB_DIR:-/tmp}/binfmt.XXXXXX")
   local as="as" ld="ld" sys=162 reg=rbx; [ "$1" = 32 ] && { as="as --32"; ld="ld -m elf_i386"; reg=ebx; }
-  # nanosleep(1s) then exit. .bss only, no .data (CLAUDE.md: FEX a3-store rule).
+  # A spin loop, then exit: no data at all (CLAUDE.md: FEX a3-store rule). Not nanosleep:
+  # box32 returns from int 0x80 nanosleep at once (measured 2026-12-01, 0.01 s vs FEX's
+  # 1.00 s), so the 32-bit sleeper exited before /proc/<pid>/exe could be read.
   if [ "$1" = 32 ]; then
-    printf '.section .bss\n.lcomm ts,8\n.text\n.globl _start\n_start:\nmovl $1, ts\nmovl $162, %%eax\nmovl $ts, %%ebx\nxorl %%ecx, %%ecx\nint $0x80\nmovl $1, %%eax\nxorl %%ebx, %%ebx\nint $0x80\n' > "$d/s.S"
+    printf '.text\n.globl _start\n_start:\nmovl $0xc0000000, %%ecx\n1: decl %%ecx\njnz 1b\nmovl $1, %%eax\nxorl %%ebx, %%ebx\nint $0x80\n' > "$d/s.S"
   else
-    printf '.section .bss\n.lcomm ts,16\n.text\n.globl _start\n_start:\nmovq $1, ts(%%rip)\nmovq $35, %%rax\nleaq ts(%%rip), %%rdi\nxorq %%rsi, %%rsi\nsyscall\nmovq $60, %%rax\nxorq %%rdi, %%rdi\nsyscall\n' > "$d/s.S"
+    printf '.text\n.globl _start\n_start:\nmovl $0xc0000000, %%ecx\n1: decl %%ecx\njnz 1b\nmovq $60, %%rax\nxorq %%rdi, %%rdi\nsyscall\n' > "$d/s.S"
   fi
   if ! FEXBash -c "$as -o '$d/s.o' '$d/s.S' && $ld -o '$d/s' '$d/s.o'" >/dev/null 2>&1; then
     echo "could not build the $1-bit sleeper (needs FEXBash + RootFS binutils)"; rm -rf "$d"; return; fi

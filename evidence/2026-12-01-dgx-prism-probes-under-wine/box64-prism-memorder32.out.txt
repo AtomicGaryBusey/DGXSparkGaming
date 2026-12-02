@@ -1,0 +1,7 @@
+MP litmus (32-bit process), 262144 iters x 8 rounds per kind
+cpus=20  process affinity=0xfffff  writer mask=0x4  reader mask=0x8
+MP mov    iters=2097152 violations=3983 <-- x86-TSO forbids this outcome
+MP sse    iters=2097152 violations=12779 <-- x86-TSO forbids this outcome
+MP x87    iters=2097152 violations=3009 <-- x86-TSO forbids this outcome
+MP string iters=2097152 violations=7648 <-- x86-TSO forbids this outcome
+RESULT: ORDERING LOSS OBSERVED (see kinds above)

@@ -255,8 +255,11 @@ if [ "$RUNTIME" != fex ]; then
     *box64*) ;;
     *) die "RUNTIME=$RUNTIME needs binfmt to hand x86-64 to Box64, but it goes to: ${BF64:-unknown}
      (Wine re-launches its x86 helpers by path, so the chain follows binfmt.) Either use
-     RUNTIME=fex, or disable QEMU's x86 entries (sudo update-binfmts --disable qemu-x86_64;
-     sudo update-binfmts --disable qemu-i386) and re-run tools/run-both.sh --which." ;;
+     RUNTIME=fex, or mask QEMU's x86 entries (systemd binfmt.d; no update-binfmts here):
+       sudo ln -s /dev/null /etc/binfmt.d/qemu-x86_64.conf
+       sudo ln -s /dev/null /etc/binfmt.d/qemu-i386.conf
+       sudo sh -c 'echo 0 > /proc/sys/fs/binfmt_misc/qemu-x86_64; echo 0 > /proc/sys/fs/binfmt_misc/qemu-i386'
+     then re-run tools/run-both.sh --which." ;;
   esac
 fi
 case "$RUNTIME" in
