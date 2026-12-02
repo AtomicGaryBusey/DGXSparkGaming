@@ -44,6 +44,12 @@ I checked the log here: 663 `EvaluateFeature` calls, 0 "Unsupported GPU architec
 | Motion vectors | **3270x2180, scale 3270x2180 (output size)** | **3011x847, scale 3011x847 (render size)** |
 | Exposure | **none passed** | scanned for, every candidate rejected |
 | `ScalingRatio` | not logged by this runtime | unset |
+| Cost | **about 27 ms per frame** at 3270x2180 (overlay: DLAA about 40 fps, DLAA + NR about 19 fps; rounded readings, not a frame-time capture) | never ran |
+
+The cost row bears on the "Playable frame rate" estimate above. NR's network runs on the GPU, not
+through the CPU translator. A GB10-family GPU has now been measured spending about 27 ms per frame
+on it at 7.1 million pixels. 5120x1440 is 7.4 million, so for the DGX, NR alone would leave well
+under 30 fps. That is an expectation for the DGX, not a measurement on it.
 
 **Before or after SR is still open.** The game's `config.blk` reads `antialiasing_mode "dlss"`,
 `antialiasing_upscaling "native"`, so this was most likely DLSS-SR at native resolution (DLAA).
