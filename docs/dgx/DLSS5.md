@@ -49,7 +49,9 @@ I checked the log here: 663 `EvaluateFeature` calls, 0 "Unsupported GPU architec
 `antialiasing_upscaling "native"`, so this was most likely DLSS-SR at native resolution (DLAA).
 Render size equals output size there, so output-size colour fits both "NR after SR" and "NR with SR
 at 1x". The game rewrote `config.blk` in the same second NR was switched off, so these values were
-read after the toggle. No DLSS-SR NGX log was written. The test that would settle it is a second
+read after the toggle. The game's menu says NR needs DLSS on, and the log agrees: with NR on and
+DLSS off, no feature was created. That fits NR after SR, but a game's menu rule does not prove
+the runtime's order. No DLSS-SR NGX log was written. The test that would settle it is a second
 capture with a real upscale mode (for example `quality`). If NR's network stays at output size while
 SR's input drops, NR runs after SR. That run is optional, and AGB would have to do it.
 
