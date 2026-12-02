@@ -3,3 +3,5 @@
 79fb9b7a6f08d5ea736e9ebf51e0102eb71b446f567979487f3406340cec01e0  prism-memorder32.exe
 c1095d110c8f6759dee05a9554fe9177f2066daa1b83ec5a0ed0417d704d69b1  prism-memorder64.exe
 v0.1.0
+c275684a4025acb5c9b95526cbccade16248aee1cda4a4b89b9f363b53b19cda  prism-env32.exe
+249d4b3f85f51072ffd8ccd95fce190d33aeeebe2bdd6d9c6cca021a702e4bd8  prism-env64.exe
