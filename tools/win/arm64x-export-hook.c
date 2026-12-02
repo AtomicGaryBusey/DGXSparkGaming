@@ -19,6 +19,9 @@
  *     RVA, and the first 32 bytes; then up to 4 jump hops (E9 / EB / FF 25 /
  *     48 FF 25), each with the module it lands in and 32 bytes. Whether x64 code
  *     here sees real x64, a fast-forward sequence or a thunk is the first finding.
+ *     A fast-forward sequence (measured on both exports, 2026-12-01) is followed
+ *     through its jmp at +9 to the ARM64EC target, which is dumped as bytes and as
+ *     ARM64 words but never decoded as x86.
  *   - the hook itself, in three steps, called through the GetProcAddress pointer
  *     (the same address an IAT call uses):
  *       BASE   the real function, called once so Prism has translated and cached it
@@ -129,6 +132,24 @@ static void describe(const char *name, const unsigned char *fn)
     const unsigned char *p = fn;
     for (int hop = 1; hop <= 4 && readable(p, 16); hop++) {
         const unsigned char *next = NULL;
+        /* Microsoft's ARM64X fast-forward sequence: mov rax,rsp; mov [rax+20h],rbx;
+         * push rbp; pop rbp; jmp rel32. The jmp is at +9, not +0, so the plain
+         * first-byte checks below stopped at hop 1 on the 2026-12-01 RTX Spark run.
+         * Its target is ARM64EC code: dump it, but do NOT decode it as x86 (ARM64
+         * bytes can look like E9/EB/FF25 and would fake further hops). */
+        static const unsigned char ffs[9] = {0x48,0x8B,0xC4,0x48,0x89,0x58,0x20,0x55,0x5D};
+        if (memcmp(p, ffs, sizeof ffs) == 0 && p[9] == 0xE9) {
+            next = p + 14 + *(const int32_t*)(p + 10);
+            where(next, loc, sizeof loc, NULL);
+            P("    hop %d: fast-forward sequence (jmp at +9) -> %p  (%s)\n", hop, (const void*)next, loc);
+            dump32("bytes", next);
+            if (readable(next, 16)) {
+                const uint32_t *w = (const uint32_t*)next;
+                P("    as ARM64 words: %08x %08x %08x %08x  (not decoded as x86; presumed ARM64EC)\n",
+                  w[0], w[1], w[2], w[3]);
+            }
+            return;
+        }
         if (p[0] == 0xE9)                     next = p + 5 + *(const int32_t*)(p + 1);
         else if (p[0] == 0xEB)                next = p + 2 + (int8_t)p[1];
         else if (p[0] == 0xFF && p[1] == 0x25) {
@@ -237,8 +258,9 @@ int main(void)
 {
     P("ARM64X export inline-hook probe (x64 process)\n");
     P("--------------------------------------------------------------\n");
-    PFN_ISWOW64_2 iw2 = (PFN_ISWOW64_2)GetProcAddress(GetModuleHandleA("kernel32.dll"),
-                                                     "IsWow64Process2");
+    /* via (void*): silences -Wcast-function-type on the usual GetProcAddress cast */
+    PFN_ISWOW64_2 iw2 = (PFN_ISWOW64_2)(void*)GetProcAddress(GetModuleHandleA("kernel32.dll"),
+                                                             "IsWow64Process2");
     USHORT pm = 0, nm = 0;
     if (iw2 && iw2(GetCurrentProcess(), &pm, &nm))
         P("IsWow64Process2: process=0x%04x native=0x%04x %s\n", pm, nm, machine_name(nm));
