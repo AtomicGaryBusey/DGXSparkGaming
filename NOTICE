@@ -6,8 +6,9 @@ UNOFFICIAL, NOT-FOR-PROFIT, FAN-MADE. NOT AFFILIATED WITH NVIDIA.
 
 This project and the Spark Game Launcher are an unofficial, not-for-profit fan
 work. They are not affiliated with, endorsed by, sponsored by, approved by, or
-connected to NVIDIA Corporation, HP Inc., Valve Corporation, Canonical Ltd., or
-any hardware or software vendor named anywhere in this repository.
+connected to NVIDIA Corporation, Microsoft Corporation, HP Inc., Valve
+Corporation, Canonical Ltd., or any hardware or software vendor named anywhere in
+this repository.
 
 No money is made from this project. It is free and open source, published for
 the benefit of people who own this hardware.
@@ -17,7 +18,8 @@ Trademarks
 "NVIDIA", "DGX", "DGX Spark", "RTX", "GeForce", "CUDA", "Grace", "Blackwell" and
 "GB10" are trademarks or registered trademarks of NVIDIA Corporation. "ZGX" and
 "HP" are trademarks of HP Inc. "Steam", "Proton" and "Valve" are trademarks of
-Valve Corporation. "Ubuntu" is a trademark of Canonical Ltd. All other marks
+Valve Corporation. "Ubuntu" is a trademark of Canonical Ltd. "Microsoft",
+"Windows" and "Surface" are trademarks of Microsoft Corporation. All other marks
 belong to their respective owners.
 
 These names are used here solely to identify the hardware and software this

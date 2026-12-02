@@ -1,23 +1,88 @@
-# DGX Spark Steam Gaming Setup
+# Gaming on the Spark platforms (DGX Spark and RTX Spark)
 
-> **Unofficial, not-for-profit fan project — not affiliated with NVIDIA.**
+> **Unofficial, not-for-profit fan project — not affiliated with NVIDIA or Microsoft.**
 > This is an independent compatibility log and toolset for hardware its authors own. It is not
-> affiliated with, endorsed by, or connected to NVIDIA Corporation, HP Inc., Valve Corporation or
-> Canonical Ltd. No money is made from it. NVIDIA, DGX, DGX Spark, RTX, GeForce, CUDA, Grace and
-> Blackwell are trademarks of NVIDIA Corporation, used here only to identify the hardware and
-> software being tested. Full notice: [`NOTICE`](NOTICE).
+> affiliated with, endorsed by, or connected to NVIDIA Corporation, Microsoft Corporation, HP Inc.,
+> Valve Corporation or Canonical Ltd. No money is made from it. NVIDIA, DGX, DGX Spark, RTX,
+> GeForce, CUDA, Grace and Blackwell are trademarks of NVIDIA Corporation; Microsoft, Windows and
+> Surface are trademarks of Microsoft Corporation. They are used here only to identify the hardware
+> and software being tested. Full notice: [`NOTICE`](NOTICE).
 
 ### Why this exists
 
-The DGX Spark is sold as an AI developer machine. It is also a fixed, ubiquitous, and genuinely
-capable piece of gaming hardware that almost nobody has characterised for that purpose — every
-unit, from every vendor, is the same GB10 with 128 GB of unified memory, so a result measured on
-one applies to all of them.
+NVIDIA's GB10 family of ARM64 chips now ships in two very different machines. The **DGX Spark** is
+sold as an AI developer box running Linux; the **RTX Spark** is a Windows laptop. Neither runs x86
+PC games natively: every Windows game goes through an x86-to-ARM64 translator first. Almost nobody
+has characterised either machine for gaming.
 
 This log exists so that someone who owns one can find out **what actually runs, and why**, without
 repeating a week of somebody else's dead ends. Everything here depends on NVIDIA's ecosystem, and
 that dependency is honoured by respecting their IP, saying plainly what this is, and reporting
 defects upstream with reproducers rather than complaining about them here. See [`NOTICE`](NOTICE).
+
+## Which machine do you have?
+
+| You have | Read | In one line |
+|---|---|---|
+| **DGX Spark**, or the spec-identical **HP ZGX Nano G1n** (DGX OS, Linux) | **[`docs/dgx/`](docs/dgx/)** — start with [`RESULTS.md`](docs/dgx/RESULTS.md) for per-title results, [`SETUP.md`](docs/dgx/SETUP.md) to build the stack | Steam under FEX; games through Proton, DXVK / VKD3D-Proton and the FEX or Box64 translator. Every unit is the same machine, so a result here applies to all of them |
+| **RTX Spark** laptop (Windows 11 on Arm) | the RTX Spark deep dive (`docs/rtx/`, being written); until then, the day-one findings in [`notes/2026-12-01-rtx-spark-day1.md`](notes/2026-12-01-rtx-spark-day1.md) | Windows runs x86 games itself, through Microsoft's **Prism** translator, with per-program emulation settings. Units vary (memory split, power), so every result carries its conditions |
+
+Hardware facts for both live in one place: **[`docs/SPARK-PLATFORM.md`](docs/SPARK-PLATFORM.md)**.
+
+## What the two share, and what does not carry over
+
+| | DGX Spark | RTX Spark |
+|---|---|---|
+| Chip | GB10 (ARM64 CPU + Blackwell GPU) | a GB10-family part with a different PCI ID; same CPU family, see [`SPARK-PLATFORM.md`](docs/SPARK-PLATFORM.md) |
+| OS | DGX OS (Ubuntu-based Linux) | Windows 11 on Arm |
+| How x86 game code runs | **FEX** or **Box64**, inside **Wine/Proton** | **Prism**, built into Windows |
+| How graphics reach the GPU | DirectX → **DXVK / VKD3D-Proton** → Vulkan → NVIDIA's Linux driver | DirectX / OpenGL / Vulkan → NVIDIA's Windows driver, no translation layer |
+| Fixed or variable | **fixed**: every unit is identical | **variable**: memory split, power mode and per-program Prism settings change results |
+
+On both, the GPU's shaders run natively; only the CPU side of a game is translated. What does
+**not** carry over: every translator finding (FEX, Box64, Prism), and every Wine/Proton finding.
+They are facts about software, and the two machines run different software.
+
+**How to read a result that differs between them.** A game that works on one platform and fails on
+the other shows that the failure is **not intrinsic to the game on this GPU family**. It does not
+say which layer on the failing side is at fault; that takes a bisection on that side. Titles and
+probes measured on both are collected in `docs/COMPARISON.md` (being written).
+
+## Headline findings
+
+**DGX Spark** (details and evidence in [`docs/dgx/`](docs/dgx/)):
+- **DirectX 9/10/11 games through DXVK are the reliable sweet spot.** DX12 (VKD3D-Proton) and
+  native Vulkan are hit-or-miss. [Tested by AGB](docs/dgx/RESULTS.md#tested-by-agb) has 59 working
+  titles and [Known Issues](docs/dgx/RESULTS.md#known-issues) 20 failures, each recorded with what is
+  known about its cause, including where that is still "unknown".
+- **Use an x86-64 Proton, never the ARM64 build** — the ARM64 one has no Steam client to talk to and
+  loses DLSS. [Which Proton](docs/dgx/PROTON.md#which-proton-on-arm64).
+- **32-bit OpenGL cannot get a pixel format under FEX** (0 of 320), but can under Box64 (320 of 320),
+  which is why Quake 4 plays under Box64 and not FEX. The open threads are in
+  [`docs/OPEN-QUESTIONS.md`](docs/OPEN-QUESTIONS.md).
+- **DLSS 4 with multi-frame generation works; DLSS 5 neural rendering does not**, by either route
+  tried. The full investigation: [`DLSS5.md`](docs/dgx/DLSS5.md).
+
+**RTX Spark** (first measured 2026-12-01; probe results, no games yet —
+[`notes/2026-12-01-rtx-spark-day1.md`](notes/2026-12-01-rtx-spark-day1.md)):
+- **32-bit OpenGL works**, served by NVIDIA's own driver (236 of 260 formats; the 24 refused are
+  Windows' bitmap-only formats). That is the precondition the id Tech 4 games fail under FEX on the
+  DGX Spark.
+- **Prism's default x87 floating point is a 64-bit approximation**, as Microsoft documents. The
+  per-program setting *Disable floating point optimization* makes it match the Intel manual on all
+  7 precision checks and all 9 status-flag checks this repo has.
+- **Inline hooking of Windows' graphics DLLs works under Prism from 64-bit (x64) programs**, the
+  technique ReShade and OptiScaler depend on. This shows the technique works; it does not show
+  those tools run.
+- Prism's per-program emulation settings can be set and verified from a script
+  ([`tools/win/Set-PrismFlags.ps1`](tools/win/Set-PrismFlags.ps1)), and all 15 of their registry
+  names are mapped to the dialog's options, measured
+  ([survey](evidence/2026-12-01-rtx-spark-day1/prism-dialog-survey.tsv)).
+
+## How this log works
+
+Every claim here is meant to be checkable, and corrections stay visible rather than being edited
+away. The method, the tools that enforce it and the open work:
 
 > **Tooling:** every script in `tools/` is documented in **[`tools/README.md`](tools/README.md)** — organised by what you are trying to do, with the specific mistake each one exists to prevent.
 >
@@ -25,7 +90,7 @@ defects upstream with reproducers rather than complaining about them here. See [
 >
 > **Evidence:** **[`evidence/`](evidence/)** — run manifests and engine logs behind the claims, each recording which translator actually executed it. **[`workflows/`](workflows/)** holds the multi-agent research scripts; their outputs are in [`notes/`](notes/).
 >
-> **Diagnostics:** **[`docs/DIAGNOSTICS.md`](docs/DIAGNOSTICS.md)** maps every log, dump and crash artifact this stack produces — per engine, per layer — with the failure signatures we have actually hit and what each one means. Most of it applies to any Proton-on-ARM64 setup, not just a DGX Spark. `tools/find-logs.sh <appid>` prints the live paths for a given title.
+> **Diagnostics:** **[`docs/DIAGNOSTICS.md`](docs/DIAGNOSTICS.md)** maps every log, dump and crash artifact the DGX stack produces — per engine, per layer — with the failure signatures we have actually hit and what each one means. Most of it applies to any Proton-on-ARM64 setup. `tools/find-logs.sh <appid>` prints the live paths for a given title.
 
 ## Moved sections
 
