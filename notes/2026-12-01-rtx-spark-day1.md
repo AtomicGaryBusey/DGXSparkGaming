@@ -90,6 +90,24 @@ Microsoft documents what each emulation setting does but not its registry name.
   name *is*. For 13 of them it does not prove what Prism then *does*; that still needs a probe
   per flag.
 
+**Behaviour, measured later the same day** (`evidence/2026-12-01-rtx-spark-day1/flag-matrix/`):
+- **10 of the 15 flags have a measured effect.** Beyond STRONGFLOAT and SHOWAVX:
+  - HIDEAVX hides AVX and its family from x64.
+  - FORCEX86ONLY hides long mode (CPUID and `GetNativeSystemInfo`).
+  - CHPEDISABLED loads plain-x86 system DLLs instead of hybrid ones.
+  - SINGLECORESPECIFIC pins all threads to one CPU while still reporting 20.
+  - INTERNALSELFMODRESTRICTED fixes stale self-modifying code.
+  - The presets: Safe = CHPE off; Strict and Very strict = CHPE off + strict SMC.
+- **None of the presets enables 80-bit x87.**
+- **A Default-mode finding:** a 64-bit process that rewrites the very next instruction and falls
+  into it runs the OLD code. 32-bit is correct. Strict self-modifying-code support fixes it.
+  Three independent runs.
+- **The MP litmus test shows no x86-TSO violation even at "Fast"**, for plain, SSE, x87 and
+  string stores. So the multi-core levels had nothing to fix here.
+- No effect seen yet for application cache (the admin test is pending), RWX optimisation, the
+  two barrier levels, or the lightweight protections (which need an MSVC binary with volatile
+  metadata).
+
 **Consequence for method.** `run.json` records `runtime_actual` on DGX. The Windows equivalent is
 the exe's `Layers` value at launch. A Prism result without it cannot say which emulator mode
 produced it.

@@ -28,8 +28,22 @@ USAGE (elevated):  pwsh -NoProfile -ExecutionPolicy Bypass -File tools\win\Test-
 param(
   [Parameter(Mandatory = $true)] [string]$Probe,
   [string]$Report = (Join-Path $env:TEMP 'prism-appcache-report.txt'),
-  [int]$SettleSec = 15
+  [int]$SettleSec = 30
 )
+# FIRST RUN (2026-12-01) WAS "CONTROL DEAD": the unflagged copy created no cache files either.
+# Most likely cause: the cache is keyed by module CONTENT, and both copies were byte-identical to
+# a probe already run dozens of times, so its cache already existed. Each copy is therefore made
+# UNIQUE: the PE TimeDateStamp is randomised and random bytes are appended as an overlay. Neither
+# changes what the code does. Use a probe with deterministic output (e.g. a3store.32.exe):
+# cpuidprobe32 prints the APIC id of whatever core it ran on.
+function New-UniqueCopy([string]$src, [string]$dst) {
+  $b = [IO.File]::ReadAllBytes($src)
+  $pe = [BitConverter]::ToInt32($b, 0x3C)
+  $rng = [Security.Cryptography.RandomNumberGenerator]::Create(); $rnd = New-Object byte[] 4; $rng.GetBytes($rnd)
+  [Array]::Copy($rnd, 0, $b, $pe + 8, 4)                       # IMAGE_FILE_HEADER.TimeDateStamp
+  $tail = New-Object byte[] 4096; $rng.GetBytes($tail)
+  [IO.File]::WriteAllBytes($dst, [byte[]]($b + $tail))
+}
 $ErrorActionPreference = 'Stop'
 $cache = Join-Path $env:SystemRoot 'XtaCache'
 $spf = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'Set-PrismFlags.ps1'
@@ -47,17 +61,21 @@ $work = Join-Path $env:TEMP ("prism-appcache-" + [guid]::NewGuid().ToString('N')
 New-Item -ItemType Directory $work | Out-Null
 $tag = [guid]::NewGuid().ToString('N').Substring(0, 10)
 $A = Join-Path $work "cacheA_$tag.exe"; $B = Join-Path $work "cacheB_$tag.exe"
-Copy-Item -LiteralPath $Probe $A; Copy-Item -LiteralPath $Probe $B
+New-UniqueCopy $Probe $A; New-UniqueCopy $Probe $B
+Say ("copies unique: A sha256 {0}…  B sha256 {1}…" -f (Get-FileHash $A).Hash.Substring(0, 12), (Get-FileHash $B).Hash.Substring(0, 12))
 Say "XtaCache service: $((Get-Service XtaCache).Status)   probe: $Probe"
 Say ("flag on B: " + (& pwsh -NoProfile -File $spf -Path $B -Set ARM64JITCACHEDISABLED 3>$null))
 Say ("flag on A: " + (& pwsh -NoProfile -File $spf -Path $A))
 
 $s0 = Snap; Say "XtaCache files before: $($s0.Count)"
+function Newest { $f = Get-ChildItem -LiteralPath $cache -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1; if ($f) { "$($f.LastWriteTime.ToString('HH:mm:ss')) $($f.Name)" } else { 'none' } }
+Say "newest cache file before: $(Newest)   (now $(Get-Date -Format HH:mm:ss))"
 $oa = Run $A; Start-Sleep -Seconds $SettleSec; $s1 = Snap; $da = Diff $s0 $s1
 Say "A (no flag)          : $($da.Count) cache file(s) created/changed"; $da | Select-Object -First 10 | ForEach-Object { Say "    $_" }
 $ob = Run $B; Start-Sleep -Seconds $SettleSec; $s2 = Snap; $db = Diff $s1 $s2
 Say "B (JITCACHEDISABLED) : $($db.Count) cache file(s) created/changed"; $db | Select-Object -First 10 | ForEach-Object { Say "    $_" }
-Say ("probe outputs identical: " + ($oa -eq $ob))
+Say "newest cache file after both runs: $(Newest)"
+Say ("probe outputs identical: " + ($oa -eq $ob) + "   (only meaningful for a probe with deterministic output)")
 if ($da.Count -eq 0) { Say 'CONTROL DEAD: the unflagged run created no cache files, so this run cannot judge the flag.'; $verdict = 'NO VERDICT' }
 elseif ($db.Count -eq 0) { $verdict = 'FLAG WORKS: cache written without it, none with it' }
 else { $verdict = 'FLAG NOT SEEN: cache files appeared with the flag set as well' }

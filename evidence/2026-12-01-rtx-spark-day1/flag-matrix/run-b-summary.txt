@@ -1,0 +1,19 @@
+== flags that changed at least one stable probe answer ==
+ARM64FORCEX86ONLY                cpuidprobe32.exe (3 line(s)), prism-env32.exe (1 line(s))
+ARM64SHOWAVX                     cpuidprobe32.exe (7 line(s))
+ARM64HIDEAVX                     - no difference seen by these probes
+ARM64JITCACHEDISABLED            - no difference seen by these probes
+ARM64CHPEDISABLED                prism-env32.exe (3 line(s))
+ARM64MISCLIGHTWEIGHTFIXES        - no difference seen by these probes
+ARM64INTERNALSELFMODRESTRICTED   prism-smc64.exe (4 line(s))
+ARM64FASTSELFMODDISABLED         - no difference seen by these probes
+ARM64ENABLESTRONGFLOAT           x87prec.32.exe (3 line(s))
+ARM64SAFEEMULATION               prism-env32.exe (3 line(s))
+ARM64STRICTEXECUTION             prism-env32.exe (3 line(s)), prism-smc64.exe (4 line(s))
+ARM64VERYSTRICTEXECUTION         prism-env32.exe (3 line(s)), prism-smc64.exe (4 line(s))
+ARM64BARRIERSX87_SIMD_ATOMIC     - no difference seen by these probes
+ARM64BARRIERSSTRINGSTORES        - no difference seen by these probes
+ARM64SINGLECORESPECIFIC          prism-env32.exe (2 line(s)), prism-env64.exe (2 line(s))
+
+positive controls: STRONGFLOAT->x87prec FIRED; SHOWAVX->cpuidprobe32 FIRED
+registry values removed at cleanup: 120; left: 0

@@ -1,0 +1,7 @@
+self-modifying code probe (64-bit process); x86 hardware answers NEW everywhere
+SMC A rwx-cross      got=0x22222222 NEW
+SMC B rwx-flush      got=0x22222222 NEW
+SMC C rx-protect     got=0x22222222 NEW
+SMC D same-block cold got=0x11111111 OLD (stale translation ran)
+SMC D same-block hot got=0x11111111 OLD (stale translation ran)
+RESULT: STALE CODE RAN in at least one case (see above)

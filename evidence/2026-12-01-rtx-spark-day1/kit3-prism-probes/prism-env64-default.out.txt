@@ -1,0 +1,15 @@
+bits=64
+GetSystemInfo.cpus=20 arch=9
+GetNativeSystemInfo.cpus=20 arch=9
+GetActiveProcessorCount=20
+affinity.process.cpus=20 affinity.system.cpus=20
+threads.landed.distinct_cpus=20 (of 40 threads)
+threads.landed=several cpus
+IsWow64Process2.process=0x0000 native=0xaa64
+GetMachineTypeAttributes.I386=0x5 (user=1 kernel=0 wow64=1)
+GetMachineTypeAttributes.AMD64=0x1 (user=1 kernel=0 wow64=0)
+GetMachineTypeAttributes.ARM64=0x3 (user=1 kernel=1 wow64=0)
+module.ntdll=C:\Windows\SYSTEM32\ntdll.dll machine=0x8664 chpe=n/a (64-bit image)
+module.kernel32=C:\Windows\System32\KERNEL32.DLL machine=0x8664 chpe=n/a (64-bit image)
+module.kernelbase=C:\Windows\System32\KERNELBASE.dll machine=0x8664 chpe=n/a (64-bit image)
+module.user32=C:\Windows\System32\user32.dll machine=0x8664 chpe=n/a (64-bit image)

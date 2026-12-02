@@ -29,11 +29,13 @@ WHERE THE FLAG NAMES COME FROM, AND HOW EACH MEANING IS KNOWN
     FASTSELFMODDISABLED = "Disable RWX page performance optimization". The dialog greys out
     FORCEX86ONLY, SHOWAVX and CHPEDISABLED for x64 exes, and HIDEAVX for x86 exes; this script
     warns if you write one anyway.
-  - Effect: two are also proven to change Prism's behaviour when written by THIS script, with
-    no dialog involved, on the next launch with no cache flush. ENABLESTRONGFLOAT makes
-    x87prec.32 and x87sw.32 SDM-exact; SHOWAVX makes a 32-bit cpuidprobe report
-    XSAVE/OSXSAVE/AVX/AVX2. The other 13 are proven to be what the dialog writes, which is a
-    claim about the name, not about what Prism then does.
+  - Effect: 10 of the 15 are also proven to change Prism's behaviour when written by THIS
+    script, with no dialog involved, on the next launch with no cache flush. The measurements
+    are tools/win/Measure-PrismFlagEffects.ps1 runs, summarised per flag in
+    evidence/2026-12-01-rtx-spark-day1/flag-matrix/README.md; -List shows the probe for each.
+    The other 5 (JITCACHEDISABLED, MISCLIGHTWEIGHTFIXES, FASTSELFMODDISABLED and both BARRIERS
+    levels) are proven to be what the dialog writes, but no probe here has yet seen them change
+    anything. "Not seen" is not "does nothing".
   A new Windows build can add or rename flags: re-run Survey-PrismDialog.ps1 after an OS update.
 
 USAGE
@@ -101,27 +103,28 @@ $ErrorActionPreference = 'Stop'
 #                        evidence/2026-12-01-rtx-spark-day1/prism-dialog-survey.tsv)
 #               EFFECT = dialog-confirmed AND, set by this script, moves a probe's answer the
 #                        way Microsoft documents (evidence/2026-12-01-rtx-spark-day1/kit2/)
+#   Effects: evidence/2026-12-01-rtx-spark-day1/flag-matrix/README.md (Measure-PrismFlagEffects.ps1).
 $Known = [ordered]@{
-  'ARM64FORCEX86ONLY'              = @('Hide x64 emulation capability', 'x86', 'dialog')
+  'ARM64FORCEX86ONLY'              = @('Hide x64 emulation capability', 'x86', 'EFFECT: CPUID LM, NativeSysInfo')
   'ARM64SHOWAVX'                   = @('Show newer emulated CPU features', 'x86', 'EFFECT: cpuidprobe32')
-  'ARM64HIDEAVX'                   = @('Hide newer emulated CPU features', 'x64', 'dialog')
+  'ARM64HIDEAVX'                   = @('Hide newer emulated CPU features', 'x64', 'EFFECT: cpuidprobe64')
   'ARM64JITCACHEDISABLED'          = @('Disable application cache', 'both', 'dialog')
-  'ARM64CHPEDISABLED'              = @('Disable hybrid execution mode', 'x86', 'dialog')
+  'ARM64CHPEDISABLED'              = @('Disable hybrid execution mode', 'x86', 'EFFECT: prism-env32 CHPE')
   'ARM64MISCLIGHTWEIGHTFIXES'      = @('Additional lightweight emulation protections', 'both', 'dialog')
-  'ARM64INTERNALSELFMODRESTRICTED' = @('Strict self-modifying code support', 'both', 'dialog')
+  'ARM64INTERNALSELFMODRESTRICTED' = @('Strict self-modifying code support', 'both', 'EFFECT: prism-smc64 D')
   'ARM64FASTSELFMODDISABLED'       = @('Disable RWX page performance optimization', 'both', 'dialog')
   'ARM64ENABLESTRONGFLOAT'         = @('Disable floating point optimization (x87 80-bit)', 'both', 'EFFECT: x87prec, x87sw')
-  'ARM64SAFEEMULATION'             = @('Emulation settings group: Safe emulation', 'both', 'dialog')
-  'ARM64STRICTEXECUTION'           = @('Emulation settings group: Strict execution', 'both', 'dialog')
-  'ARM64VERYSTRICTEXECUTION'       = @('Emulation settings group: Very strict execution', 'both', 'dialog')
+  'ARM64SAFEEMULATION'             = @('Emulation settings group: Safe emulation', 'both', 'EFFECT: = CHPE off')
+  'ARM64STRICTEXECUTION'           = @('Emulation settings group: Strict execution', 'both', 'EFFECT: CHPE off + SMC')
+  'ARM64VERYSTRICTEXECUTION'       = @('Emulation settings group: Very strict execution', 'both', 'EFFECT: CHPE off + SMC')
   'ARM64BARRIERSX87_SIMD_ATOMIC'   = @('Multi-core settings: Strict multi-core operation', 'both', 'dialog')
   'ARM64BARRIERSSTRINGSTORES'      = @('Multi-core settings: Very strict multi-core operation', 'both', 'dialog')
-  'ARM64SINGLECORESPECIFIC'        = @('Multi-core settings: Force single-core operation', 'both', 'dialog')
+  'ARM64SINGLECORESPECIFIC'        = @('Multi-core settings: Force single-core operation', 'both', 'EFFECT: prism-env 1 CPU')
 }
 
 if ($List) {
-  "{0,-32} {1,-5} {2,-22} {3}" -f 'FLAG', 'FOR', 'CONFIRMED BY', 'DIALOG OPTION'
-  foreach ($k in $Known.Keys) { "{0,-32} {1,-5} {2,-22} {3}" -f $k, $Known[$k][1], $Known[$k][2], $Known[$k][0] }
+  "{0,-32} {1,-5} {2,-34} {3}" -f 'FLAG', 'FOR', 'CONFIRMED BY', 'DIALOG OPTION'
+  foreach ($k in $Known.Keys) { "{0,-32} {1,-5} {2,-34} {3}" -f $k, $Known[$k][1], $Known[$k][2], $Known[$k][0] }
   ''
   'The dialog itself writes nothing for "Default" group, "Fast" multi-core, or "Use advanced settings"'
   'alone: those are the defaults. dialog = name<->option proven; EFFECT = also proven to change behaviour.'

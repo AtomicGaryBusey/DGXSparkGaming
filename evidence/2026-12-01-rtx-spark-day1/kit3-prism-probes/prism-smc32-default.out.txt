@@ -1,0 +1,7 @@
+self-modifying code probe (32-bit process); x86 hardware answers NEW everywhere
+SMC A rwx-cross      got=0x22222222 NEW
+SMC B rwx-flush      got=0x22222222 NEW
+SMC C rx-protect     got=0x22222222 NEW
+SMC D same-block cold got=0x22222222 NEW
+SMC D same-block hot got=0x22222222 NEW
+RESULT: fresh code ran in every case

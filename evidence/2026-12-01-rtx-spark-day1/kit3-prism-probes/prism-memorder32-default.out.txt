@@ -1,0 +1,7 @@
+MP litmus (32-bit process), 262144 iters x 8 rounds per kind
+cpus=20  process affinity=0xfffff  writer mask=0x4  reader mask=0x8
+MP mov    iters=2097152 violations=0 
+MP sse    iters=2097152 violations=0 
+MP x87    iters=2097152 violations=0 
+MP string iters=2097152 violations=0 
+RESULT: no TSO violation observed
