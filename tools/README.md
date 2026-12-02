@@ -203,3 +203,25 @@ claim in this log is functional. For a performance statement use `tools/bench-ab
 actually produced an artifact. `mousefeel.sh` reported three confident findings from a control
 that was never running, because Wine silently ignored the raw-input flags it registered with. It
 now says `CONTROL DEAD` instead. Apply the same suspicion to any probe added here.
+
+## RTX Spark (Windows on Arm): `tools/win/` (2026-12-01)
+
+Run these **on the RTX Spark**, under Windows' own PowerShell 7 or Git Bash. Nothing above this
+section runs there: there is no Wine, Proton, FEX or Box64, and x86 code runs under Microsoft's
+**Prism**. Results and their limits: `../notes/2026-12-01-rtx-spark-day1.md`.
+
+| Tool | Use it when |
+|---|---|
+| **`win/Set-PrismFlags.ps1`** | **Before any Prism A/B, and to record which mode a run used.** Sets, shows and clears an exe's per-exe emulation flags (`HKCU\…\AppCompatFlags\Layers`, `~ ARM64…`), the same value the Properties → Compatibility → *Windows on Arm* dialog writes. No admin; `-AllUsers` for HKLM. `-List` shows all 15 names (taken from `acppage.dll`, since Microsoft does not document them) and marks only `ARM64ENABLESTRONGFLOAT` and `ARM64SHOWAVX` as verified; the other 13 meanings are inferred from their names. Reads back every change, keeps unrelated compat layers, refuses unknown names. **A registry value is the request, not the effect:** pair a change with a probe whose answer moves. |
+| **`win/arm64x-export-hook.c`** | Asking whether ReShade/OptiScaler-style hooking can work under Prism. An x64 PE that inline-patches `d3d11`/`dxgi` exports and restores them, and follows the ARM64X fast-forward sequence to its ARM64EC target. Built on the ZGX with `setup-mingw.sh`; there is no toolchain on the laptop. |
+| **`isa-probe/win/Check-IsaProbe.ps1`** | Grading the PE32 isa-probes from `build-rtx-spark-kit.sh` against the SDM under Prism. `-MakeVariant NAME` copies the probes; set the flag on the copies with `Set-PrismFlags.ps1` (not the dialog), then run `-Variant NAME`. |
+
+**Windows traps that already cost time here:**
+- `python3` on stock Windows is the Microsoft Store stub, and the python.org installer never
+  creates `python3.exe`.
+- A process inherits the PATH of whatever launched it, so relaunch Claude Code from a fresh
+  shell after installing anything.
+- pwsh 7.7 passes `'""'` to native programs as two literal quote characters.
+- `pwsh -File x.ps1 -Arg A,B` passes `"A,B"` as one string.
+- With `core.autocrlf` on, hash the committed blob (`git show HEAD:path | sha256sum`), not the
+  working copy.
