@@ -18,21 +18,39 @@ the answer, where one does.
 
 | Probe / question | SDM (expected) | FEX | Box64 | qemu-i386 | Prism Default | Prism, changed by |
 |---|---|---|---|---|---|---|
-| `x87tags.32`: FNSTENV tag word after pushes | `TAG3 03ff`, `TOP3 5`, `TAG7 0003` | — | — | — | all match | — |
-| `x87top.32`: FINCSTP/FDECSTP keep the tags (fixed probe) | `3fff 3fff 3fff 0003` | — | — | — | all match | — |
-| `a3store.32`: the instruction before a `mov %eax,moffs32` runs once | `ADD1 3801`, `INC1 1`, `SHR1 7` | — | — | — | all match | — |
-| `x87prec.32`: 64-bit mantissa kept (P64L / D64E / D64H) | `8` / `3fc3` / `80000000` | — | — | — | **0 / 0 / 0** (64-bit approximation); 53-bit controls pass | *Disable floating point optimization*: all 7 match |
-| `x87sw.32`: precision flag PE after an inexact op | `0x20` | — | — | — | **0** | *Disable floating point optimization*: `0x20` |
-| `x87sw.32`: C1 after a rounded-up store (PUC1) | `0x200` (unconfirmed against silicon) | — | — | — | **0** | *Disable floating point optimization*: `0x200` |
-| `x87sw.32`: condition codes, IE, ZE | `4000 0100 0 4500`, `1`, `4` | — | — | — | all match | — |
-| `cpuid.32`: DE / PSE advertised | `1 / 1` (a policy question, not semantics) | — | — | — | **0 / 0** | — |
-| x87 state through a VEH `EXCEPTION_CONTINUE_EXECUTION` (`x87ctx32` case F) | preserved: `CW 037f` | — | — | — | preserved | — |
-| `CREATE_NEW` on an existing file, 32-bit (`namedobj32`) | `ERROR_FILE_EXISTS` (80) | — | — | — | 80 | — |
-| 32-bit OpenGL: `SetPixelFormat` succeeds (`fmt32`) | succeeds | — | — | — | yes: 236/260, format 1 works; the 24 refused are bitmap-only, same in 64-bit | — |
-| Inline hook of `d3d11`/`dxgi` exports from x64 (`arm64x-hook64`) | hooks and restores | — | — | — | hooks and restores | — |
-| Self-modifying code, rewrite of the very next instruction, 64-bit (`prism-smc64` D) | NEW code runs | — | — | — | **OLD** (3 runs) | *Strict self-modifying code support*, or the Strict / Very strict presets: NEW |
-| Same, 32-bit (`prism-smc32` D) | NEW | — | — | — | NEW | — |
-| x86-TSO message-passing litmus, 4 store kinds (`prism-memorder`) | 0 violations | — | — | — | 0 / 2,097,152 per kind, 32- and 64-bit | — |
+| `x87tags.32`: FNSTENV tag word after pushes | `TAG3 03ff`, `TOP3 5`, `TAG7 0003` | all match | patched: all match. **Stock: `TAG3 ffc0`** (written stack-relative)ᵇ | all match | all match | — |
+| `x87top.32`: FINCSTP/FDECSTP keep the tags (fixed probe) | `3fff 3fff 3fff 0003` | all match | **`INC1 fffc`, `DEC1 cfff`, `IN7 000c`** (tags not rotated); `RT1` matches | all match | all match | — |
+| `a3store.32`: the instruction before a `mov %eax,moffs32` runs once | `ADD1 3801`, `INC1 1`, `SHR1 7` | 2611.1: all match (2607/2608: the preceding op ran twice)ᶜ | all match | all match | all match | — |
+| `x87prec.32`: 64-bit mantissa kept (P64L / D64E / D64H) | `8` / `3fc3` / `80000000` | all 7 match | **0 / 0 / 0** (computes in doubles); 53-bit controls pass | all 7 match | **0 / 0 / 0** (64-bit approximation); 53-bit controls pass | *Disable floating point optimization*: all 7 match |
+| `x87sw.32`: precision flag PE after an inexact op | `0x20` | **0** | **0** | `0x20` | **0** | *Disable floating point optimization*: `0x20` |
+| `x87sw.32`: C1 after a rounded-up store (PUC1) | `0x200` (unconfirmed against silicon) | **0** | **0** | **0** | **0** | *Disable floating point optimization*: `0x200` |
+| `x87sw.32`: condition codes, IE, ZE | `4000 0100 0 4500`, `1`, `4` | codes match; IE `1`; **ZE 0** | codes match; **IE 0, ZE 0** | all match | all match | — |
+| `cpuid.32`: DE / PSE advertised | `1 / 1` (a policy question, not semantics) | 2611.1: `1 / 1` (2607/2608: `0 / 0`) | `1 / 1` | `1 / 1` | **0 / 0** | — |
+| x87 state through a VEH `EXCEPTION_CONTINUE_EXECUTION` (`x87ctx32` case F) | preserved: `CW 037f` | **zeroed: `CW 0000`, `TW ffff`, `TOP 0`** (FEX 2607/2608, under Proton Wine)ᵈ | stock: **`SW 00ff`, `TW 0000`**, `CW 037f` (under Proton Wine)ᵈ | n/a (needs Win32) | preserved | — |
+| `CREATE_NEW` on an existing file, 32-bit (`namedobj32`) | `ERROR_FILE_EXISTS` (80) | 80 | **998 `ERROR_NOACCESS`**, stock and patchedᵉ | n/a (needs Win32) | 80 | — |
+| 32-bit OpenGL: `SetPixelFormat` succeeds (`fmt32`) | succeeds | **no**: `SetPixelFormat` fails on format 1 and on the chosen format, `GetLastError` 0 (320 formats offered)ᶠ | yes: format 1 and the chosen format; `GL_VERSION 4.6.0 NVIDIA 580.173.02`ᶠ | n/a | yes: 236/260, format 1 works; the 24 refused are bitmap-only, same in 64-bit | — |
+| Inline hook of `d3d11`/`dxgi` exports from x64 (`arm64x-hook64`) | hooks and restores | n/a (Windows' ARM64X DLLs; Wine's d3d11 is a different question) | n/a | n/a | hooks and restores | — |
+| Self-modifying code, rewrite of the very next instruction, 64-bit (`prism-smc64` D) | NEW code runs | not run | not run | not run | **OLD** (3 runs) | *Strict self-modifying code support*, or the Strict / Very strict presets: NEW |
+| Same, 32-bit (`prism-smc32` D) | NEW | not run | not run | not run | NEW | — |
+| x86-TSO message-passing litmus, 4 store kinds (`prism-memorder`) | 0 violations | not run | not run | not run | 0 / 2,097,152 per kind, 32- and 64-bit | — |
+
+DGX sources (FEX / Box64 / qemu-i386):
+- Cells without a footnote mark: [`../evidence/2026-12-01-dgx-comparison-baseline/`](../evidence/2026-12-01-dgx-comparison-baseline/),
+  measured 2026-12-01 with **FEX 2611.1**, **Box64 0.4.4 as installed here, which is this repo's
+  patched build** (md5 `89cd9de8…`, not stock), and **qemu-i386 8.2.2** (TCG). Freestanding ELFs, no
+  Wine.
+- ᵇ Stock Box64: [`../evidence/2026-09-08-box64-x87-tagword/`](../evidence/2026-09-08-box64-x87-tagword/).
+- ᶜ FEX 2607/2608 `a3` store: [`../notes/upstream/fex-issue-1-a3-store-duplicates-preceding-op.md`](../notes/upstream/fex-issue-1-a3-store-duplicates-preceding-op.md).
+- ᵈ [`../evidence/2026-09-07-quake4-x87/probe-windows-pe-fex-vs-box64.txt`](../evidence/2026-09-07-quake4-x87/probe-windows-pe-fex-vs-box64.txt)
+  (2026-09-07: FEX 2607/2608 and stock Box64, both under Proton Wine). **Not re-run on today's
+  versions**, and Wine is in the path, so this is not a pure translator answer.
+- ᵉ [`../notes/box64-bug-3-ntcreatefile-collision.md`](../notes/box64-bug-3-ntcreatefile-collision.md).
+- ᶠ [`../evidence/2026-09-08-setpixelformat-fex/`](../evidence/2026-09-08-setpixelformat-fex/): the
+  single-format probe under both translators, Proton Wine, driver 580.173.02. The full 320-format
+  sweep (FEX 0/320, Box64 320/320) is quoted in `CLAUDE.md` but its output was never committed, so
+  the counts are left out here.
+- "not run": the probe has not been run on the DGX side. It is a Win32 PE, so it would run under
+  Wine as well as the translator.
 
 Prism sources: [`rtx/PRISM.md`](rtx/PRISM.md) and
 [`../evidence/2026-12-01-rtx-spark-day1/`](../evidence/2026-12-01-rtx-spark-day1/) (Windows 11
