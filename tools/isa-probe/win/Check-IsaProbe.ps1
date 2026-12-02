@@ -22,8 +22,14 @@ HOW TO A/B PRISM SETTINGS
   tools\win\Set-PrismFlags.ps1 (or by hand in Properties), then:
               .\Check-IsaProbe.ps1 -Variant fp80
   e.g.  Set-PrismFlags.ps1 -Path '.\*-fp80.exe' -Set ARM64ENABLESTRONGFLOAT
-  The script reads the flag back from the registry. Keep its output with the results:
-  it is the proof of which Prism mode the variant ran in.
+  Set-PrismFlags.ps1 lives in the REPO, not the kit: run it from the repo root, or by
+  its full path.
+  THIS script then proves the mode: before grading each exe it reads that exe's
+  AppCompatFlags\Layers value and writes the ARM64* flags it found into the runtime
+  column of results.tsv (e.g. "Prism[ARM64ENABLESTRONGFLOAT]"). Under -Variant, a
+  copy with NO Prism flag is refused, not graded; in a Default run, an exe that DOES
+  carry a flag is refused. Otherwise a forgotten flag grades silently at Default
+  under the fp80 label (RTX Spark session's review, 2026-12-01).
   Results append to results.tsv with the variant label, so Default and fp80 sit
   side by side. A failure at Default that disappears at fp80 is the finding.
   Change ONE setting per variant -- a win with three set at once teaches nothing.
@@ -33,18 +39,23 @@ USAGE
   .\Check-IsaProbe.ps1 -Filter x87        # only probes whose name matches
   .\Check-IsaProbe.ps1 -MakeVariant fp80  # copy probes to *-fp80.exe, then exit
   .\Check-IsaProbe.ps1 -Variant fp80      # run the *-fp80.exe copies
+  -AllowFlagMismatch   grade anyway when the flags contradict the variant (still recorded)
   If scripts are blocked:  powershell -ExecutionPolicy Bypass -File .\Check-IsaProbe.ps1
 
 EXIT  0 = every probe matches the SDM   1 = at least one mismatch
       2 = a probe failed to run, or nothing ran at all (never a silent pass)
 TESTED 2026-11-12 under PowerShell 7.6 on Linux, with each probe stood in for by a
 script that replays real probe bytes: pass, mismatch (Box64's real x87top answers),
-no-output, missing-variant and zero-run paths. Not yet run on Windows itself.
+no-output, missing-variant and zero-run paths.
+RUN ON WINDOWS 2026-12-01 by the RTX Spark session, -MakeVariant -> Set-PrismFlags ->
+-Variant end to end, under pwsh 7.7.0 AND Windows PowerShell 5.1.28000 (bab71b2).
+The registry flag check above was added after that run and has not yet run there.
 #>
 param(
   [string]$Filter = "",
   [string]$Variant = "",
-  [string]$MakeVariant = ""
+  [string]$MakeVariant = "",
+  [switch]$AllowFlagMismatch
 )
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -57,8 +68,10 @@ if ($MakeVariant) {
     Write-Host "made $dst"
   }
   Write-Host "Now set ONE Prism emulation setting on each *-$MakeVariant.exe, then run -Variant $MakeVariant"
-  Write-Host ("  e.g. tools\win\Set-PrismFlags.ps1 -Path '{0}' -Set ARM64ENABLESTRONGFLOAT" -f (Join-Path $here "*-$MakeVariant.exe"))
-  Write-Host "  (or Properties > Compatibility > Windows on Arm, by hand; the script also reads the flag back)"
+  Write-Host "  e.g. from the REPO root (Set-PrismFlags.ps1 is not in the kit):"
+  Write-Host ("    .\tools\win\Set-PrismFlags.ps1 -Path '{0}' -Set ARM64ENABLESTRONGFLOAT" -f (Join-Path $here "*-$MakeVariant.exe"))
+  Write-Host "  (or Properties > Compatibility > Windows on Arm, by hand)."
+  Write-Host "  -Variant $MakeVariant then reads each copy's flags back and refuses any copy that has none."
   exit 0
 }
 
@@ -89,6 +102,25 @@ try {
 } catch {
   Write-Host ("host: (no CIM: {0}) / {1}" -f [System.Runtime.InteropServices.RuntimeInformation]::OSDescription, $arch)
 }
+# Which Prism flags an exe will actually run with: its AppCompatFlags\Layers value, HKCU
+# then HKLM. Read through .NET by its LITERAL name. Get-ItemProperty -Name treats the
+# name as a WILDCARD, and these names are paths that may contain [ ] (RTX Spark, 2026-12-01).
+# Returns $null where there is no registry to read (non-Windows), "" for "no ARM64 flags".
+$onWindows = ($PSVersionTable.PSEdition -eq 'Desktop') -or $IsWindows
+function Get-PrismFlags([string]$exe) {
+  if (-not $onWindows) { return $null }
+  $sub = 'Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
+  $found = @()
+  foreach ($hive in @([Microsoft.Win32.Registry]::CurrentUser, [Microsoft.Win32.Registry]::LocalMachine)) {
+    $k = $hive.OpenSubKey($sub)
+    if ($k) {
+      $v = $k.GetValue($exe); $k.Close()
+      if ($v) { $found += @("$v" -split '\s+' | Where-Object { $_ -like 'ARM64*' }) }
+    }
+  }
+  return (@($found | Select-Object -Unique) -join ' ')
+}
+
 $label = if ($Variant) { $Variant } else { "default" }
 Write-Host "variant: $label"
 Write-Host ""
@@ -107,6 +139,22 @@ foreach ($p in $probes) {
   if (-not (Test-Path $exe)) { Write-Host "skip $base - $exe missing (run -MakeVariant $Variant first)"; continue }
 
   Write-Host "== $base =="
+  # Prove the mode before grading (only meaningful where Prism is the translator).
+  $runtime = $who
+  if ($who -eq "Prism") {
+    $flags = Get-PrismFlags $exe
+    if ($null -ne $flags) {
+      $shown = if ($flags) { $flags } else { "none" }
+      Write-Host "  prism flags: $shown"
+      $runtime = "Prism[$shown]"
+      $contradicts = ($Variant -and -not $flags) -or (-not $Variant -and $flags)
+      if ($contradicts -and -not $AllowFlagMismatch) {
+        if ($Variant) { Write-Host "  REFUSED: variant '$Variant' but this copy carries no Prism flag -- it would grade at Default under the wrong label. Set it, or -AllowFlagMismatch." }
+        else          { Write-Host "  REFUSED: a Default run, but this exe carries Prism flags ($flags). Clear them, or -AllowFlagMismatch." }
+        $broken++; Write-Host ""; continue
+      }
+    }
+  }
   # Capture raw stdout bytes: PowerShell's own pipeline would decode them as text.
   $psi = New-Object System.Diagnostics.ProcessStartInfo
   $psi.FileName = $exe
@@ -140,7 +188,7 @@ foreach ($p in $probes) {
     if ($verdict -eq "MISMATCH" -or $verdict -eq "missing") { $pbad++ }
     $mark = if ($verdict -eq "ok" -or $verdict -eq "info") { "" } else { "  <-- $verdict" }
     Write-Host ("  {0,-6} expect {1,-8} {2}={3}{4}" -f $tag, $spec, $who, $got, $mark)
-    "$stamp`t$label`t$who`t$osBuild`t$base`t$tag`t$spec`t$got`t$verdict" | Out-File $tsv -Append -Encoding ascii
+    "$stamp`t$label`t$runtime`t$osBuild`t$base`t$tag`t$spec`t$got`t$verdict" | Out-File $tsv -Append -Encoding ascii
   }
   if ($pbad) { $bad++ ; Write-Host "  -> $pbad mismatch(es)" } else { Write-Host "  -> all match" }
   Write-Host ""
