@@ -1,0 +1,38 @@
+## fork 6cdb5f7, OptiScaler/shaders/dlssnr/DlssNr_Dx12.cpp (before the patch; this file is unchanged)
+        g_nr.beforeUpscale = frame.BeforeUpscale;
+        g_nr.afterRayReconstruction = frame.AfterRayReconstruction;
+        g_nr.reset = true;
+        g_nr.featurePendingSubmission = true;
+        g_nr.featureCreateEpoch = frame.SubmissionEpoch;
+
+    // A later function call is not proof that the command list containing CreateFeature was
+    // submitted: some engines record more than one upscale on the same list. Native DX12 supplies
+    // the wrapped Present count and the bridges supply their post-Execute frame counter, so an epoch
+    // change is the first point at which evaluating the feature is safe.
+    if (g_nr.featurePendingSubmission)
+    {
+        if (frame.SubmissionEpoch == g_nr.featureCreateEpoch)
+        {
+            device->Release();
+            return;
+        }
+    frame.SubmissionEpoch = timingQueue != nullptr ? submissionEpoch : State::Instance().frameCount;
+
+## fork a8a7a950 (2026-11-28), OptiScaler/wrapped/wrapped_swapchain.cpp: the fork's own later fix
+    if (IdentifyGpu::getPrimaryGpu().usesDxvk)
+    {
+        if (pPresentParameters == nullptr)
+            presentResult = pSwapChain->Present(SyncInterval, Flags);
+        else
+            presentResult = ((IDXGISwapChain1*) pSwapChain)->Present1(SyncInterval, Flags, pPresentParameters);
+
+        if (presentResult == S_OK)
+        {
+            // DXVK returns below before the native path advances the NR epoch.
+            // Count a completed Present; retain the deferred NR evaluation guard.
+            if (willPresent)
+            {
+                _frameCounter++;
+                State::Instance().frameCount = _frameCounter;
+            }
+

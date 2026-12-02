@@ -63,6 +63,9 @@
 #
 set -uo pipefail
 
+# Resolved BEFORE any cd: with a relative $0 (tools/build-optiscaler-nr.sh) the patch step used to
+# look for /patches/... after `cd "$SRC"` and exit, leaving no DLL.
+HERE="$(cd "$(dirname "$0")" && pwd)"
 FORK_URL="https://github.com/wilsjo2/OptiScaler-DLSSNR-PreSR-Multipass.git"
 WORK="$HOME/dgx-gaming-work"
 SRC="$WORK/optiscaler-nr"
@@ -86,7 +89,13 @@ CLANG_RES="$("$CLANGXX" -print-resource-dir)"
 mkdir -p "$OBJ" "$SHIM" "$PKG"
 
 echo "=== [1/7] source ==="
-if [ ! -d "$SRC/.git" ]; then git clone --depth 1 -q "$FORK_URL" "$SRC" || exit 1; fi
+# Pinned. An unpinned clone now lands 4,600 commits later (the fork rebased onto OptiScaler
+# v0.8.91), a tree the patches below have never been built against. FORK_REV= overrides.
+FORK_REV="${FORK_REV:-6cdb5f7e71fee2f4f2bc9b329761ef45e88b1861}"
+if [ ! -d "$SRC/.git" ]; then
+  git init -q "$SRC" && git -C "$SRC" remote add origin "$FORK_URL" \
+    && git -C "$SRC" fetch -q --depth 1 origin "$FORK_REV" && git -C "$SRC" checkout -q FETCH_HEAD || exit 1
+fi
 cd "$SRC" || exit 1
 echo "  $(git log -1 --format='%h %ai')"
 git submodule update --init --depth 1 \
@@ -99,7 +108,10 @@ echo "=== [2/7] source patches (idempotent) ==="
 # The source patches live in tools/patches/ because they embed excerpts of
 # GPL-3.0 OptiScaler source and therefore carry GPL-3.0, unlike the MIT-licensed
 # rest of this repository. See tools/patches/README.md.
-python3 "$(cd "$(dirname "$0")" && pwd)/patches/optiscaler-clang-portability.py" || exit 1
+python3 "$HERE/patches/optiscaler-clang-portability.py" || exit 1
+# A BEHAVIOUR fix, not a portability one: without it DLSS-NR is created and never evaluated under
+# Wine/Proton, because the fork's frame counter does not advance on its DXVK present path.
+python3 "$HERE/patches/optiscaler-dxvk-frame-counter.py" || exit 1
 
 echo "=== [3/7] case-sensitivity shims ==="
 # (a) includes resolvable from a root, incl. the Windows SDK (Softpub.h, Windows.UI.Xaml.Hosting.h)
@@ -133,6 +145,17 @@ printf '#define VER_BUILD_COMMIT "%s"\n' "$(git rev-parse --short HEAD 2>/dev/nu
 iconv -f UTF-16LE -t UTF-8 OptiScaler/OptiScaler.rc | sed 's/\r$//; 1s/^\xEF\xBB\xBF//' > OptiScaler/OptiScaler_utf8.rc
 echo "  ok"
 
+# dll is the ONLY mode that links: the bundled FidelityFX libs are /MD, and the static route dies
+# on four undefined __imp_ C++ locale symbols (docs/dgx/DLSS5.md). The default was left on
+# "static" after that dead-end experiment (2026-09-07), so a plain run failed at link and deleted
+# the last good DLL. A dll-mode build needs Microsoft's genuine CRT DLLs beside the game exe.
+# Objects of the other mode are discarded, because mixing the two also fails at link.
+CRT_MODE="${CRT_MODE:-dll}"
+if [ "$(cat "$OBJ/.crt_mode" 2>/dev/null)" != "$CRT_MODE" ]; then
+  rm -f "$OBJ"/*.obj "$OBJ"/*.obj.log "$B/detours"/*.obj "$B/detours/detours.lib"
+  echo "$CRT_MODE" > "$OBJ/.crt_mode"
+fi
+
 echo "=== [5/7] detours.lib ==="
 mkdir -p "$B/detours"
 if [ ! -f "$B/detours/detours.lib" ]; then
@@ -154,7 +177,6 @@ INCS=(-I "$SHIM" -I OptiScaler -I OptiScaler/include -I external -I external/fre
  -I external/AntiLag2-SDK -I external/latencyflex -I external/streamline -I external/streamline1
  -I external/spdlog/include -I external/magic_enum/include/magic_enum -I external/nvapi
  -I external/nlohmann -I external/RTX40MFG-Unlock -I "$NGX")
-CRT_MODE="${CRT_MODE:-static}"
 CFLAGS=(-target x86_64-pc-windows-msvc -std=c++23 -O2 -DNDEBUG -fms-runtime-lib=$CRT_MODE
  -DUNICODE -D_UNICODE -DWIN32 -D_WINDOWS -D_USRDLL -D_HAS_CXX23=1 -D_CRT_USE_BUILTIN_OFFSETOF
  -Wno-microsoft-string-literal-from-predefined -Wno-microsoft-cast -Wno-ignored-attributes

@@ -1,0 +1,20 @@
+diff --git a/OptiScaler/wrapped/wrapped_swapchain.cpp b/OptiScaler/wrapped/wrapped_swapchain.cpp
+index 174a7e30..a2ef8c6e 100644
+--- a/OptiScaler/wrapped/wrapped_swapchain.cpp
++++ b/OptiScaler/wrapped/wrapped_swapchain.cpp
+@@ -327,6 +327,15 @@ static HRESULT LocalPresent(IDXGISwapChain* pSwapChain, UINT SyncInterval, UINT
+     // DXVK check, it's here because of upscaler time calculations
+     if (IdentifyGpu::getPrimaryGpu().usesDxvk)
+     {
++        // PATCHED (DGXSparkGaming): count presented frames on the DXVK path.
++        // Without this State::frameCount stays 0 under Wine/Proton, and DLSS-NR waits forever
++        // for the submission epoch to move past the one its feature was created in.
++        if (willPresent)
++        {
++            _frameCounter++;
++            State::Instance().frameCount = _frameCounter;
++        }
++
+         if (pPresentParameters == nullptr)
+             presentResult = pSwapChain->Present(SyncInterval, Flags);
+         else

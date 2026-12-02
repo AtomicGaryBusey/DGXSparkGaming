@@ -1,0 +1,7 @@
+818:[14:24:10.943363] [D] LocalPresent 0
+819:[14:24:10.948521] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 0.000 ms
+820:[14:24:10.948862] [D] LocalPresent D3D12CommandQueue captured
+821:[14:24:10.948923] [D] LocalPresent D3D12Device captured
+...
+187560:[14:48:53.517024] [D] LocalPresent 0
+187561:[14:48:53.517559] [D] LocalPresent SyncInterval: 0, Flags: 200, Frametime: 3347.091 ms

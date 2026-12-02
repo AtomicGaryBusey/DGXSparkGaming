@@ -1,0 +1,11 @@
+5962:[14:24:32.738495] [I] Dispatch DLSS-NR running after SR: target 5120x1440, model 5120x1440, guides 3011x847 (preset 0, intensity 1, style 0, build epoch 0)
+21983:[14:26:31.186042] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 1, style 0, build epoch 0)
+55749:[14:32:12.045998] [I] ReportSkipOnce DLSS-NR did not run: it is switched off
+173912:[14:46:29.114019] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 1, style 1, build epoch 0)
+180117:[14:47:34.147259] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 1, style 2, build epoch 0)
+180651:[14:47:39.996342] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 2, style 2, build epoch 0)
+181022:[14:47:44.237800] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 2, style 2, build epoch 0)
+181201:[14:47:46.654551] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 2, style 2, build epoch 0)
+181381:[14:47:49.154519] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 2, style 2, build epoch 0)
+184473:[14:48:20.282540] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 3840x2160, guides 1129x635 (preset 0, intensity 2, style 2, build epoch 0)
+185004:[14:48:26.541794] [I] Dispatch DLSS-NR running after SR: target 1920x1080, model 1920x1080, guides 1129x635 (preset 0, intensity 2, style 2, build epoch 0)

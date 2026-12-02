@@ -26,6 +26,17 @@ premature.
 > out per-frame evaluation. The null result rests on the screen: no control and no `DebugView` mode
 > changed the image. See [what a real integration feeds NR](#what-an-official-integration-feeds-nr-rtx-spark-war-thunder-2026-12-01).
 
+> **⚠️ 2026-12-02: the cause of the September null result is found. NR was created and never
+> evaluated.** Under Wine/Proton the fork's frame counter never advances (its Present wrapper
+> returns early on the DXVK path, before the increment). NR waits for that counter to move past the
+> frame its feature was created in, so it waits forever, silently. In the 24-minute session log:
+> 35,902 Present calls, all at frame counter 0; 10 NR feature creations, all at "build epoch 0";
+> zero "primary feature ready" lines. The fork's author fixed the same thing on 2026-11-28.
+> **This is a Linux-only defect in the mod, not a limit of GB10, the driver or FEX.** The claims
+> below that the pass was inert because of the exposure scan are wrong. A patched build exists and
+> has **not** been run in a game yet, so "NR works on the DGX Spark" is still unproven.
+> Evidence: [`evidence/2026-12-02-dgx-nr-frame-counter/`](../../evidence/2026-12-02-dgx-nr-frame-counter/).
+
 #### What an official integration feeds NR (RTX Spark, War Thunder, 2026-12-01)
 
 The RTX Spark session logged War Thunder's own DLSS 5 NR integration with NVIDIA's NGX logging
@@ -72,9 +83,8 @@ What it points at, untested:
 - **Motion-vector size.** The official integration hands NR motion vectors at output size. The fork
   passes render-size guides (3011x847) for a 5120x1440 frame. That is a real difference, but on its
   own it would explain a wrong image, not an unchanged one.
-- **The host's output path.** `DebugView` is the fork's own compute shader, not NVIDIA's model, and it
-  also failed to change the image. So the next DGX test checks whether anything the fork writes reaches
-  the swapchain at all, before it touches NR's inputs.
+- ~~**The host's output path.**~~ Answered 2026-12-02: `DebugView` did nothing because the whole pass
+  returned early every frame. See the frame-counter callout above.
 Refined 2026-09-05 after a 102-agent adversarial research run ([notes/](../../notes/)) plus first-hand
 probes on this machine. Three-part answer:
 
@@ -565,11 +575,11 @@ is the only knob that changes behaviour at all:
 
 | `RunBeforeSR` | Exposure scan | NR pass | Game |
 |---|---|---|---|
-| `false` (default, post-SR) | **rejects every candidate** | inert — no control in the panel alters a pixel | runs fine |
+| `false` (default, post-SR) | **rejects every candidate** | inert — no control in the panel alters a pixel (**2026-12-02: because it was never evaluated, not because of the scan**) | runs fine |
 | `true` (pre-SR) | **adopts 8 resources** | never builds its feature | **hangs**, killed by the engine watchdog |
 
-**Neither produces working Neural Rendering on this stack.** Post-SR, NR cannot find anything to
-work on. Pre-SR, it finds resources and the game wedges before the pass ever runs.
+**Neither produces working Neural Rendering on this stack.** Post-SR, ~~NR cannot find anything to
+work on~~ NR is never evaluated (corrected 2026-12-02, see the callout near the top). Pre-SR, it finds resources and the game wedges before the pass ever runs.
 
 The pre-SR hang is extremely reproducible — three crashes, byte-identical signature:
 

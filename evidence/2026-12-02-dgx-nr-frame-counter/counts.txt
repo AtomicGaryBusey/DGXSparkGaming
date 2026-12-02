@@ -1,0 +1,14 @@
+# source log: ~/dgx-gaming-work/evidence/OptiScaler-5120x1440-142657.log (not in git, 21 MB)
+sha256 dd3768a745bf50293c6115a1ed2f114576e1e3534482103926370f5867cbcff5
+lines 187616
+first_line [14:23:45.030252]
+last_line [14:48:57.706234]
+LocalPresent_calls 35902
+LocalPresent_counter_values  35902 LocalPresent 0;
+Calling_original_present 0
+hkvkQueuePresentKHR_lines 50561
+hkslEvaluateFeature 9634
+NR_feature_creations 10
+NR_creations_at_build_epoch_0 10
+NR_primary_feature_ready 0
+NR_evaluate_errors 0

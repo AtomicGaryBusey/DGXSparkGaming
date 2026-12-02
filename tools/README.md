@@ -70,6 +70,7 @@ id Tech 4 x87 crash. That question is now permanently unanswerable.
 | **`isa-probe.sh [filter]`** | Testing a CPU-semantics hypothesis. Freestanding probes whose correct answers come from the Intel SDM. |
 | **`setup-x86-linux-cross.sh`** | Building a native x86 Linux ELF here (an upstream reproducer, or any probe that needs glibc and pthreads). Ubuntu's own cross gcc into a local prefix, no sudo. `FEXBash -c gcc` is NOT an x86 compiler: it falls through to the host's aarch64 gcc. |
 | **`check-links.py`** | After moving or renaming ANY Markdown section. Checks every relative link and `#anchor` in tracked `.md` files against GitHub's heading slugs; `--anchors` lists them for a before/after diff. A dead anchor on GitHub fails silently (the page just opens at the top). |
+| **`img-diff.py ON.png OFF.png`** | When a feature is supposed to change pixels. Prints mean absolute difference and the share of pixels over 0/4/16/48, and writes an amplified difference image. `--crop` keeps HUD text and moving foliage out of the numbers. Take an OFF/OFF pair first: that is the noise floor. |
 
 **Why `signature-check.sh` exists.** `vkGetPhysicalDeviceDescriptorSizeEXT` was cited for
 months as the root cause of three AAA titles. Cyberpunk 2077 emits it 16 times and runs
@@ -112,6 +113,7 @@ under both JITs because it clobbered its own jump target.
 | **`fex-inject-tests.sh`** | Testing whether Windows-side injection survives translation. |
 | **`build-rtx-spark-kit.sh`** | Preparing for the RTX Spark (Windows on Arm, Prism). Builds the isa-probes as PE32 (only their two syscalls rewritten), plus the WGL/CPUID/x87-context/namedobj/hook probes, into one folder with a PowerShell grader. `SMOKE=1` verifies the port under Wine/FEX first. |
 | **`build-optiscaler-nr.sh` / `build-dlssnr-addon.sh`** | The DLSS-5 Neural Rendering work. |
+| **`optiscaler-nr-arm.sh status\|arm\|disarm <appid> <exe-dir>`** | Puts the OptiScaler + NR rig into a game and takes ALL of it out again, from a manifest of what it placed. Refuses to overwrite a file it did not place. The NR model is symlinked from your own retail copy, never copied. `status` prints the hashes to record with a result. |
 
 ---
 

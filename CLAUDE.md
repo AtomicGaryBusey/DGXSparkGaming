@@ -65,6 +65,14 @@ failure it prevents — because that rationale is the point of this repo. Curren
   a GPL-3.0 fork whose bundled libs were verified byte-identical to upstream first. Patches are
   idempotent; every one is a clang-vs-MSVC portability fix, documented in the script header.
   **Built 2026-09-07, never yet run in a game.**
+- **`tools/optiscaler-nr-arm.sh {status|arm|disarm} <appid> <exe-dir>`** — places the whole OptiScaler
+  + NR rig (proxy DLL, forwarder, Microsoft CRT, ini, registry overrides) and removes it from a
+  manifest. Refuses to overwrite files it did not place; symlinks the NR model, never copies it.
+  **`build-optiscaler-nr.sh` now applies a behaviour fix too** (`patches/optiscaler-dxvk-frame-counter.py`):
+  without it NR is created and never evaluated under Proton, which is why the 2026-09-07 run did
+  nothing. Evidence: `evidence/2026-12-02-dgx-nr-frame-counter/`.
+- **`tools/img-diff.py ON.png OFF.png`** — numbers and a difference image for a screenshot pair.
+  Use it for any "did the feature change the picture" claim, against an OFF/OFF noise floor.
 - **`tools/experiment.sh`** — runs ONE controlled experiment end to end and makes its inputs part
   of its output: refuses to start if the game is running, snapshots foreign-owned config, applies
   `--set 'Section:Key=value'` showing old -> new, clears the evidence you name, watches, then diffs
@@ -596,6 +604,7 @@ run the tool, then act.**
 | test any id Tech 4 title | **`tools/idtech4-prep.sh <appid>`** | The engine prints its whole x87 environment one line before dying, and this log went months without turning the log on |
 | blame a game's launcher | **`tools/make-launcher-shim.sh`** | The engine usually works: Far Cry's Dunia renders fine when the exe is started directly, and Cyberpunk needed a 10 KB shim after ~10 failed hand-offs |
 | A/B a Prism setting on RTX Spark, or report a Prism result | **`tools/Windows-on-ARM-Tools/prism-flags/Set-PrismFlags.ps1`** (`-Path x.exe` shows the current flags) | Every A/B on 2026-12-01 needed a dialog click per copy, and the only proof of the mode was a registry read afterwards. Set it from the script, read it back, and record it with the result |
+| claim a feature changed (or did not change) the image | **`tools/img-diff.py`** on a screenshot pair, after an OFF/OFF pair | "3,983 evaluates" was published while the picture was identical; and "no visible change" hid a pass that was never evaluated. Both were impressions |
 | edit a guard hook | **`.claude/hooks/test-guards.sh`** | 34 cases (+4 Windows-only under Git Bash), every one a real command, a real false positive, or a real fail-open (the RTX Spark laptop, 2026-12-01). Rule 3 once blocked an `echo` that merely CONTAINED `-applaunch` |
 
 ## Common requests & how to handle them
