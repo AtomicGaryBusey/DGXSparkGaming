@@ -111,6 +111,42 @@ doubting the human** — the probe is the thing more likely to be incomplete.
 
 It has no bearing on any gaming result.
 
+## RTX Spark: NOT a fixed platform (measured 2026-12-01)
+
+The RTX Spark is a different machine class, not a third DGX Spark:
+- It runs **Windows 11**, not DGX OS.
+- x86 code runs under **Microsoft Prism**, not FEX/Box64 under Wine/Proton.
+- RAM, the GPU memory split, power envelope and possibly the GPU bin **vary by unit and by
+  setting**.
+
+So every performance or compatibility result from it must carry the values below. **None of
+the DGX translator findings transfer by default.** What does is in
+`notes/2026-12-01-rtx-spark-day1.md`.
+
+Measured on AGB's unit, a **Microsoft Surface Laptop Ultra**. Read via CIM
+(`Win32_ComputerSystem`, `Win32_OperatingSystem`, `Win32_Processor`, `Win32_VideoController`)
+and the registry; nothing here comes from a review.
+
+| | Value | Variable? |
+|---|---|---|
+| Platform detect | `Win32_ComputerSystem.SystemFamily` = `Surface` (Model `Microsoft Surface Laptop Ultra`) | per vendor |
+| GPU | PCI `VEN_10DE&DEV_2E03&SUBSYS_01091414&REV_A1`, "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)". This settles 6144 vs 5120 cores **for this unit** | possibly per SKU (2E03 vs 2E06) |
+| DGX Spark GPU, for comparison | `10de:2E12` (GB10). A different device ID: the two are at least not the same SKU | — |
+| Driver | 32.0.16.2147. OpenGL reports `4.6.0 NVIDIA 621.47` | yes |
+| OS | Windows 11 Pro **26H1**, build **28000.3620**, ARM64 | yes |
+| CPU | `NVIDIA RTX Spark N1X`, 20 cores / 20 logical processors (no SMT) | — |
+| Memory visible to Windows | **64.0 GB**. Consistent with the default 64/64 system/GPU split, but **inferred**: not yet read from the NVIDIA app | **yes** (split adjustable) |
+| Power | Balanced plan, on AC | **yes**: record with every perf result |
+| Storage | 953 GB `C:` | per unit |
+| x86 translator | Prism, with **per-exe settings** (`tools/win/Set-PrismFlags.ps1`) | **yes**: record the exe's `Layers` value with every result |
+
+Third-party figures that remain **unverified** here:
+- 10 performance + 10 efficiency cores (StorageReview)
+- LPDDR5X-9400, ~300 GB/s theoretical, ~122 GB/s STREAM Triad
+- the 45–80 W shared envelope
+- StorageReview's hard power-offs under sustained all-core load. Check Event Viewer for
+  Kernel-Power 41 before blaming a game for a "crash".
+
 ## Target priority for the launcher (AGB, 2026-09-08)
 
 **The DGX Spark is the primary and only committed target.** RTX Spark is a *nice-to-have* —

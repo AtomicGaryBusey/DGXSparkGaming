@@ -1,0 +1,39 @@
+leaf 0: max=0xd vendor=Virtual CPU 
+leaf 1: eax=00000f4a (fam=15 model=4 step=10) ebx=13140000 ecx=02982203 edx=17808911
+ leaf1.EDX:
+  FPU                          bit  0 = 1
+  VME                          bit  1 = 0
+  DE  (debug ext)              bit  2 = 0
+  PSE (page size ext)          bit  3 = 0
+  TSC                          bit  4 = 1
+  CX8                          bit  5 = 0
+  CMOV                         bit 15 = 1
+  CLFSH                        bit 19 = 0
+  MMX                          bit 23 = 1
+  FXSR                         bit 24 = 1
+  SSE                          bit 25 = 1
+  SSE2                         bit 26 = 1
+  HTT                          bit 28 = 1
+ leaf1.ECX:
+  SSE3                         bit  0 = 1
+  SSSE3                        bit  9 = 1
+  SSE4.1                       bit 19 = 1
+  SSE4.2                       bit 20 = 1
+  XSAVE                        bit 26 = 0
+  OSXSAVE                      bit 27 = 0
+  AVX                          bit 28 = 0
+  HYPERVISOR                   bit 31 = 0
+leaf 7.0: ebx=00002000 ecx=00000000 edx=00000000
+  AVX2                         bit  5 = 0
+  HYBRID(edx)                  bit 15 = 0
+leaf 8000_0000: max=0x80000008
+leaf 8000_0001: ecx=00000101 edx=28100800
+  MMX                          bit 23 = 0
+  FXSR                         bit 24 = 0
+  FXSR_OPT                     bit 25 = 0
+  1GB pages                    bit 26 = 0
+  RDTSCP                       bit 27 = 1
+  LM                           bit 29 = 1
+  3DNowExt                     bit 30 = 0
+  3DNow                        bit 31 = 0
+brand: '                          Virtual CPU @ 4.00GHz'

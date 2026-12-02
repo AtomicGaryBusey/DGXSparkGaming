@@ -1,0 +1,15 @@
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\a3store.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\cpuid.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\x87tags.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\x87top.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\a3store.32-newcpu.exe	~ ARM64SHOWAVX
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\cpuid.32-newcpu.exe	~ ARM64SHOWAVX
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\x87tags.32-newcpu.exe	~ ARM64SHOWAVX
+%USERPROFILE%\rtx-spark-kit\rtx-spark-kit\x87top.32-newcpu.exe	~ ARM64SHOWAVX
+%USERPROFILE%\rtx-spark-kit-2\rtx-spark-kit\a3store.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit-2\rtx-spark-kit\cpuid.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit-2\rtx-spark-kit\x87prec.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit-2\rtx-spark-kit\x87sw.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit-2\rtx-spark-kit\x87tags.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit-2\rtx-spark-kit\x87top.32-fp80.exe	~ ARM64ENABLESTRONGFLOAT
+%USERPROFILE%\rtx-spark-kit-2\rtx-spark-kit\cpuidprobe32-newcpu.exe	~ ARM64SHOWAVX

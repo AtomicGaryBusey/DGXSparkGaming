@@ -1,0 +1,20 @@
+32-bit named-object collision probe (50 reps each)
+--------------------------------------------------------------
+  anchors: mutex=000001a0 event=000001a4 sem=000001a8 map=000001ac
+  CreateMutexA (existing)          handle=1b0        err=183    ALREADY_EXISTS <- collision
+  CreateEventA (existing)          handle=1b0        err=183    ALREADY_EXISTS <- collision
+  CreateSemaphoreA (existing)      handle=1b0        err=183    ALREADY_EXISTS <- collision
+  CreateFileMappingA (existing)    handle=1b4        err=183    ALREADY_EXISTS <- collision
+  CreateFileA CREATE_NEW (exists)  handle=ffffffff   err=80     created (no collision)
+  CreateDirectoryA (exists)        handle=0          err=183    ALREADY_EXISTS <- collision
+  CreateFileA OPEN_EXISTING (missing) handle=ffffffff   err=2      created (no collision)
+  CreateFileA CREATE_ALWAYS (exists) handle=1b4        err=183    ALREADY_EXISTS <- collision
+  RemoveDirectoryA (missing)       handle=0          err=2      FAILED
+--------------------------------------------------------------
+Produced ~300 name collisions. Count faults in the Wine trace with a
+pattern ANCHORED to the trace prefix, e.g. grep -c ':seh:.*c000''0005'.
+Do NOT grep for the bare fault code: an earlier revision of this probe
+printed the literal search strings in this very block, and the grep then
+matched the probe's own stdout and reported a fault that never happened.
+Zero faults here means name collisions are NOT the trigger, and the
+id Tech 4 fault stays an open question. Do not guess a third time.

@@ -1,0 +1,5 @@
+target=00007ff7526f1534 replacement=00007ff7526f14d4 rel32=-101
+pre-hook  target()=0xAAAA   first bytes: 55 48 89
+patched (5-byte E9 rel32); first bytes now: E9 9B FF
+post-hook target()=0xBBBB
+RESULT: HOOK WORKS - runtime code patching takes effect under this translator

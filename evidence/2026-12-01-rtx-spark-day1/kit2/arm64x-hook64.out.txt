@@ -1,0 +1,31 @@
+ARM64X export inline-hook probe (x64 process)
+--------------------------------------------------------------
+IsWow64Process2: process=0x0000 native=0xaa64 ARM64
+(an x64 process reports process=0x0000: it is not WOW64, even under Prism)
+
+== what x64 code sees at each export ==
+  d3d11!D3D11CreateDevice @ 00007ffecb8d2060  (d3d11.dll+0x2060)
+    module PE Machine (in memory) = 0x8664 AMD64
+    bytes    48 8B C4 48 89 58 20 55 5D E9 42 22 13 00 CC CC 48 8B C4 48 89 58 20 55 5D E9 E2 22 13 00 CC CC
+    hop 1: first instruction is not a jump; stop here
+  dxgi!CreateDXGIFactory1 @ 00007ffecfb42010  (dxgi.dll+0x2010)
+    module PE Machine (in memory) = 0x8664 AMD64
+    bytes    48 8B C4 48 89 58 20 55 5D E9 E2 08 12 00 CC CC 48 8B C4 48 89 58 20 55 5D E9 D2 09 12 00 CC CC
+    hop 1: first instruction is not a jump; stop here
+
+== d3d11!D3D11CreateDevice ==
+  rel32 from D3D11CreateDevice to the replacement: would NOT reach (distance 0x6d6900b47)
+  BASE     hr=0x00000001
+  NOFLUSH  hr=0x1234abcd  HOOKED (replacement ran)
+  FLUSH    hr=0x1234abcd  HOOKED (replacement ran)
+  RESTORE  hr=0x00000001  original back
+
+== dxgi!CreateDXGIFactory1 ==
+  rel32 from CreateDXGIFactory1 to the replacement: would NOT reach (distance 0x6dab70abd)
+  BASE     hr=0x00000000
+  NOFLUSH  hr=0x1234abcd  HOOKED (replacement ran)
+  FLUSH    hr=0x1234abcd  HOOKED (replacement ran)
+  RESTORE  hr=0x00000000  original back
+--------------------------------------------------------------
+RESULT: EXPORT HOOKS WORK - x64 inline patches on d3d11/dxgi take effect and restore
+NOFLUSH is informational: real hookers flush, so only FLUSH decides the verdict.

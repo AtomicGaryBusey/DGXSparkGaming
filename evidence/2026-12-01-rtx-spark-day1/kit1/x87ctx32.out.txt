@@ -1,0 +1,14 @@
+x87 tag word across Wine context conversion (32-bit PE)
+---------------------------------------------------------------------------
+A  empty, no Win32 call                CW=037f SW=0000 TW=ffff TOP=0 FIP=00000000  [OK]
+B  3 pushes, no Win32 call             CW=037f SW=2800 TW=03ff TOP=5 FIP=00000000  [OK]
+C  3 pushes + Sleep(0)                 CW=037f SW=2800 TW=03ff TOP=5 FIP=00000000  [OK]
+D  3 pushes + Sleep(10)                CW=037f SW=2800 TW=03ff TOP=5 FIP=00000000  [OK]
+E  EMPTY + Sleep(10)                   CW=037f SW=0000 TW=ffff TOP=0 FIP=00000000  [OK]
+G  3 pushes + OutputDebugStringA       CW=037f SW=2800 TW=03ff TOP=5 FIP=00000000  [OK]
+H  EMPTY + OutputDebugStringA          CW=037f SW=0000 TW=ffff TOP=0 FIP=00000000  [OK]
+F  3 pushes + caught exception         CW=037f SW=2800 TW=03ff TOP=5 FIP=00000000  [OK]
+---------------------------------------------------------------------------
+id Tech 4 verdict: an empty stack across a Win32 call reads TW=ffff -> engine would be happy
+Quake 4 observed CW=013f TAGS=ffc0 TOP=0; anything matching that shape here
+localises the bug to Wine's 32<->64-bit CONTEXT conversion, not to FEX.

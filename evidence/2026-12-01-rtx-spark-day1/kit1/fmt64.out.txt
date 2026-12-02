@@ -1,0 +1,4 @@
+formats reported by the driver: 260
+SetPixelFormat  succeeded on 236 / 260 formats (first ok: 1)
+wglCreateContext succeeded on 236 formats (first ok: 1)
+VERDICT: format 1 works here.

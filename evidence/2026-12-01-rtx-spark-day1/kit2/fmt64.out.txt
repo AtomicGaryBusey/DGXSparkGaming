@@ -1,0 +1,29 @@
+formats reported by the driver: 260
+  REFUSED 237 err=1004  flags=0x00000078 type=RGBA color=24 depth=32 stencil=8 accum=64 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 238 err=1004  flags=0x00000078 type=RGBA color=24 depth=16 stencil=8 accum=64 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 239 err=1004  flags=0x00000078 type=RGBA color=24 depth=32 stencil=8 accum=64 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 240 err=1004  flags=0x00000078 type=RGBA color=24 depth=16 stencil=8 accum=64 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 241 err=1004  flags=0x00000078 type=INDEX color=24 depth=32 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 242 err=1004  flags=0x00000078 type=INDEX color=24 depth=16 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 243 err=1004  flags=0x00000078 type=RGBA color=16 depth=32 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 244 err=1004  flags=0x00000078 type=RGBA color=16 depth=16 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 245 err=1004  flags=0x00000078 type=RGBA color=16 depth=32 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 246 err=1004  flags=0x00000078 type=RGBA color=16 depth=16 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 247 err=1004  flags=0x00000078 type=INDEX color=16 depth=32 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 248 err=1004  flags=0x00000078 type=INDEX color=16 depth=16 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 249 err=1004  flags=0x00000078 type=RGBA color= 8 depth=32 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 250 err=1004  flags=0x00000078 type=RGBA color= 8 depth=16 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 251 err=1004  flags=0x00000078 type=RGBA color= 8 depth=32 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 252 err=1004  flags=0x00000078 type=RGBA color= 8 depth=16 stencil=8 accum=32 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 253 err=1004  flags=0x00000078 type=INDEX color= 8 depth=32 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 254 err=1004  flags=0x00000078 type=INDEX color= 8 depth=16 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 255 err=1004  flags=0x00000078 type=RGBA color= 4 depth=32 stencil=8 accum=16 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 256 err=1004  flags=0x00000078 type=RGBA color= 4 depth=16 stencil=8 accum=16 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 257 err=1004  flags=0x00000078 type=RGBA color= 4 depth=32 stencil=8 accum=16 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 258 err=1004  flags=0x00000078 type=RGBA color= 4 depth=16 stencil=8 accum=16 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 259 err=1004  flags=0x00000078 type=INDEX color= 4 depth=32 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+  REFUSED 260 err=1004  flags=0x00000078 type=INDEX color= 4 depth=16 stencil=8 accum=0 aux=0 overlay/underlay=0x00 GENERIC_FORMAT SUPPORT_GDI DRAW_TO_BITMAP NOT_DRAW_TO_WINDOW
+SetPixelFormat  succeeded on 236 / 260 formats (first ok: 1)
+wglCreateContext succeeded on 236 formats (first ok: 1)
+refused with dwFlags=0x00000078: 24 format(s)
+VERDICT: format 1 works here.
