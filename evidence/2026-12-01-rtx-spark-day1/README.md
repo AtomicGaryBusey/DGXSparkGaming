@@ -49,6 +49,7 @@ Every probe's answers come from the Intel SDM or its own source header.
 | `kit1/namedobj32.out.txt` | File and named-object collision error codes |
 | `kit1/cpuidprobe32.out.txt`, `kit1/cpuidprobe64.out.txt` | CPUID as a 32-bit and as a 64-bit process (kit 1: the "CX8 bit 5" line is really MSR) |
 | `kit1/hook64.out.txt` | Inline hook of a function in the probe's **own** exe. Does not test system DLLs |
-| `kit2/arm64x-hook64.out.txt` | Inline hook of `d3d11!D3D11CreateDevice` and `dxgi!CreateDXGIFactory1` from an x64 process |
+| `kit2/arm64x-hook64.out.txt` | Inline hook of `d3d11!D3D11CreateDevice` and `dxgi!CreateDXGIFactory1` from an x64 process. Its jump-follower stopped at hop 1, because the fast-forward sequence's jmp is at +9 |
+| `kit2/arm64x-hook64-v2.out.txt` | The same probe rebuilt from `cd28e1f` (exe sha256 `d2f63802…7e7a`, 0 warnings with `-Wall -Wextra`). Follows the jmp at +9: `D3D11CreateDevice` → `d3d11.dll+0x1342b0` (predicted before the run), `CreateDXGIFactory1` → `dxgi.dll+0x122900`. Both targets open with an ARM64 prologue: `d503237f` (PACIBSP), then STP pre-index (`a9bc53f3` = `stp x19,x20,[sp,#-64]!`; `a9be7bfd` = `stp x29,x30,[sp,#-32]!`). So each x64 entry stub jumps straight into native ARM64EC code in the same DLL. Hook verdict unchanged |
 
 Every `.out.txt` is the probe's stdout with CRLF normalised to LF and nothing else changed.
