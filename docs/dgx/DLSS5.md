@@ -18,6 +18,47 @@
 visible change. See [the correction](#optiscaler-runs-on-gb10--but-nr-does-not-apply-per-frame-2026-09-07),
 including the claim this log got wrong first. "Impossible" was always the wrong word; "it runs" was
 premature.
+
+> **⚠️ 2026-12-01: "dispatches only twice" misreads the counter.** In the fork's source
+> (`shaders/dlssnr/DlssNr_Dx12.cpp`, build 6cdb5f7), `DLSS-NR running after SR` is logged once per
+> **feature creation**, and `DLSS-NR guides` only when the guide shapes change. Neither counts
+> evaluations, and the fork logs no per-frame NR line at all. So the log neither shows nor rules
+> out per-frame evaluation. The null result rests on the screen: no control and no `DebugView` mode
+> changed the image. See [what a real integration feeds NR](#what-an-official-integration-feeds-nr-rtx-spark-war-thunder-2026-12-01).
+
+#### What an official integration feeds NR (RTX Spark, War Thunder, 2026-12-01)
+
+The RTX Spark session logged War Thunder's own DLSS 5 NR integration with NVIDIA's NGX logging
+switch, with nothing injected. Evidence:
+[`evidence/2026-12-01-warthunder-dlssnr-ngx-log/`](../../evidence/2026-12-01-warthunder-dlssnr-ngx-log/).
+I checked the log here: 663 `EvaluateFeature` calls, 0 "Unsupported GPU architecture" lines.
+
+| | War Thunder, official (RTX Spark) | OptiScaler fork, post-SR (DGX Spark, Cyberpunk) |
+|---|---|---|
+| NR runtime | `nvngx_dlssnr` 310.9.16, win-arm64ec | 310.8 snippet, x86-64 under FEX |
+| GPU gate | passes on N1X (`m_gpuArch = 0x1b0`, compute capability 12.1, same as GB10) | not recorded |
+| Pixels | change: mean abs diff 14.9/12.9/11.3 on a parked view, clean on the static tank | no change from any control, including `DebugView` |
+| Evaluations | one per frame (663 in 30 s at about 19 fps) | not logged by the fork |
+| Network size | output, 3270x2180 | output, 5120x1440 |
+| Colour | 3270x2180 (output size) | 5120x1440 (output size) |
+| Motion vectors | **3270x2180, scale 3270x2180 (output size)** | **3011x847, scale 3011x847 (render size)** |
+| Exposure | **none passed** | scanned for, every candidate rejected |
+| `ScalingRatio` | not logged by this runtime | unset |
+
+What this settles:
+- **The GPU is not the blocker.** A compute-capability-12.1 part passes NR's architecture gate and
+  changes pixels. GB10 reports the same 12.1, and both 310.9.16 builds carry kernels for `sm_120`
+  only. That retires the architecture doubt for GB10.
+- **Exposure is not required.** The official integration passes none, so the rejected exposure scan
+  is not why the DGX run did nothing. In the fork, exposure feeds only its white-point estimate.
+
+What it points at, untested:
+- **Motion-vector size.** The official integration hands NR motion vectors at output size. The fork
+  passes render-size guides (3011x847) for a 5120x1440 frame. That is a real difference, but on its
+  own it would explain a wrong image, not an unchanged one.
+- **The host's output path.** `DebugView` is the fork's own compute shader, not NVIDIA's model, and it
+  also failed to change the image. So the next DGX test checks whether anything the fork writes reaches
+  the swapchain at all, before it touches NR's inputs.
 Refined 2026-09-05 after a 102-agent adversarial research run ([notes/](../../notes/)) plus first-hand
 probes on this machine. Three-part answer:
 
