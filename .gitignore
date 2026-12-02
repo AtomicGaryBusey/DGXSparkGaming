@@ -7,3 +7,6 @@ tools/fex-tests/*.dll
 
 # Local tooling cache — a code-index database, not project content.
 .codegraph/
+
+# Set-NgxLogging.ps1 restore point (machine state, not project content)
+tools/win/NgxLogging-backup.json
