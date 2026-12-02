@@ -35,6 +35,18 @@ slide:
 | `OptiScaler/inputs/FfxApiExe_Dx12.cpp` | Five file-local shims are declared `extern` in a header and defined there too; `static` after an `extern` declaration keeps external linkage, so they collide. Renamed. |
 | `OptiScaler/framegen/ffx/FSRFG_Dx12.cpp` | `_version = {}` is ambiguous between implicit copy-assign and `feature_version::operator=(const version_t&)`. |
 
+## `community-shaders-2.0.1-arm64-vfunc-hooks.patch` (2026-12-02)
+
+A unified diff against [Community Shaders](https://github.com/doodlum/skyrim-community-shaders)
+(GPL-3.0) at the 2.0.1 release commit `b4ad52aa3`. Unlike the OptiScaler patches, this one **is** a
+behaviour change: on an ARM64 host, `stl::detour_vfunc` swaps the vtable slot (CS's own
+`Util::VTableHookFallback`) instead of inline-patching the method with x64 Detours, which there
+overwrites ARM64EC code and crashes. Why, and the before/after logs:
+[`../../evidence/2026-12-02-skyrimse-cs-arm64ec-crash/`](../../evidence/2026-12-02-skyrimse-cs-arm64ec-crash/).
+Applied by `tools/build-community-shaders-arm64.ps1`. It is a `.patch` because it targets one
+pinned commit; re-cut it for a new release. `.gitattributes` keeps it LF (`-text`): a CRLF copy
+fails `git apply` against CS's LF sources, which happened once.
+
 ## A note on the format
 
 These are Python string replacements rather than unified diffs. That is deliberate: a `.patch`

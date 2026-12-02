@@ -1,0 +1,3 @@
+# Patches must stay byte-exact: `git apply` matches context lines, and core.autocrlf=true on
+# the RTX Spark would otherwise check them out as CRLF against LF upstream sources (2026-12-02).
+*.patch -text

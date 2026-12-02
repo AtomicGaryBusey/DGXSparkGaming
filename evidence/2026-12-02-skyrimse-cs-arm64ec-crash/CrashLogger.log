@@ -1,0 +1,343 @@
+[08:10:32.527] [36344] [I] CrashLogger v1-27-0-0
+[08:10:32.530] [36344] [I] installed BSModelDB::Demand model-path tracker
+[08:10:32.530] [36344] [I] installed BSResource::ID::ID path recorder
+[08:10:32.531] [36344] [I] Crash Logs will be written to C:\Users\zebet\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE
+[08:10:32.531] [36344] [I] installed crash handlers
+[08:10:32.531] [36344] [I] Thread dump hotkey monitoring started (Ctrl+Shift+F12)
+[08:10:32.531] [36344] [I] CrashLogger has finished loading.
+[08:10:35.910] [36344] [I] Symcache not found at not defined
+[08:10:35.911] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+016E1D0 (searchPath Data/SKSE/Plugins)
+[08:10:35.916] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+016E1D0	PDB signature mismatch
+[08:10:35.922] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+01C9300 (searchPath Data/SKSE/Plugins)
+[08:10:35.923] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+01C9300	PDB signature mismatch
+[08:10:35.924] [15568] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+0351B80 (searchPath Data/SKSE/Plugins)
+[08:10:35.924] [15568] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+0351B80	PDB signature mismatch
+[08:10:35.925] [36344] [I] Backfilled 2 void* pointers with known object information across all analysis
+[08:10:35.926] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E (searchPath Data/SKSE/Plugins)
+[08:10:35.946] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:35.976] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:595 bool ImGui_ImplDX11_CreateDeviceObjects(void) [?ImGui_ImplDX11_CreateDeviceObjects@@YA_NXZ]
+[08:10:35.976] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:595 bool ImGui_ImplDX11_CreateDeviceObjects(void) [?ImGui_ImplDX11_CreateDeviceObjects@@YA_NXZ]
+[08:10:35.978] [33752] [I] Attempting to load pdb for C:/Windows/System32/DriverStore/FileRepository/nv_surface_woaig.inf_arm64_9f8dd2b3d4d08f5d/nvwgf2umaxec.dll+0A4C9C4 (searchPath Data/SKSE/Plugins)
+[08:10:35.978] [33752] [I] Failed to open pdb for dll C:/Windows/System32/DriverStore/FileRepository/nv_surface_woaig.inf_arm64_9f8dd2b3d4d08f5d/nvwgf2umaxec.dll+0A4C9C4	PDB signature mismatch
+[08:10:35.979] [24252] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725 (searchPath Data/SKSE/Plugins)
+[08:10:35.994] [24252] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.013] [24252] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:669 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:36.013] [24252] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:669 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:36.014] [31708] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21216A0 (searchPath Data/SKSE/Plugins)
+[08:10:36.028] [31708] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21216A0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.046] [31708] [I] Symbol returning:  Upscaling globals::features::upscaling [?upscaling@features@globals@@3UUpscaling@@A]
+[08:10:36.046] [31708] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21216A0:  Upscaling globals::features::upscaling [?upscaling@features@globals@@3UUpscaling@@A]
+[08:10:36.047] [25756] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21AA251 (searchPath Data/SKSE/Plugins)
+[08:10:36.062] [25756] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21AA251 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.079] [25756] [I] Symbol returning:  static ProfilingRenderer::TimingMode ProfilingRenderer::timingMode [?timingMode@ProfilingRenderer@@0W4TimingMode@1@A]
+[08:10:36.079] [25756] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21AA251:  static ProfilingRenderer::TimingMode ProfilingRenderer::timingMode [?timingMode@ProfilingRenderer@@0W4TimingMode@1@A]
+[08:10:36.080] [26564] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D (searchPath Data/SKSE/Plugins)
+[08:10:36.095] [26564] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.113] [26564] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:676 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:36.113] [26564] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:676 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:36.114] [34956] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F (searchPath Data/SKSE/Plugins)
+[08:10:36.130] [34956] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.148] [34956] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:608 void ImGui_ImplDX11_InvalidateDeviceObjects(void) [?ImGui_ImplDX11_InvalidateDeviceObjects@@YAXXZ]
+[08:10:36.148] [34956] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:608 void ImGui_ImplDX11_InvalidateDeviceObjects(void) [?ImGui_ImplDX11_InvalidateDeviceObjects@@YAXXZ]
+[08:10:36.149] [33040] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+01BAC90 (searchPath Data/SKSE/Plugins)
+[08:10:36.150] [33040] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+01BAC90	PDB signature mismatch
+[08:10:36.151] [25904] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21216A0 (searchPath Data/SKSE/Plugins)
+[08:10:36.165] [25904] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21216A0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.182] [25904] [I] Symbol returning:  Upscaling globals::features::upscaling [?upscaling@features@globals@@3UUpscaling@@A]
+[08:10:36.183] [25904] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21216A0:  Upscaling globals::features::upscaling [?upscaling@features@globals@@3UUpscaling@@A]
+[08:10:36.183] [14708] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C388 (searchPath Data/SKSE/Plugins)
+[08:10:36.198] [14708] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C388 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.214] [14708] [I] Symbol returning:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.215] [14708] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C388:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.215] [36744] [I] Attempting to load pdb for C:/Windows/SYSTEM32/apphelp.dll+005F38C (searchPath Data/SKSE/Plugins)
+[08:10:36.216] [36744] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/apphelp.dll+005F38C	PDB signature mismatch
+[08:10:36.217] [5940 ] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1 (searchPath Data/SKSE/Plugins)
+[08:10:36.217] [5940 ] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1	PDB signature mismatch
+[08:10:36.218] [4328 ] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A (searchPath Data/SKSE/Plugins)
+[08:10:36.218] [4328 ] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A	PDB signature mismatch
+[08:10:36.219] [24852] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E (searchPath Data/SKSE/Plugins)
+[08:10:36.219] [24852] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E	PDB signature mismatch
+[08:10:36.220] [24852] [I] Found unhandled type:	(INIPrefSettingCollection*)	.?AVINIPrefSettingCollection@@ [INIPrefSettingCollection]
+[08:10:36.220] [24852] [I] Found unhandled type:	(INIPrefSettingCollection*)	.?AVINISettingCollection@@ [INISettingCollection]
+[08:10:36.220] [24852] [I] Found unhandled type:	(INIPrefSettingCollection*)	.?AV?$SettingCollectionList@VSetting@@@@ [SettingCollectionList<Setting>]
+[08:10:36.220] [24852] [I] Found unhandled type:	(INIPrefSettingCollection*)	.?AV?$SettingCollection@VSetting@@@@ [SettingCollection<Setting>]
+[08:10:36.220] [30848] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00F820C (searchPath Data/SKSE/Plugins)
+[08:10:36.221] [30848] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00F820C	PDB signature mismatch
+[08:10:36.222] [30628] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00775F8 (searchPath Data/SKSE/Plugins)
+[08:10:36.222] [30628] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00775F8	PDB signature mismatch
+[08:10:36.223] [15568] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+0220F68 (searchPath Data/SKSE/Plugins)
+[08:10:36.223] [15568] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+0220F68	PDB signature mismatch
+[08:10:36.224] [23444] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+0220F68 (searchPath Data/SKSE/Plugins)
+[08:10:36.224] [23444] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+0220F68	PDB signature mismatch
+[08:10:36.225] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21AA251 (searchPath Data/SKSE/Plugins)
+[08:10:36.239] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21AA251 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.256] [36344] [I] Symbol returning:  static ProfilingRenderer::TimingMode ProfilingRenderer::timingMode [?timingMode@ProfilingRenderer@@0W4TimingMode@1@A]
+[08:10:36.256] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+21AA251:  static ProfilingRenderer::TimingMode ProfilingRenderer::timingMode [?timingMode@ProfilingRenderer@@0W4TimingMode@1@A]
+[08:10:36.257] [33752] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C204 (searchPath Data/SKSE/Plugins)
+[08:10:36.271] [33752] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C204 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.288] [33752] [I] Symbol returning:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.288] [33752] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C204:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.289] [24252] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C1F0 (searchPath Data/SKSE/Plugins)
+[08:10:36.303] [24252] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C1F0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.320] [24252] [I] Symbol returning:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.320] [24252] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C1F0:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.321] [31708] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C (searchPath Data/SKSE/Plugins)
+[08:10:36.335] [31708] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.353] [31708] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:789 void Menu::Init(void) [?Init@Menu@@QEAAXXZ]
+[08:10:36.353] [31708] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:789 void Menu::Init(void) [?Init@Menu@@QEAAXXZ]
+[08:10:36.354] [25756] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C1F0 (searchPath Data/SKSE/Plugins)
+[08:10:36.368] [25756] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C1F0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.385] [25756] [I] Symbol returning:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.385] [25756] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+219C1F0:  Menu `static Menu * Menu::GetSingleton(void)'::`2'::menu [?menu@?1??GetSingleton@Menu@@SAPEAV2@XZ@4V2@A]
+[08:10:36.386] [25468] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0 (searchPath Data/SKSE/Plugins)
+[08:10:36.400] [25468] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.419] [25468] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:36.419] [25468] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:36.420] [26564] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970 (searchPath Data/SKSE/Plugins)
+[08:10:36.434] [26564] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.453] [26564] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:768 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:36.453] [26564] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:768 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:36.453] [34956] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0 (searchPath Data/SKSE/Plugins)
+[08:10:36.468] [34956] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.486] [34956] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:36.486] [34956] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:36.487] [33040] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+32887C0 (searchPath Data/SKSE/Plugins)
+[08:10:36.487] [33040] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+32887C0	PDB signature mismatch
+[08:10:36.488] [25904] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8 (searchPath Data/SKSE/Plugins)
+[08:10:36.502] [25904] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.519] [25904] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1797 DetourAttach D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1804 DetourAttach
+[08:10:36.519] [25904] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1797 DetourAttach D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1804 DetourAttach
+[08:10:36.520] [14708] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+32887C0 (searchPath Data/SKSE/Plugins)
+[08:10:36.521] [14708] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+32887C0	PDB signature mismatch
+[08:10:36.521] [36744] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1 (searchPath Data/SKSE/Plugins)
+[08:10:36.521] [36744] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1	PDB signature mismatch
+[08:10:36.522] [5940 ] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0 (searchPath Data/SKSE/Plugins)
+[08:10:36.536] [5940 ] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.554] [5940 ] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Hooks.cpp:766 static __int64 Hooks::WndProcHandler_Hook::thunk(HWND__ *,unsigned int,unsigned __int64,__int64) [?thunk@WndProcHandler_Hook@Hooks@@SA_JPEAUHWND__@@I_K_J@Z]
+[08:10:36.554] [5940 ] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Hooks.cpp:766 static __int64 Hooks::WndProcHandler_Hook::thunk(HWND__ *,unsigned int,unsigned __int64,__int64) [?thunk@WndProcHandler_Hook@Hooks@@SA_JPEAUHWND__@@I_K_J@Z]
+[08:10:36.555] [4328 ] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+177CF68 (searchPath Data/SKSE/Plugins)
+[08:10:36.555] [4328 ] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+177CF68	PDB signature mismatch
+[08:10:36.556] [24852] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E (searchPath Data/SKSE/Plugins)
+[08:10:36.556] [24852] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E	PDB signature mismatch
+[08:10:36.557] [30848] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+31879D8 (searchPath Data/SKSE/Plugins)
+[08:10:36.557] [30848] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+31879D8	PDB signature mismatch
+[08:10:36.557] [30628] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064CCF0 (searchPath Data/SKSE/Plugins)
+[08:10:36.558] [30628] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064CCF0	PDB signature mismatch
+[08:10:36.558] [15568] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+1ACBCC0 (searchPath Data/SKSE/Plugins)
+[08:10:36.559] [15568] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+1ACBCC0	PDB signature mismatch
+[08:10:36.559] [23444] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+1768160 (searchPath Data/SKSE/Plugins)
+[08:10:36.559] [23444] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+1768160	PDB signature mismatch
+[08:10:36.560] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064C880 (searchPath Data/SKSE/Plugins)
+[08:10:36.560] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064C880	PDB signature mismatch
+[08:10:36.561] [12936] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+01041A0 (searchPath Data/SKSE/Plugins)
+[08:10:36.561] [12936] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+01041A0	PDB signature mismatch
+[08:10:36.562] [33752] [I] Attempting to load pdb for C:/Windows/System32/ucrtbase.dll+00E64BC (searchPath Data/SKSE/Plugins)
+[08:10:36.563] [33752] [I] Failed to open pdb for dll C:/Windows/System32/ucrtbase.dll+00E64BC	PDB signature mismatch
+[08:10:36.563] [24252] [I] Attempting to load pdb for C:/Windows/System32/ucrtbase.dll+015F684 (searchPath Data/SKSE/Plugins)
+[08:10:36.563] [24252] [I] Failed to open pdb for dll C:/Windows/System32/ucrtbase.dll+015F684	PDB signature mismatch
+[08:10:36.564] [31708] [I] Attempting to load pdb for C:/Windows/System32/ucrtbase.dll+0210700 (searchPath Data/SKSE/Plugins)
+[08:10:36.564] [31708] [I] Failed to open pdb for dll C:/Windows/System32/ucrtbase.dll+0210700	PDB signature mismatch
+[08:10:36.565] [25756] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+008B300 (searchPath Data/SKSE/Plugins)
+[08:10:36.565] [25756] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+008B300	PDB signature mismatch
+[08:10:36.566] [25496] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+31980E8 (searchPath Data/SKSE/Plugins)
+[08:10:36.566] [25496] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+31980E8	PDB signature mismatch
+[08:10:36.567] [18084] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BC6D (searchPath Data/SKSE/Plugins)
+[08:10:36.567] [18084] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BC6D	PDB signature mismatch
+[08:10:36.568] [12584] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+383D310 (searchPath Data/SKSE/Plugins)
+[08:10:36.568] [12584] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+383D310	PDB signature mismatch
+[08:10:36.682] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+016E1D0 (searchPath Data/SKSE/Plugins)
+[08:10:36.683] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+016E1D0	PDB signature mismatch
+[08:10:36.683] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+016E1D0 (searchPath Data/SKSE/Plugins)
+[08:10:36.684] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+016E1D0	PDB signature mismatch
+[08:10:36.684] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+01C9324 (searchPath Data/SKSE/Plugins)
+[08:10:36.684] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+01C9324	PDB signature mismatch
+[08:10:36.685] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+01C9324 (searchPath Data/SKSE/Plugins)
+[08:10:36.685] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+01C9324	PDB signature mismatch
+[08:10:36.686] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E (searchPath Data/SKSE/Plugins)
+[08:10:36.700] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.718] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:595 bool ImGui_ImplDX11_CreateDeviceObjects(void) [?ImGui_ImplDX11_CreateDeviceObjects@@YA_NXZ]
+[08:10:36.718] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:595 bool ImGui_ImplDX11_CreateDeviceObjects(void) [?ImGui_ImplDX11_CreateDeviceObjects@@YA_NXZ]
+[08:10:36.719] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E (searchPath Data/SKSE/Plugins)
+[08:10:36.733] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.786] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D (searchPath Data/SKSE/Plugins)
+[08:10:36.801] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.819] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:676 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:36.819] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:676 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:36.820] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D (searchPath Data/SKSE/Plugins)
+[08:10:36.834] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.892] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C (searchPath Data/SKSE/Plugins)
+[08:10:36.906] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.924] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:789 void Menu::Init(void) [?Init@Menu@@QEAAXXZ]
+[08:10:36.924] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:789 void Menu::Init(void) [?Init@Menu@@QEAAXXZ]
+[08:10:36.925] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C (searchPath Data/SKSE/Plugins)
+[08:10:36.939] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:36.993] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1 (searchPath Data/SKSE/Plugins)
+[08:10:36.993] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1	PDB signature mismatch
+[08:10:36.994] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1 (searchPath Data/SKSE/Plugins)
+[08:10:36.994] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1	PDB signature mismatch
+[08:10:36.995] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E (searchPath Data/SKSE/Plugins)
+[08:10:36.995] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E	PDB signature mismatch
+[08:10:36.995] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E (searchPath Data/SKSE/Plugins)
+[08:10:36.996] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E	PDB signature mismatch
+[08:10:36.996] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A (searchPath Data/SKSE/Plugins)
+[08:10:36.996] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A	PDB signature mismatch
+[08:10:36.997] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A (searchPath Data/SKSE/Plugins)
+[08:10:36.997] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A	PDB signature mismatch
+[08:10:36.997] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E (searchPath Data/SKSE/Plugins)
+[08:10:36.998] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E	PDB signature mismatch
+[08:10:36.998] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E (searchPath Data/SKSE/Plugins)
+[08:10:36.998] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E	PDB signature mismatch
+[08:10:36.999] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00F820C (searchPath Data/SKSE/Plugins)
+[08:10:36.999] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00F820C	PDB signature mismatch
+[08:10:36.999] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00F820C (searchPath Data/SKSE/Plugins)
+[08:10:37.000] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00F820C	PDB signature mismatch
+[08:10:37.000] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00775F8 (searchPath Data/SKSE/Plugins)
+[08:10:37.000] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00775F8	PDB signature mismatch
+[08:10:37.001] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00775F8 (searchPath Data/SKSE/Plugins)
+[08:10:37.001] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00775F8	PDB signature mismatch
+[08:10:37.001] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+0220F68 (searchPath Data/SKSE/Plugins)
+[08:10:37.002] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+0220F68	PDB signature mismatch
+[08:10:37.002] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+0220F68 (searchPath Data/SKSE/Plugins)
+[08:10:37.002] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+0220F68	PDB signature mismatch
+[08:10:37.083] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+016E1D0 (searchPath Data/SKSE/Plugins)
+[08:10:37.084] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+016E1D0	PDB signature mismatch
+[08:10:37.084] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+016E1D0 (searchPath Data/SKSE/Plugins)
+[08:10:37.085] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+016E1D0	PDB signature mismatch
+[08:10:37.085] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+01C9324 (searchPath Data/SKSE/Plugins)
+[08:10:37.086] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+01C9324	PDB signature mismatch
+[08:10:37.086] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/d3d11.dll+01C9324 (searchPath Data/SKSE/Plugins)
+[08:10:37.086] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/d3d11.dll+01C9324	PDB signature mismatch
+[08:10:37.087] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E (searchPath Data/SKSE/Plugins)
+[08:10:37.101] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.121] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:595 bool ImGui_ImplDX11_CreateDeviceObjects(void) [?ImGui_ImplDX11_CreateDeviceObjects@@YA_NXZ]
+[08:10:37.121] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:595 bool ImGui_ImplDX11_CreateDeviceObjects(void) [?ImGui_ImplDX11_CreateDeviceObjects@@YA_NXZ]
+[08:10:37.123] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E (searchPath Data/SKSE/Plugins)
+[08:10:37.139] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+042188E from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.185] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D (searchPath Data/SKSE/Plugins)
+[08:10:37.199] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.219] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:676 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:37.219] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:676 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:37.219] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D (searchPath Data/SKSE/Plugins)
+[08:10:37.233] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E3675D from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.286] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C (searchPath Data/SKSE/Plugins)
+[08:10:37.301] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.319] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:789 void Menu::Init(void) [?Init@Menu@@QEAAXXZ]
+[08:10:37.319] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:789 void Menu::Init(void) [?Init@Menu@@QEAAXXZ]
+[08:10:37.319] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C (searchPath Data/SKSE/Plugins)
+[08:10:37.333] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D9363C from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.391] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1 (searchPath Data/SKSE/Plugins)
+[08:10:37.391] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1	PDB signature mismatch
+[08:10:37.392] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1 (searchPath Data/SKSE/Plugins)
+[08:10:37.392] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0E426A1	PDB signature mismatch
+[08:10:37.392] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E (searchPath Data/SKSE/Plugins)
+[08:10:37.392] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E	PDB signature mismatch
+[08:10:37.393] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E (searchPath Data/SKSE/Plugins)
+[08:10:37.393] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+0640D6E	PDB signature mismatch
+[08:10:37.394] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A (searchPath Data/SKSE/Plugins)
+[08:10:37.394] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A	PDB signature mismatch
+[08:10:37.394] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A (searchPath Data/SKSE/Plugins)
+[08:10:37.394] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+063E98A	PDB signature mismatch
+[08:10:37.395] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E (searchPath Data/SKSE/Plugins)
+[08:10:37.395] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E	PDB signature mismatch
+[08:10:37.395] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E (searchPath Data/SKSE/Plugins)
+[08:10:37.396] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BB8E	PDB signature mismatch
+[08:10:37.396] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00F820C (searchPath Data/SKSE/Plugins)
+[08:10:37.396] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00F820C	PDB signature mismatch
+[08:10:37.397] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00F820C (searchPath Data/SKSE/Plugins)
+[08:10:37.397] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00F820C	PDB signature mismatch
+[08:10:37.397] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00775F8 (searchPath Data/SKSE/Plugins)
+[08:10:37.398] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00775F8	PDB signature mismatch
+[08:10:37.398] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNEL32.DLL+00775F8 (searchPath Data/SKSE/Plugins)
+[08:10:37.398] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNEL32.DLL+00775F8	PDB signature mismatch
+[08:10:37.399] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+0220F68 (searchPath Data/SKSE/Plugins)
+[08:10:37.399] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+0220F68	PDB signature mismatch
+[08:10:37.399] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+0220F68 (searchPath Data/SKSE/Plugins)
+[08:10:37.400] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+0220F68	PDB signature mismatch
+[08:10:37.400] [36344] [I] Attempting to load pdb for C:/Windows/System32/DriverStore/FileRepository/nv_surface_woaig.inf_arm64_9f8dd2b3d4d08f5d/nvwgf2umaxec.dll+0A4C9C4 (searchPath Data/SKSE/Plugins)
+[08:10:37.400] [36344] [I] Failed to open pdb for dll C:/Windows/System32/DriverStore/FileRepository/nv_surface_woaig.inf_arm64_9f8dd2b3d4d08f5d/nvwgf2umaxec.dll+0A4C9C4	PDB signature mismatch
+[08:10:37.401] [36344] [I] Attempting to load pdb for C:/Windows/System32/DriverStore/FileRepository/nv_surface_woaig.inf_arm64_9f8dd2b3d4d08f5d/nvwgf2umaxec.dll+0A4C9C4 (searchPath Data/SKSE/Plugins)
+[08:10:37.401] [36344] [I] Failed to open pdb for dll C:/Windows/System32/DriverStore/FileRepository/nv_surface_woaig.inf_arm64_9f8dd2b3d4d08f5d/nvwgf2umaxec.dll+0A4C9C4	PDB signature mismatch
+[08:10:37.401] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725 (searchPath Data/SKSE/Plugins)
+[08:10:37.425] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.443] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:669 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:37.443] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu\ThemeManager.cpp:669 static bool ThemeManager::ReloadFont(Menu const &,float &) [?ReloadFont@ThemeManager@@SA_NAEBVMenu@@AEAM@Z]
+[08:10:37.444] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725 (searchPath Data/SKSE/Plugins)
+[08:10:37.458] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0E36725 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.522] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F (searchPath Data/SKSE/Plugins)
+[08:10:37.537] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.556] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:608 void ImGui_ImplDX11_InvalidateDeviceObjects(void) [?ImGui_ImplDX11_InvalidateDeviceObjects@@YAXXZ]
+[08:10:37.556] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\imgui\src\.6-docking-0556b168f4.clean\backends\imgui_impl_dx11.cpp:608 void ImGui_ImplDX11_InvalidateDeviceObjects(void) [?ImGui_ImplDX11_InvalidateDeviceObjects@@YAXXZ]
+[08:10:37.557] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F (searchPath Data/SKSE/Plugins)
+[08:10:37.572] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0421E5F from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.592] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+01BAC90 (searchPath Data/SKSE/Plugins)
+[08:10:37.593] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+01BAC90	PDB signature mismatch
+[08:10:37.594] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/ntdll.dll+01BAC90 (searchPath Data/SKSE/Plugins)
+[08:10:37.594] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/ntdll.dll+01BAC90	PDB signature mismatch
+[08:10:37.594] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/apphelp.dll+005F38C (searchPath Data/SKSE/Plugins)
+[08:10:37.595] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/apphelp.dll+005F38C	PDB signature mismatch
+[08:10:37.595] [36344] [I] Attempting to load pdb for C:/Windows/SYSTEM32/apphelp.dll+005F38C (searchPath Data/SKSE/Plugins)
+[08:10:37.595] [36344] [I] Failed to open pdb for dll C:/Windows/SYSTEM32/apphelp.dll+005F38C	PDB signature mismatch
+[08:10:37.596] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0 (searchPath Data/SKSE/Plugins)
+[08:10:37.610] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.630] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:37.631] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:37.631] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0 (searchPath Data/SKSE/Plugins)
+[08:10:37.649] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8A0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.719] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970 (searchPath Data/SKSE/Plugins)
+[08:10:37.733] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.754] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:768 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:37.754] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:768 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:37.755] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970 (searchPath Data/SKSE/Plugins)
+[08:10:37.770] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B970 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.839] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0 (searchPath Data/SKSE/Plugins)
+[08:10:37.854] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.874] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:37.874] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Menu.cpp:773 void Menu::DrawSettings(void) [?DrawSettings@Menu@@QEAAXXZ]
+[08:10:37.875] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0 (searchPath Data/SKSE/Plugins)
+[08:10:37.890] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0D8B8B0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.955] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8 (searchPath Data/SKSE/Plugins)
+[08:10:37.970] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:37.987] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1797 DetourAttach D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1804 DetourAttach
+[08:10:37.988] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8:  D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1797 DetourAttach D:\a\skyrim-community-shaders\skyrim-community-shaders\vcpkg\buildtrees\detours\x64-windows-static-md-release-rel\src\detours.cpp:1804 DetourAttach
+[08:10:37.988] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8 (searchPath Data/SKSE/Plugins)
+[08:10:38.002] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+0482AB8 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:38.052] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0 (searchPath Data/SKSE/Plugins)
+[08:10:38.066] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:38.084] [36344] [I] Symbol returning:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Hooks.cpp:766 static __int64 Hooks::WndProcHandler_Hook::thunk(HWND__ *,unsigned int,unsigned __int64,__int64) [?thunk@WndProcHandler_Hook@Hooks@@SA_JPEAUHWND__@@I_K_J@Z]
+[08:10:38.084] [36344] [I] Public symbol found for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0:  D:\a\skyrim-community-shaders\skyrim-community-shaders\src\Hooks.cpp:766 static __int64 Hooks::WndProcHandler_Hook::thunk(HWND__ *,unsigned int,unsigned __int64,__int64) [?thunk@WndProcHandler_Hook@Hooks@@SA_JPEAUHWND__@@I_K_J@Z]
+[08:10:38.085] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0 (searchPath Data/SKSE/Plugins)
+[08:10:38.099] [36344] [I] Successfully opened pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/Data/SKSE/Plugins/CommunityShaders.dll+02F3FE0 from c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders.pdb
+[08:10:38.160] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064CCF0 (searchPath Data/SKSE/Plugins)
+[08:10:38.160] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064CCF0	PDB signature mismatch
+[08:10:38.161] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064CCF0 (searchPath Data/SKSE/Plugins)
+[08:10:38.161] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064CCF0	PDB signature mismatch
+[08:10:38.162] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064C880 (searchPath Data/SKSE/Plugins)
+[08:10:38.162] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064C880	PDB signature mismatch
+[08:10:38.162] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064C880 (searchPath Data/SKSE/Plugins)
+[08:10:38.162] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+064C880	PDB signature mismatch
+[08:10:38.163] [36344] [I] Attempting to load pdb for C:/Windows/System32/ucrtbase.dll+00E64BC (searchPath Data/SKSE/Plugins)
+[08:10:38.163] [36344] [I] Failed to open pdb for dll C:/Windows/System32/ucrtbase.dll+00E64BC	PDB signature mismatch
+[08:10:38.164] [36344] [I] Attempting to load pdb for C:/Windows/System32/ucrtbase.dll+00E64BC (searchPath Data/SKSE/Plugins)
+[08:10:38.164] [36344] [I] Failed to open pdb for dll C:/Windows/System32/ucrtbase.dll+00E64BC	PDB signature mismatch
+[08:10:38.164] [36344] [I] Attempting to load pdb for C:/Windows/System32/ucrtbase.dll+015F684 (searchPath Data/SKSE/Plugins)
+[08:10:38.165] [36344] [I] Failed to open pdb for dll C:/Windows/System32/ucrtbase.dll+015F684	PDB signature mismatch
+[08:10:38.165] [36344] [I] Attempting to load pdb for C:/Windows/System32/ucrtbase.dll+015F684 (searchPath Data/SKSE/Plugins)
+[08:10:38.165] [36344] [I] Failed to open pdb for dll C:/Windows/System32/ucrtbase.dll+015F684	PDB signature mismatch
+[08:10:38.166] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+008B300 (searchPath Data/SKSE/Plugins)
+[08:10:38.166] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+008B300	PDB signature mismatch
+[08:10:38.166] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+008B300 (searchPath Data/SKSE/Plugins)
+[08:10:38.166] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/skse64_1_6_1170.dll+008B300	PDB signature mismatch
+[08:10:38.167] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BC6D (searchPath Data/SKSE/Plugins)
+[08:10:38.167] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BC6D	PDB signature mismatch
+[08:10:38.168] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BC6D (searchPath Data/SKSE/Plugins)
+[08:10:38.168] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+153BC6D	PDB signature mismatch
+[08:10:38.168] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+383D310 (searchPath Data/SKSE/Plugins)
+[08:10:38.168] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+383D310	PDB signature mismatch
+[08:10:38.169] [36344] [I] Attempting to load pdb for c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+383D310 (searchPath Data/SKSE/Plugins)
+[08:10:38.169] [36344] [I] Failed to open pdb for dll c:/program files (x86)/steam/steamapps/common/Skyrim Special Edition/SkyrimSE.exe+383D310	PDB signature mismatch
+[08:10:38.169] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNELBASE.dll+0303100 (searchPath Data/SKSE/Plugins)
+[08:10:38.179] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNELBASE.dll+0303100	PDB signature mismatch
+[08:10:38.180] [36344] [I] Attempting to load pdb for C:/Windows/System32/KERNELBASE.dll+0303100 (searchPath Data/SKSE/Plugins)
+[08:10:38.180] [36344] [I] Failed to open pdb for dll C:/Windows/System32/KERNELBASE.dll+0303100	PDB signature mismatch
+[08:10:38.192] [36344] [I] Attempting to auto-open log: C:\Users\zebet\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\crash-2026-12-02-08-10-35.log
+[08:10:38.513] [36344] [I] Successfully auto-opened log with default handler

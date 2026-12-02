@@ -21,6 +21,7 @@ whichever implementation ran first. **No x86 hardware was measured.**
 | CPUID DE/PSE | Not advertised (policy, not a bug) | FEX 2611 advertises them |
 | 32-bit vs 64-bit CPU | 32-bit sees "Virtual CPU", no AVX; 64-bit sees "AuthenticAMD" with AVX2 | — |
 | Inline-hooking `d3d11`/`dxgi` exports from **x64** | **Works and restores.** Exports are ARM64X fast-forward stubs that jump into ARM64EC code in the same DLL | Works under FEX |
+| Inline-hooking a `d3d11`/`dxgi` **COM method** from x64 (the address read from an object's vtable) | **Crashes: `EXCEPTION_ILLEGAL_INSTRUCTION`** on the first call. Vtable slots skip the fast-forward stub and point straight at ARM64EC code, so an x64 hooking library (Detours) writes an x64 `jmp` over native ARM64 instructions. Swapping the vtable slot instead works. Found in Community Shaders 2.0.1 (Skyrim SE), fixed by a 31-line patch: [`../../evidence/2026-12-02-skyrimse-cs-arm64ec-crash/`](../../evidence/2026-12-02-skyrimse-cs-arm64ec-crash/) | not applicable (no ARM64X DLLs under Wine) |
 | Self-modifying code, rewrite of the very next instruction | **64-bit runs the OLD code; 32-bit runs the new** (three runs). The SDM requires the new. **Same on a Snapdragon 8cx Gen 3** (ThinkPad X13s, Prism 26100.9756), so it is Prism, not this machine | Wine+FEX and Wine+Box64: NEW in every case ([`../COMPARISON.md`](../COMPARISON.md)). The gap is Prism's |
 | x86 store ordering (message-passing litmus test; plain, SSE, x87, string stores) | **0 violations** in 2,097,152 per kind, 32- and 64-bit | Wine+FEX: 0. Wine+Box64: violations in every kind at its default and at `BOX64_DYNAREC_STRONGMEM=1` and `=3`; 0 at `=4`, its documented TSO mode ([`../../notes/upstream/box64-issue-5-tso-message-passing.md`](../../notes/upstream/box64-issue-5-tso-message-passing.md)) ([`../COMPARISON.md`](../COMPARISON.md)) |
 | Hybrid system DLLs | 32-bit `ntdll`/`kernel32`/`kernelbase` are CHPE (hybrid); `user32` plain x86 | — |
@@ -49,8 +50,11 @@ All 15 registry names are mapped to the dialog's options, one-to-one, by driving
   **No preset turns it on**, not even Very strict.
 - **Games, DRM or scripting engines that patch code in place**, in a 64-bit exe: try *Strict
   self-modifying code support* if they misbehave at Default.
-- **Injection tools (ReShade, OptiScaler)**: the hooking technique works from x64. Whether the
-  tools themselves run is a game test.
+- **Injection tools (ReShade, OptiScaler, SKSE graphics plugins)**: inline-hooking an export works
+  from x64; inline-hooking a COM method read from a vtable does **not** (it overwrites ARM64EC
+  code). A tool that does the second crashes at its first D3D call with
+  `EXCEPTION_ILLEGAL_INSTRUCTION` at a `jmp` inside `d3d11.dll` or `dxgi.dll`. That signature
+  points to the hook, not to the game. Whether a given tool runs is still a game test.
 - **32-bit OpenGL titles** have their precondition met: the NVIDIA driver serves them.
 
 None of these is a game result yet. Each becomes one only through [`RESULTS.md`](RESULTS.md).

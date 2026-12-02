@@ -1,0 +1,270 @@
+[08:10:32.200] [36344] [I] CommunityShaders v2-0-1-0
+[08:10:32.201] [36344] [I] Community Shaders 2.0.1 | branch: (detached) | describe: v2.0.1 | hash: b4ad52aa3
+[08:10:32.414] [36344] [I] [I18n] Loaded 5667 keys from 'c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Translations\en.json'
+[08:10:32.415] [36344] [I] [I18n] Initialized. Locale: en  |  10 available locale(s)  |  5667 fallback keys
+[08:10:32.445] [36344] [I] No usable user config at: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\SettingsUser.json
+[08:10:32.448] [36344] [I] Discovered 0 Baseline files
+[08:10:32.451] [36344] [I] Loading core settings
+[08:10:32.455] [36344] [I] Ensured themes directory exists: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[08:10:32.455] [36344] [I] Theme files already exist, skipping default creation
+[08:10:32.455] [36344] [I] Checking base themes directory: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[08:10:32.455] [36344] [I] Base themes directory exists, added to search paths
+[08:10:32.456] [36344] [I] Data path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data
+[08:10:32.456] [36344] [I] Parent path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition
+[08:10:32.456] [36344] [I] Checking MO2 Overwrite path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\overwrite\SKSE\Plugins\CommunityShaders\Themes
+[08:10:32.456] [36344] [I] MO2 Overwrite themes directory does not exist
+[08:10:32.456] [36344] [I] Discovering themes in 1 directories
+[08:10:32.456] [36344] [I] Searching for themes in: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[08:10:32.458] [36344] [I] Discovered theme: Default (Default Dark)
+[08:10:32.458] [36344] [I] Discovered theme: DragonBlood (Dragon Blood)
+[08:10:32.459] [36344] [I] Discovered theme: DwemerBronze (Dwemer Bronze)
+[08:10:32.459] [36344] [I] Discovered theme: HighContrast (High Contrast)
+[08:10:32.460] [36344] [I] Discovered theme: Light (Default Light)
+[08:10:32.460] [36344] [I] Discovered theme: NordicFrost (Nordic Frost)
+[08:10:32.461] [36344] [I] Theme discovery complete. Found 6 themes
+[08:10:32.461] [36344] [I] Loaded theme: Default (Default Dark)
+[08:10:32.469] [36344] [I] Applied theme preset: Default
+[08:10:32.469] [36344] [I] Applied Default Dark theme on first launch
+[08:10:32.471] [36344] [I] Loading 'Disable at Boot' settings
+[08:10:32.471] [36344] [I] Loading Feature: 'TruePBR'
+[08:10:32.474] [36344] [I] TruePBR.ini 1-3-0 successfully loaded
+[08:10:32.474] [36344] [I] Loading True PBR settings
+[08:10:32.474] [36344] [I] Loading Feature: 'VolumetricShadows'
+[08:10:32.474] [36344] [I] VolumetricShadows.ini 2-1-2 successfully loaded
+[08:10:32.474] [36344] [I] Loading default settings for Volumetric Shadows
+[08:10:32.474] [36344] [I] Loading Feature: 'GrassLighting'
+[08:10:32.474] [36344] [I] GrassLighting.ini 2-2-0 successfully loaded
+[08:10:32.474] [36344] [I] Loading Grass Lighting settings
+[08:10:32.475] [36344] [I] Loading Feature: 'GrassCollision'
+[08:10:32.475] [36344] [I] GrassCollision.ini 3-2-2 successfully loaded
+[08:10:32.475] [36344] [I] Loading Grass Collision settings
+[08:10:32.475] [36344] [I] Loading Feature: 'GrassOptimizations'
+[08:10:32.475] [36344] [I] GrassOptimizations.ini failed to load, feature disabled
+[08:10:32.475] [36344] [I] Loading Feature: 'ScreenSpaceShadows'
+[08:10:32.475] [36344] [I] ScreenSpaceShadows.ini 2-2-1 successfully loaded
+[08:10:32.475] [36344] [I] Loading Screen Space Shadows settings
+[08:10:32.475] [36344] [I] Loading Feature: 'ExtendedMaterials'
+[08:10:32.476] [36344] [I] ExtendedMaterials.ini 1-5-1 successfully loaded
+[08:10:32.476] [36344] [I] Loading Extended Materials settings
+[08:10:32.476] [36344] [I] Loading Feature: 'WetnessEffects'
+[08:10:32.476] [36344] [I] WetnessEffects.ini failed to load, feature disabled
+[08:10:32.476] [36344] [I] Loading Feature: 'LightLimitFix'
+[08:10:32.476] [36344] [I] LightLimitFix.ini 3-5-0 successfully loaded
+[08:10:32.476] [36344] [I] Loading Light Limit Fix settings
+[08:10:32.476] [36344] [I] Loading Feature: 'DynamicCubemaps'
+[08:10:32.476] [36344] [I] DynamicCubemaps.ini 2-6-2 successfully loaded
+[08:10:32.476] [36344] [I] Loading Dynamic Cubemaps settings
+[08:10:32.476] [36344] [I] Loading Feature: 'CloudShadows'
+[08:10:32.476] [36344] [I] CloudShadows.ini 1-6-0 successfully loaded
+[08:10:32.476] [36344] [I] Loading Cloud Shadows settings
+[08:10:32.476] [36344] [I] Loading Feature: 'WaterEffects'
+[08:10:32.476] [36344] [I] WaterEffects.ini 1-3-2 successfully loaded
+[08:10:32.476] [36344] [I] Loading default settings for Water Effects
+[08:10:32.476] [36344] [I] Loading Feature: 'PerformanceOverlay'
+[08:10:32.476] [36344] [I] PerformanceOverlay.ini 1-4-0 successfully loaded
+[08:10:32.476] [36344] [I] Loading Performance Overlay settings
+[08:10:32.477] [36344] [I] Loading Feature: 'SubsurfaceScattering'
+[08:10:32.477] [36344] [I] SubsurfaceScattering.ini 3-3-2 successfully loaded
+[08:10:32.477] [36344] [I] Loading Subsurface Scattering settings
+[08:10:32.478] [36344] [I] Loading Feature: 'TerrainShadows'
+[08:10:32.478] [36344] [I] TerrainShadows.ini 1-3-0 successfully loaded
+[08:10:32.478] [36344] [I] Loading Terrain Shadows settings
+[08:10:32.478] [36344] [I] Loading Feature: 'ScreenSpaceGI'
+[08:10:32.478] [36344] [I] ScreenSpaceGI.ini failed to load, feature disabled
+[08:10:32.478] [36344] [I] Loading Feature: 'Skylighting'
+[08:10:32.478] [36344] [I] Skylighting.ini failed to load, feature disabled
+[08:10:32.478] [36344] [I] Loading Feature: 'SkySync'
+[08:10:32.478] [36344] [I] SkySync.ini 1-4-1 successfully loaded
+[08:10:32.478] [36344] [I] Loading Sky Sync settings
+[08:10:32.479] [36344] [I] Loading Feature: 'TerrainBlending'
+[08:10:32.479] [36344] [I] TerrainBlending.ini failed to load, feature disabled
+[08:10:32.479] [36344] [I] Loading Feature: 'TerrainHelper'
+[08:10:32.479] [36344] [I] TerrainHelper.ini failed to load, feature disabled
+[08:10:32.479] [36344] [I] Loading Feature: 'VolumetricLighting'
+[08:10:32.479] [36344] [I] VolumetricLighting.ini 1-1-0 successfully loaded
+[08:10:32.479] [36344] [I] Loading Volumetric Lighting settings
+[08:10:32.480] [36344] [I] Loading Feature: 'ViewAtmosphere'
+[08:10:32.480] [36344] [I] ViewAtmosphere.ini 1-0-1 successfully loaded
+[08:10:32.480] [36344] [I] Loading Atmosphere and Fog settings
+[08:10:32.480] [36344] [I] Loading Feature: 'LODBlending'
+[08:10:32.480] [36344] [I] LODBlending.ini 1-0-0 successfully loaded
+[08:10:32.480] [36344] [I] Loading LOD Blending settings
+[08:10:32.480] [36344] [I] Loading Feature: 'HairSpecular'
+[08:10:32.480] [36344] [I] HairSpecular.ini failed to load, feature disabled
+[08:10:32.480] [36344] [I] Loading Feature: 'InteriorSun'
+[08:10:32.480] [36344] [I] InteriorSun.ini 1-0-2 successfully loaded
+[08:10:32.480] [36344] [I] Loading Interior Sun settings
+[08:10:32.481] [36344] [I] Loading Feature: 'ProceduralSun'
+[08:10:32.481] [36344] [I] ProceduralSun.ini 1-0-0 successfully loaded
+[08:10:32.481] [36344] [I] Loading Procedural Sun settings
+[08:10:32.481] [36344] [I] Loading Feature: 'TerrainVariation'
+[08:10:32.481] [36344] [I] TerrainVariation.ini failed to load, feature disabled
+[08:10:32.481] [36344] [I] Loading Feature: 'ImageBasedLighting'
+[08:10:32.481] [36344] [I] ImageBasedLighting.ini 1-5-0 successfully loaded
+[08:10:32.481] [36344] [I] Loading Image Based Lighting settings
+[08:10:32.481] [36344] [I] Loading Feature: 'ExtendedTranslucency'
+[08:10:32.481] [36344] [I] ExtendedTranslucency.ini 1-0-0 successfully loaded
+[08:10:32.481] [36344] [I] Loading Extended Translucency settings
+[08:10:32.481] [36344] [I] Loading Feature: 'Upscaling'
+[08:10:32.481] [36344] [I] Upscaling.ini failed to load, feature disabled
+[08:10:32.481] [36344] [I] Loading Feature: 'DeveloperTools'
+[08:10:32.482] [36344] [I] DeveloperTools.ini 1-0-0 successfully loaded
+[08:10:32.482] [36344] [I] Loading Developer Tools settings
+[08:10:32.482] [36344] [I] Loading Feature: 'CSEditor'
+[08:10:32.482] [36344] [I] CSEditor.ini 2-1-0 successfully loaded
+[08:10:32.482] [36344] [I] Loading default settings for CS Editor
+[08:10:32.482] [36344] [I] Loading Feature: 'SceneManager'
+[08:10:32.482] [36344] [I] SceneManager.ini 1-0-0 successfully loaded
+[08:10:32.482] [36344] [I] Loading Feature: 'Screenshot'
+[08:10:32.482] [36344] [I] Screenshot.ini 1-4-1 successfully loaded
+[08:10:32.482] [36344] [I] Loading Screenshot settings
+[08:10:32.483] [36344] [I] Loading Feature: 'LinearLighting'
+[08:10:32.483] [36344] [I] LinearLighting.ini 1-3-0 successfully loaded
+[08:10:32.483] [36344] [I] Loading Linear Lighting settings
+[08:10:32.484] [36344] [I] Loading Feature: 'Effects11'
+[08:10:32.484] [36344] [I] Effects11.ini failed to load, feature disabled
+[08:10:32.484] [36344] [I] Loading Feature: 'RainRefraction'
+[08:10:32.484] [36344] [I] RainRefraction.ini 1-0-0 successfully loaded
+[08:10:32.484] [36344] [I] Loading Rain Refraction settings
+[08:10:32.484] [36344] [I] Loading Feature: 'UnifiedWater'
+[08:10:32.484] [36344] [I] UnifiedWater.ini 1-0-0 successfully loaded
+[08:10:32.484] [36344] [I] Loading default settings for Unified Water
+[08:10:32.484] [36344] [I] Loading Feature: 'HorizonFix'
+[08:10:32.484] [36344] [I] HorizonFix.ini 1-1-0 successfully loaded
+[08:10:32.484] [36344] [I] Loading Horizon Fix settings
+[08:10:32.485] [36344] [I] Loading Feature: 'TreeWind'
+[08:10:32.485] [36344] [I] TreeWind.ini failed to load, feature disabled
+[08:10:32.485] [36344] [I] Loading Feature: 'ExponentialHeightFog'
+[08:10:32.485] [36344] [I] ExponentialHeightFog.ini failed to load, feature disabled
+[08:10:32.485] [36344] [I] Loading Feature: 'HDRDisplay'
+[08:10:32.485] [36344] [I] HDRDisplay.ini failed to load, feature disabled
+[08:10:32.485] [36344] [I] Loading Feature: 'PhysicalSky'
+[08:10:32.485] [36344] [I] PhysicalSky.ini failed to load, feature disabled
+[08:10:32.485] [36344] [I] Loading Feature: 'Skin'
+[08:10:32.485] [36344] [I] Skin.ini failed to load, feature disabled
+[08:10:32.485] [36344] [I] Loading Feature: 'PostProcessing'
+[08:10:32.485] [36344] [I] PostProcessing.ini failed to load, feature disabled
+[08:10:32.485] [36344] [I] Loading Feature: 'ProceduralAurora'
+[08:10:32.485] [36344] [I] ProceduralAurora.ini failed to load, feature disabled
+[08:10:32.486] [36344] [I] Loading Settings Complete
+[08:10:32.487] [36344] [I] Ensured themes directory exists: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[08:10:32.487] [36344] [I] Theme files already exist, skipping default creation
+[08:10:32.487] [36344] [I] Loading active theme preset: 'Default'
+[08:10:32.487] [36344] [I] Loaded theme: Default (Default Dark)
+[08:10:32.487] [36344] [I] Applied theme preset: Default
+[08:10:32.488] [36344] [I] Ensured themes directory exists: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[08:10:32.488] [36344] [I] Theme files already exist, skipping default creation
+[08:10:32.489] [36344] [I] Hooking D3D11CreateDeviceAndSwapChain
+[08:10:32.489] [36344] [I] Hooking CreateDXGIFactory
+[08:10:32.489] [36344] [I] Calling feature Load methods
+[08:10:32.533] [36344] [I] [Deferred] Installed hooks
+[08:10:32.533] [36344] [I] Hooking BSImageSpace::Init::IBLF
+[08:10:32.533] [36344] [I] Hooking BSInputDeviceManager::PollInputDevices
+[08:10:32.534] [36344] [I] Hooking BSShader::LoadShaders
+[08:10:32.534] [36344] [I] Hooking BSShader::BeginTechnique
+[08:10:32.534] [36344] [I] Hooking BSGraphics::SetDirtyStates
+[08:10:32.534] [36344] [I] Hooking BSGraphics::Renderer::InitD3D
+[08:10:32.534] [36344] [I] Hooking WndProcHandler
+[08:10:32.534] [36344] [I] Hooking BSShaderRenderTargets::Create
+[08:10:32.534] [36344] [I] Hooking BSShaderRenderTargets::Create::CreateRenderTarget(s)
+[08:10:32.535] [36344] [I] Hooking BSImagespaceShader
+[08:10:32.535] [36344] [I] Installing legacy image-space shader contract adapters
+[08:10:32.535] [36344] [I] Installed legacy AlphaBlend bounds-to-extents adapter
+[08:10:32.535] [36344] [I] Installed legacy shadow bounds-to-extents adapter
+[08:10:32.536] [36344] [I] Installed legacy jitter-preservation and State::SetCameraData adapters
+[08:10:32.536] [36344] [I] Installed legacy Skyrim 1.7 FullScreenBlur CPU chain
+[08:10:32.536] [36344] [I] Installed legacy ShadowSceneNode 1.7 tail initialization
+[08:10:32.536] [36344] [I] Hooking BSComputeShader
+[08:10:32.536] [36344] [I] Hooking Renderer::DispatchCSShader
+[08:10:32.536] [36344] [I] Hooking TESWaterReflections::Update_Actor::GetLOSPosition for Sky Reflection Fix
+[08:10:32.536] [36344] [I] Hooking weather extensions
+[08:10:32.537] [36344] [I] Hooking MenuManager::DrawInterfaceStart for menu TAA
+[08:10:32.537] [36344] [I] Installing SetupGeometry hooks
+[08:10:32.537] [36344] [I] Installing post-processing hooks
+[08:10:32.537] [36344] [I] Patching BSLightingShader::SetupGeometry::updateEyePosition
+[08:10:32.538] [36344] [I] [EditorIDCache] Installed
+[08:10:32.540] [36344] [I] [Engine Fixes] Installed Effect Shader No Decals Fix
+[08:10:32.540] [36344] [I] [Engine Fixes] Empty Overlay Cull Fix skips skinned SrcAlpha/InvSrcAlpha shapes whose diffuse is textures\actors\character\overlays\default.dds
+[08:10:32.540] [36344] [I] [Engine Fixes] Installed Empty Overlay Cull Fix
+[08:10:32.540] [36344] [I] [Engine Fixes] Installed Landscape Seams Fix
+[08:10:32.540] [36344] [I] [Engine Fixes] Installed LOD Blend Ring Fix
+[08:10:32.540] [36344] [I] [Engine Fixes] Installed Light List Search Fix
+[08:10:32.540] [36344] [I] [Engine Fixes] Installed Shadowmap Cascade Culling Fix
+[08:10:32.541] [36344] [I] [Engine Fixes] Installed Shadowmap Cascade Rasterizer Fix
+[08:10:32.541] [36344] [I] [Engine Fixes] Installed Sun Shadow Mask Fix
+[08:10:32.541] [36344] [I] [Engine Fixes] Installed Sun Occlusion Poll Fix
+[08:10:32.541] [36344] [I] [Engine Fixes] Installed Water Reflection Cubemap Fix
+[08:10:32.541] [36344] [I] [TruePBR] Hooking BGSTextureSet
+[08:10:32.541] [36344] [I] [TruePBR] Hooking BSLightingShaderProperty
+[08:10:32.541] [36344] [I] [TruePBR] Hooking BSLightingShader
+[08:10:32.541] [36344] [I] [TruePBR] Hooking TESLandTexture
+[08:10:32.542] [36344] [I] [TruePBR] Hooking BSTempEffectSimpleDecal
+[08:10:32.542] [36344] [I] [TruePBR] Hooking BSTempEffectGeometryDecal
+[08:10:32.542] [36344] [I] [TruePBR] Hooking BSGrassShaderProperty
+[08:10:32.542] [36344] [I] [TruePBR] Hooking BSGrassShader
+[08:10:32.542] [36344] [I] [TruePBR] Hooking TESObjectSTAT
+[08:10:32.542] [36344] [I] [TruePBR] Hooking TESObjectLAND
+[08:10:32.542] [36344] [I] [TruePBR] Hooking BSLightingShader::SetupMaterial
+[08:10:32.542] [36344] [I] [GRASS COLLISION] Installed hooks
+[08:10:32.543] [36344] [I] [LLF] Particle lights config conflict policy: first-win
+[08:10:32.543] [36344] [I] [LLF] Loading particle lights configs
+[08:10:32.543] [36344] [I] [LLF] 5 matching inis found
+[08:10:32.543] [36344] [I] [LLF] loading ini: Data\ParticleLights\black.ini
+[08:10:32.546] [36344] [I] [LLF] loading ini: Data\ParticleLights\enblightglow.ini
+[08:10:32.546] [36344] [I] [LLF] loading ini: Data\ParticleLights\fxglowenb.ini
+[08:10:32.546] [36344] [I] [LLF] loading ini: Data\ParticleLights\glowsoft01_enbl.ini
+[08:10:32.546] [36344] [I] [LLF] loading ini: Data\ParticleLights\po3_fullalpha.ini
+[08:10:32.547] [36344] [I] [LLF] Installed hooks
+[08:10:32.547] [36344] [I] [LLF] Installed light attach gate
+[08:10:32.547] [36344] [I] [Cloud Shadows] Installed hooks
+[08:10:32.547] [36344] [I] [SSS] Installed hooks
+[08:10:32.547] [36344] [I] [Terrain Shadows] Installed console time-change hook
+[08:10:32.547] [36344] [I] [Terrain Shadows] Installed Papyrus GameHour change hook
+[08:10:32.548] [36344] [I] [Sky Sync] Installed hooks
+[08:10:32.548] [36344] [I] [Interior Sun] Installed hooks
+[08:10:32.548] [36344] [I] [ExtendedTranslucency] Installed hooks - BSLightingShader_SetupGeometry
+[08:10:32.578] [36344] [I] [CSEditor] Weather lock hooked 2 SetWeather and 3 ForceWeather call sites
+[08:10:32.578] [36344] [I] [Unified Water] Installed hooks
+[08:10:32.578] [36344] [I] [Horizon Fix] HorizonFix plugin not detected, compatibility disabled
+[08:10:32.579] [36344] [I] Disk cache outdated: no plugin version found
+[08:10:32.579] [36344] [I] Validating True PBR
+[08:10:32.579] [36344] [I] Feature was installed
+[08:10:32.579] [36344] [I] Disk cache outdated: feature validation failed
+[08:10:32.579] [36344] [I] Deleted disk cache (kept the persistent shader store)
+[08:10:34.908] [36344] [I] [TypedUAVLoad] Probing per-format UAV typed-load support:
+[08:10:34.908] [36344] [I] [TypedUAVLoad] R11G11B10_FLOAT — supported (Dynamic Cubemaps (envCapture/Raw/Position) — non-HDR)
+[08:10:34.908] [36344] [I] [TypedUAVLoad] R16G16B16A16_FLOAT — supported (Dynamic Cubemaps (HDR), Skylighting outProbeArray)
+[08:10:34.908] [36344] [I] [TypedUAVLoad] R16G16B16A16_UNORM — supported (Grass Collision (collisionTexture))
+[08:10:34.908] [36344] [I] [TypedUAVLoad] R16G16_UNORM — supported (Terrain Shadows (RWTexShadowHeights))
+[08:10:34.908] [36344] [I] [TypedUAVLoad] R8G8B8A8_UNORM — supported (HDR Display UI brightness (uiTexture))
+[08:10:34.908] [36344] [I] [TypedUAVLoad] R8_UINT — supported (Skylighting accumulation frames (outAccumFramesArray))
+[08:10:34.908] [36344] [I] [TypedUAVLoad] R16_FLOAT — supported (Vanilla volumetric lighting density (DensityRW))
+[08:10:34.914] [36344] [I] Shader content store: 0 blobs, 0 MB at c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\ShaderCache\ContentStore, trimmed 0 entries
+[08:10:35.418] [36344] [I] Blackreach.Terrain.HeightMap.-7.-8.7.12.-284.861.dds loaded.
+[08:10:35.418] [36344] [I] ccBGSSSE067DeadlandsWorld.Terrain.HeightMap.-6.-4.4.7.-140.353.dds loaded.
+[08:10:35.418] [36344] [I] ccKRTSSE001QNWorld.Terrain.HeightMap.-3.-4.2.2.-972.265.dds loaded.
+[08:10:35.418] [36344] [I] DeepwoodRedoubtWorld.Terrain.HeightMap.-39.15.-27.24.-618.472.dds loaded.
+[08:10:35.418] [36344] [I] DLC01FalmerValley.Terrain.HeightMap.-16.-13.10.13.-530.2212.dds loaded.
+[08:10:35.418] [36344] [I] DLC01SoulCairn.Terrain.HeightMap.-52.-43.30.44.-188.245.dds loaded.
+[08:10:35.418] [36344] [I] DLC1HunterHQWorld.Terrain.HeightMap.-31.-8.3.5.-662.308.dds loaded.
+[08:10:35.418] [36344] [I] DLC2ApocryphaWorld.Terrain.HeightMap.-6.-1.7.9.-250.-206.dds loaded.
+[08:10:35.420] [36344] [I] DLC2SolstheimWorld.Terrain.HeightMap.-64.-64.127.127.-1024.6342.dds loaded.
+[08:10:35.420] [36344] [I] JaphetsFollyWorld.Terrain.HeightMap.-7.-6.6.6.-210.163.dds loaded.
+[08:10:35.420] [36344] [I] MarkarthWorld.Terrain.HeightMap.-48.-3.-31.5.-3375.2609.dds loaded.
+[08:10:35.420] [36344] [I] SkuldafnWorld.Terrain.HeightMap.40.-21.62.-1.-285.1876.dds loaded.
+[08:10:35.420] [36344] [I] Sovngarde.Terrain.HeightMap.-23.-32.34.40.-1331.4715.dds loaded.
+[08:10:35.420] [36344] [I] Tamriel.Terrain.HeightMap.-57.-43.61.50.-4629.4924.dds loaded.
+[08:10:35.662] [36344] [I] [SceneSettings] Loading user settings from: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\SceneSettings\SceneManager.json
+[08:10:35.662] [36344] [I] [SceneSettings] SceneManager.json not found at c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\SceneSettings\SceneManager.json
+[08:10:35.685] [36344] [I] [Rain Refraction] Loaded raindrop texture: Data\Shaders\RainRefraction\Raindrops.png (32x32, BC7, 6 mips)
+[08:10:35.687] [36344] [I] Calling original Init3D
+[08:10:35.687] [36344] [I] Accessing render device information
+[08:10:35.687] [36344] [I] Detouring virtual function tables
+[08:10:35.695] [36344] [I] Loaded theme: Default (Default Dark)
+[08:10:35.703] [36344] [I] Applied Default.json theme immediately after ImGui context creation
+[08:10:35.703] [36344] [I] Loaded theme: Default (Default Dark)
+[08:10:35.704] [36344] [I] Applied theme preset: Default
+[08:10:35.704] [36344] [I] Re-applied preset 'Default' during Menu::Init
+[08:10:35.716] [36344] [W] [I18n] No supplemental CJK font path candidates for locale display 'es': Español
+[08:10:35.716] [36344] [W] [I18n] No supplemental CJK font path candidates for locale display 'fr': Français
+[08:10:35.735] [36344] [I] [I18n] Rebuilt font atlas with locale glyph support for 'en'

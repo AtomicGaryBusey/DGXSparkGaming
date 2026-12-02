@@ -1,0 +1,46 @@
+diff --git a/include/PCH.h b/include/PCH.h
+index 2d2a5fe7b..56becc54d 100644
+--- a/include/PCH.h
++++ b/include/PCH.h
+@@ -127,10 +127,41 @@ namespace stl
+ 			SKSE::log::error("Detour attach failed at 0x{:X} (error {})", a_relId.address(), result);
+ 	}
+ 
++	// True when this x64 process runs under emulation on an ARM64 host (Windows on Arm, Prism).
++	// There d3d11.dll and dxgi.dll are ARM64X images, and their COM vtables point straight at
++	// ARM64EC (native) code. Detours is built for x64, so it writes an x64 `jmp` over native
++	// ARM64 instructions, and the first call through the slot dies with
++	// EXCEPTION_ILLEGAL_INSTRUCTION. Swapping the slot pointer works on both architectures.
++	inline bool RunningOnArm64Host()
++	{
++		// Resolved at run time: CommonLib targets _WIN32_WINNT 0x0601, and IsWow64Process2
++		// only exists from Windows 10 1709, so a static import would stop the DLL loading
++		// on older systems. An x64 process emulated on ARM64 reports nativeMachine ARM64.
++		static const bool arm64 = [] {
++			using IsWow64Process2_t = BOOL(WINAPI*)(HANDLE, USHORT*, USHORT*);
++			const auto kernel32 = GetModuleHandleW(L"kernel32.dll");
++			const auto isWow64Process2 = kernel32 ? reinterpret_cast<IsWow64Process2_t>(GetProcAddress(kernel32, "IsWow64Process2")) : nullptr;
++			USHORT processMachine = 0, nativeMachine = 0;
++			const bool result = isWow64Process2 && isWow64Process2(GetCurrentProcess(), &processMachine, &nativeMachine) &&
++			                    nativeMachine == 0xAA64;  // IMAGE_FILE_MACHINE_ARM64
++			if (result)
++				SKSE::log::info("[Hooks] ARM64 host detected: D3D/DXGI virtual functions are hooked by vtable slot swap, not Detours");
++			return result;
++		}();
++		return arm64;
++	}
++
+ 	// a_original: detour this function instead of the slot's current one (0 = current)
+ 	template <std::size_t idx, class T>
+ 	void detour_vfunc(void* target, std::uintptr_t a_original = 0)
+ 	{
++		if (RunningOnArm64Host()) {
++			// ERROR_NOT_SUPPORTED marks "skipped Detours on purpose" in the fallback's log line.
++			// a_original is not needed here: the fallback reads the slot's current value, so a
++			// later hook on the same slot still calls the earlier one, as the Detours chain did.
++			T::func = Util::VTableHookFallback(target, idx, reinterpret_cast<PVOID>(T::thunk), ERROR_NOT_SUPPORTED);
++			return;
++		}
+ 		auto vtable = *reinterpret_cast<uintptr_t**>(target);
+ 		T::func = a_original ? a_original : vtable[idx];
+ 		const auto result = detour_attach(reinterpret_cast<PVOID*>(&T::func), reinterpret_cast<PVOID>(T::thunk));

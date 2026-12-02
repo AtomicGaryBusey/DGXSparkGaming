@@ -1,0 +1,7 @@
+[09:28:35.031] [29568] [I] CrashLogger v1-27-0-0
+[09:28:35.031] [29568] [I] installed BSModelDB::Demand model-path tracker
+[09:28:35.031] [29568] [I] installed BSResource::ID::ID path recorder
+[09:28:35.031] [29568] [I] Crash Logs will be written to C:\Users\zebet\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE
+[09:28:35.031] [29568] [I] installed crash handlers
+[09:28:35.032] [29568] [I] Thread dump hotkey monitoring started (Ctrl+Shift+F12)
+[09:28:35.032] [29568] [I] CrashLogger has finished loading.

@@ -1,0 +1,32 @@
+SKSE64 runtime: initialize (version = 2.2.6 01064920 01DD8277A7F1826D, os = 6.2 (9200))
+imagebase = 00007FF75AFE0000
+reloc mgr imagebase = 00007FF75AFE0000
+config path = c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\skse.ini
+plugin directory = c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\
+scanning plugin directory c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\
+checking plugin CommunityShaders.dll
+checking plugin CrashLogger.dll
+checking plugin EngineFixes.dll
+checking plugin msdia140.dll
+plugin msdia140.dll (00000000  00000000) no version data 0 (handle 0)
+loading plugin "CommunityShaders"
+plugin 1 allocated 1024 bytes from branch pool
+registering plugin listener for SKSE at 1 of 5
+plugin CommunityShaders.dll (00000001 CommunityShaders 02000010) loaded correctly (handle 1)
+loading plugin "CrashLogger"
+registering plugin listener for SKSE at 2 of 5
+plugin CrashLogger.dll (00000001 CrashLogger 011B0000) loaded correctly (handle 2)
+loading plugin "EngineFixes"
+registering plugin listener for SKSE at 3 of 5
+plugin EngineFixes.dll (00000001 EngineFixes 07000000) loaded correctly (handle 3)
+dispatch message (0) to plugin listeners
+sending message type 0 to plugin 1
+sending message type 0 to plugin 2
+sending message type 0 to plugin 3
+dispatched message.
+dispatch message (1) to plugin listeners
+sending message type 1 to plugin 1
+sending message type 1 to plugin 2
+sending message type 1 to plugin 3
+dispatched message.
+init complete
