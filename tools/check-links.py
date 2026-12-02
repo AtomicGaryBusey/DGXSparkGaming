@@ -10,7 +10,8 @@ WHY THIS EXISTS
   again after every move.
 
 WHAT IT CHECKS
-  [text](path), [text](path#anchor) and [text](#anchor) in every tracked .md file,
+  [text](path), [text](path#anchor) and [text](#anchor) in every .md file git tracks or
+  would track (untracked files are included, ignored ones are not),
   except inside fenced code blocks and inline code. The file must exist, and the
   anchor must be a heading slug in it, computed the way GitHub does (lowercase,
   punctuation dropped, spaces -> '-', repeats suffixed -1, -2 ...), or an explicit
@@ -71,8 +72,11 @@ LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)')
 
 def main(argv):
     root = repo_root()
-    tracked = subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True,
-                             cwd=root).stdout.split()
+    # Tracked AND untracked-but-not-ignored: a new file must be checked BEFORE it is staged.
+    # Tracked-only "passed" with whole new folders silently unscanned (RTX Spark, 2026-12-01).
+    tracked = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "*.md"],
+                             capture_output=True, text=True, cwd=root).stdout.split()
+    tracked = sorted(set(tracked))
     if "--anchors" in argv:
         for f in sorted(tracked):
             for a in sorted(anchors(os.path.join(root, f)) or ()):
