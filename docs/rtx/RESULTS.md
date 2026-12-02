@@ -11,8 +11,9 @@ Games personally tested on the RTX Spark (Surface Laptop Ultra, Windows 11 on Ar
 
 | Game | API | Performance | Prism flags | Memory split | Power | Notes |
 |------|-----|-------------|-------------|--------------|-------|-------|
+| **The Elder Scrolls V: Skyrim Special Edition** | DX11 | Locked 60 fps (the game's vsync cap), never below it from the cart ride through the Helgen dragon attack, Ultra, 3270x2180. GPU about 60%, CPU 15-20% system-wide | Default (`SkyrimSE.exe`). Also `HIGHDPIAWARE`, a Windows display setting, not Prism | 64/64 | Balanced, AC | Vanilla 1.7.104 (Steam build 24914197), no mods: the baseline for a modding build. **Needs the DPI override:** at 200% scaling the game otherwise shows only the top-left quarter of its frame. Numbers come from two overlays that agreed (Steam, NVIDIA). There is no frame-time capture. Driver 621.47, Windows 28000.3620. Evidence: [`evidence/2026-12-01-skyrimse-vanilla-baseline/`](../../evidence/2026-12-01-skyrimse-vanilla-baseline/). **TODO:** frame-time capture; the modded stages |
 
-*No games tested yet (2026-12-01). The probe results that come first are in [`PRISM.md`](PRISM.md).*
+*The probe results are in [`PRISM.md`](PRISM.md).*
 
 - *Prism flags*: the exact `Set-PrismFlags.ps1 -Path` output for the exe that was launched, or
   "Default". Name the exe if it is not the obvious one.

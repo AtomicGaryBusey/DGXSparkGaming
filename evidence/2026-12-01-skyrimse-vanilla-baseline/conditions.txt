@@ -1,0 +1,13 @@
+# Conditions read 2026-12-01 23:28 right after AGB's run (game still running: False)
+exe: C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\SkyrimSE.exe
+exe.version: 1.7.104.0
+exe.sha256: 846EFCCF0C1374D71F892907F46549560F2FCB0A75CB87A3EED438BAA0F1402F
+steam.buildid: "buildid"		"24914197"
+prism: C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\SkyrimSE.exe	(none: Prism defaults)   [other layers kept: HIGHDPIAWARE]
+layers.raw: ~ HIGHDPIAWARE
+gpu: NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU), 64000 MiB, 621.47 NVIDIA NPU, [N/A], 621.47
+windows: 28000.3620
+power: Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+battery.status: 2 (2 = AC)
+ram.total.GB: 64
+display: 3270x2180, AppliedDPI 192
