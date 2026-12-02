@@ -82,7 +82,11 @@ Microsoft documents what each emulation setting does but not its registry name.
   format, and Prism honours it on the next launch with no cache flush.
   - `ARM64ENABLESTRONGFLOAT` (x87prec)
   - `ARM64SHOWAVX` (cpuidprobe32)
-- The other 13 meanings are inferred from their names, and `-List` labels them that way.
+- **Update, same day:** all 15 names are now mapped to their dialog options, one-to-one, by
+  `tools/win/Survey-PrismDialog.ps1` driving the real dialog
+  (`evidence/2026-12-01-rtx-spark-day1/prism-dialog-survey.tsv`). That proves which option each
+  name *is*. For 13 of them it does not prove what Prism then *does*; that still needs a probe
+  per flag.
 
 **Consequence for method.** `run.json` records `runtime_actual` on DGX. The Windows equivalent is
 the exe's `Layers` value at launch. A Prism result without it cannot say which emulator mode
@@ -124,7 +128,8 @@ These matter to anyone running this repo's tooling on Windows.
    - Quake 4 first, at Default and then with `ARM64ENABLESTRONGFLOAT`, with `logFile 2`, since
      the engine prints its x87 environment before dying.
    - Then RDR2 and Elden Ring as controls for the open DGX diagnoses.
-2. **Verify the 13 inferred flag meanings**, one dialog read-back each, before relying on any of
+2. ~~**Verify the 13 inferred flag meanings**~~. Done the same day by `Survey-PrismDialog.ps1`.
+   Still open: a behaviour probe for each of the 13, before relying on any of
    them.
 3. **A Windows `game-run`**: Job Object teardown, PresentMon, and the exe's `Layers` value
    recorded with every run.

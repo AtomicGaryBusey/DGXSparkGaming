@@ -159,9 +159,11 @@ failure it prevents — because that rationale is the point of this repo. Curren
   per-exe emulation flags: `HKCU\…\AppCompatFlags\Layers`, `~ ARM64…`, the value the Properties →
   Compatibility → *Windows on Arm* dialog writes. It is this platform's equivalent of running FEX
   and Box64 side by side.
-  - The 15 flag names come from `acppage.dll`; Microsoft does not document them. Only
-    `ARM64ENABLESTRONGFLOAT` (x87 80-bit) and `ARM64SHOWAVX` (AVX for 32-bit) are verified end to
-    end, and `-List` marks the other 13 as inferred.
+  - The 15 flag names come from `acppage.dll`; Microsoft does not document them.
+    `tools/win/Survey-PrismDialog.ps1` drove the real dialog and proved each name ↔ option
+    one-to-one. `ARM64ENABLESTRONGFLOAT` (x87 80-bit) and `ARM64SHOWAVX` (AVX for 32-bit) are
+    also proven to change behaviour. `-List` shows which is which. **Re-run the survey after
+    every Windows update.**
   - Script-set flags take effect on the next launch: `x87prec.32` goes SDM-exact and a 32-bit
     CPUID probe sees AVX.
   - **Log an exe's flags with every Prism result**, as `run.json` logs `runtime_actual`. A Prism
