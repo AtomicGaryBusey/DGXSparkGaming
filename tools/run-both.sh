@@ -10,9 +10,10 @@
 #      broken. The same signature later saved a false ReShade verdict.
 #
 #   2. "You cannot reason about a runtime you have not confirmed you are running."
-#      binfmt_misc here registers ONLY Box64 for x86 ELF; FEX is not registered
-#      at all. So a binary run from a shell BY PATH is Box64, and only FEXBash /
-#      FEXInterpreter (or a child of a process already inside FEX) is FEX. On
+#      FEX is not registered in binfmt_misc, so only FEXBash / FEX (or a child of a
+#      process already inside FEX) is FEX. What runs a binary BY PATH depends on
+#      which handlers are registered, and is MEASURED by --which: it was Box64 until
+#      2026-09-27, when qemu-user-binfmt took x86 over. On
 #      2026-09-07 a 32-bit PE result was about to be written up as FEX when a
 #      stray `[BOX32]` banner on stderr gave it away. That is far too thin a
 #      thread to hang attribution on.
@@ -47,19 +48,51 @@ note() { printf '  %s\n' "$*"; }
 hr()   { printf '%s\n' "------------------------------------------------------------------"; }
 
 # --- who does binfmt hand an x86 ELF to? ------------------------------------
-BINFMT=""
-for f in /proc/sys/fs/binfmt_misc/*; do
-  [ -f "$f" ] || continue
-  case "$(basename "$f")" in register|status) continue;; esac
-  grep -q '^enabled' "$f" 2>/dev/null || continue
-  i=$(awk '/^interpreter/{print $2}' "$f")
-  case "$i" in *box64*|*box86*) BINFMT="Box64 ($(basename "$f"))";; *FEX*) BINFMT="FEX ($(basename "$f"))";; esac
-done
+# MEASURED, not inferred from the registry. Until 2026-12-01 this looked for a Box64 or a
+# FEX entry and reported whichever it found. Then `apt install qemu-user` (2026-09-27)
+# registered qemu-x86_64 / qemu-i386 too, the kernel tries the most recently registered
+# handler first, and from then on every x86 ELF run by path went to QEMU -- while this
+# still printed "Box64". The listing order of /proc/sys/fs/binfmt_misc is alphabetical and
+# says nothing about which handler wins, so the only honest answer is to run something
+# and look at /proc/<pid>/exe.
+x86_handlers() {   # every enabled entry whose magic is an ELF with e_machine 3 or 0x3e
+  for f in /proc/sys/fs/binfmt_misc/*; do
+    [ -f "$f" ] || continue
+    case "$(basename "$f")" in register|status) continue;; esac
+    grep -q '^enabled' "$f" 2>/dev/null || continue
+    m=$(awk '/^magic/{print $2}' "$f")
+    case "$m" in 7f454c46*) ;; *) continue;; esac
+    case "${m:36:4}" in 0300) bits=32;; 3e00) bits=64;; *) continue;; esac
+    printf '%s\t%s\t%s\n' "$bits" "$(basename "$f")" "$(awk '/^interpreter/{print $2}' "$f")"
+  done
+}
+measure_binfmt() { # $1 = 32|64 -> the binary that actually runs an x86 ELF executed by path
+  local d; d=$(mktemp -d "${CLAUDE_JOB_DIR:-/tmp}/binfmt.XXXXXX")
+  local as="as" ld="ld" sys=162 reg=rbx; [ "$1" = 32 ] && { as="as --32"; ld="ld -m elf_i386"; reg=ebx; }
+  # nanosleep(1s) then exit. .bss only, no .data (CLAUDE.md: FEX a3-store rule).
+  if [ "$1" = 32 ]; then
+    printf '.section .bss\n.lcomm ts,8\n.text\n.globl _start\n_start:\nmovl $1, ts\nmovl $162, %%eax\nmovl $ts, %%ebx\nxorl %%ecx, %%ecx\nint $0x80\nmovl $1, %%eax\nxorl %%ebx, %%ebx\nint $0x80\n' > "$d/s.S"
+  else
+    printf '.section .bss\n.lcomm ts,16\n.text\n.globl _start\n_start:\nmovq $1, ts(%%rip)\nmovq $35, %%rax\nleaq ts(%%rip), %%rdi\nxorq %%rsi, %%rsi\nsyscall\nmovq $60, %%rax\nxorq %%rdi, %%rdi\nsyscall\n' > "$d/s.S"
+  fi
+  if ! FEXBash -c "$as -o '$d/s.o' '$d/s.S' && $ld -o '$d/s' '$d/s.o'" >/dev/null 2>&1; then
+    echo "could not build the $1-bit sleeper (needs FEXBash + RootFS binutils)"; rm -rf "$d"; return; fi
+  "$d/s" >/dev/null 2>&1 & local pid=$!
+  sleep 0.3
+  local exe; exe=$(readlink "/proc/$pid/exe" 2>/dev/null || echo "exited before it could be read")
+  wait "$pid" 2>/dev/null; rm -rf "$d"; echo "$exe"
+}
 if [ "$MODE" = which ]; then
-  echo "binfmt_misc would hand an x86 ELF to: ${BINFMT:-nothing registered}"
-  echo "  FEX registered in binfmt?  $(ls /proc/sys/fs/binfmt_misc/ 2>/dev/null | grep -ci fex)"
-  echo "  -> a bare './prog' or '\$(which prog)' is ${BINFMT%% *}, NOT necessarily FEX."
-  echo "  -> for FEX you must use FEXBash / FEXInterpreter explicitly."
+  H=$(x86_handlers)
+  echo "binfmt_misc entries that match an x86 ELF:"
+  if [ -z "$H" ]; then echo "  none"; else printf '%s\n' "$H" | awk -F'\t' '{printf "  %s-bit  %-16s %s\n",$1,$2,$3}'; fi
+  for b in 32 64; do
+    n=$(printf '%s\n' "$H" | awk -F'\t' -v b=$b '$1==b' | grep -c .)
+    [ "$n" -gt 1 ] && echo "  !! $n handlers claim $b-bit x86: the most recently registered wins, and that is not visible here"
+    echo "MEASURED: a $b-bit x86 ELF run by path is executed by: $(measure_binfmt $b)"
+  done
+  echo "  FEX is never reached through binfmt here: use FEXBash / FEX explicitly."
+  echo "  Box64 is only certain when invoked explicitly: box64 <elf>."
   exit 0
 fi
 
@@ -73,7 +106,14 @@ run_under() {   # $1 = fex|box64
     if [ "$who" = fex ]; then
       FEXBash -c "WINEDEBUG=${WINEDEBUG:--all} '$PROTON' $(printf "'%s' " "$@")" 2>&1
     else
-      WINEDEBUG="${WINEDEBUG:--all}" "$PROTON" "$@" 2>&1
+      # Wine re-launches its own x86 helpers BY PATH, so the whole chain follows binfmt.
+      # Unless binfmt actually hands x86-64 to Box64, this "Box64" side would be QEMU.
+      case "$BINFMT64" in
+        *box64*) WINEDEBUG="${WINEDEBUG:--all}" "$PROTON" "$@" 2>&1 ;;
+        *) echo "REFUSED: binfmt hands x86-64 to '$BINFMT64', not Box64, so a Wine run here"
+           echo "cannot be kept on Box64 (Wine's children go through binfmt). See --which."
+           return 2 ;;
+      esac
     fi
   else
     # fex-emu 2611 ships only `FEX`; older builds only `FEXInterpreter`.
@@ -82,7 +122,8 @@ run_under() {   # $1 = fex|box64
   fi
 }
 
-note "binfmt default for x86 ELF: ${BINFMT:-none}"
+BINFMT64=$(measure_binfmt 64)
+note "binfmt, MEASURED: an x86-64 ELF run by path executes as $BINFMT64"
 for who in fex box64; do
   run_under "$who" "$@" > "$OUT/$who.txt"; echo $? > "$OUT/$who.rc"
 done

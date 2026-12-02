@@ -1,0 +1,10 @@
+{
+ "runtime_requested": "fex",
+ "exe": "prism-smc32.exe",
+ "rc": 0,
+ "seconds": 3.5,
+ "runtime_actual": [
+  "/usr/bin/FEX"
+ ],
+ "box_banner_lines": 0
+}

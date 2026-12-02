@@ -244,6 +244,21 @@ if [ "$RENDER_VERDICT" = box64 ]; then
     warn "  Launch it directly (the default) so binfmt gives it Box64."
   fi
 fi
+# Since 2026-09-27 qemu-user-binfmt also claims x86, and the most recently registered
+# handler wins, so "binfmt gives Box64" stopped being true without anything saying so.
+# Measure it (run-both.sh --which runs a tiny x86 ELF by path and reads /proc/<pid>/exe)
+# instead of reading the registry, and refuse a Box64 run binfmt would hand to anyone else.
+if [ "$RUNTIME" != fex ]; then
+  BF64=$(bash "$(dirname "$0")/run-both.sh" --which /bin/true 2>/dev/null \
+         | sed -n 's/^MEASURED: a 64-bit x86 ELF run by path is executed by: //p')
+  case "$BF64" in
+    *box64*) ;;
+    *) die "RUNTIME=$RUNTIME needs binfmt to hand x86-64 to Box64, but it goes to: ${BF64:-unknown}
+     (Wine re-launches its x86 helpers by path, so the chain follows binfmt.) Either use
+     RUNTIME=fex, or disable QEMU's x86 entries (sudo update-binfmts --disable qemu-x86_64;
+     sudo update-binfmts --disable qemu-i386) and re-run tools/run-both.sh --which." ;;
+  esac
+fi
 case "$RUNTIME" in
   fex)
     command -v FEXBash >/dev/null 2>&1 || die "RUNTIME=fex but FEXBash is not installed"
@@ -259,7 +274,7 @@ case "$RUNTIME" in
       set -- "$BOX64_BIN" "$@"
       note "runtime: Box64 from $BOX64_BIN (explicit, bypassing binfmt)"
     else
-      note "runtime: box64 — binfmt hands x86 ELF to Box64"
+      note "runtime: box64 — binfmt hands x86-64 to $BF64 (measured)"
     fi ;;
   auto)
     # box32 and box64 are two binfmt entries pointing at the same interpreter;
