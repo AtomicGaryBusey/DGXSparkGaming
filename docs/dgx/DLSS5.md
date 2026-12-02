@@ -45,6 +45,14 @@ I checked the log here: 663 `EvaluateFeature` calls, 0 "Unsupported GPU architec
 | Exposure | **none passed** | scanned for, every candidate rejected |
 | `ScalingRatio` | not logged by this runtime | unset |
 
+**Before or after SR is still open.** The game's `config.blk` reads `antialiasing_mode "dlss"`,
+`antialiasing_upscaling "native"`, so this was most likely DLSS-SR at native resolution (DLAA).
+Render size equals output size there, so output-size colour fits both "NR after SR" and "NR with SR
+at 1x". The game rewrote `config.blk` in the same second NR was switched off, so these values were
+read after the toggle. No DLSS-SR NGX log was written. The test that would settle it is a second
+capture with a real upscale mode (for example `quality`). If NR's network stays at output size while
+SR's input drops, NR runs after SR. That run is optional, and AGB would have to do it.
+
 What this settles:
 - **The GPU is not the blocker.** A compute-capability-12.1 part passes NR's architecture gate and
   changes pixels. GB10 reports the same 12.1, and both 310.9.16 builds carry kernels for `sm_120`
