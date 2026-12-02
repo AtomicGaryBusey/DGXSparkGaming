@@ -1,6 +1,7 @@
 # Open questions, dead ends, and what to do next
 
-The state of the investigation, as of **2026-09-08**. `README.md` records *results*; this
+The state of the investigation, as of **2026-09-08**. The results log (`docs/dgx/RESULTS.md`,
+and `docs/rtx/` for the RTX Spark, since 2026-12-01) records *results*; this
 records *the work* — what is settled, what is open, what has been ruled out, and what the next
 concrete step is for each.
 
@@ -85,7 +86,7 @@ tools/ab-runtime.sh 3970 150 && tools/run-report.sh --appid 3970
 # revert: sudo cp /usr/local/bin/box64.stock-backup /usr/local/bin/box64
 ```
 PASS = zero `Symbol ... not found` and zero `steamclient_init` AV. FAIL = the chain is wrong and
-the README entry must be corrected in place. Affects **any** 32-bit Steam title whose unix-side
+the results entry (`docs/dgx/RESULTS.md`) must be corrected in place. Affects **any** 32-bit Steam title whose unix-side
 helper pulls in `libstdc++`, which is a much wider set than id Tech 4.
 
 *Also still worth testing:* the `NO_STEAM_API=1` bypass, as a workaround that needs no Box64
@@ -230,36 +231,40 @@ make each specific mistake structurally hard to repeat.
 
 ---
 
-## Deferred re-tests (the README's `TODO:` markers, indexed)
+## Deferred re-tests (the results log's `TODO:` markers, indexed)
 
-Fourteen `TODO:` markers are scattered through a 2,700-line `README.md`, which means nobody
-sees them. None are stale; they are all genuine deferred work. Indexed here so they compete
+Fourteen `TODO:` markers are scattered through what was a 2,700-line `README.md` and is now
+`docs/dgx/`, which means nobody sees them. (This table pointed at README **line numbers** until
+2026-12-01. They had already drifted by about 19 lines and would have broken entirely in the
+restructure, so each row now links the section that holds the marker.) None are stale; they are all genuine deferred work. Indexed here so they compete
 for attention with everything else rather than hiding.
 
 **Most are now cheaper than when they were written**, because `tools/game-run.sh` records
 conditions in `run.json` and `tools/ab-runtime.sh` runs both translators in one command — so a
 "re-test" is one command plus a `tools/run-report.sh`, not a manual session.
 
-| README line | Title | Deferred work |
+| Where | Title | Deferred work |
 |---|---|---|
-| `830` | — | ** check whether |
-| `899` | — | ** re-run pinned to `proton_11` to confirm it |
-| `944` | — | ** re-test properly with ReShade as `dxgi.dll` in a real DX12 title. |
-| `1066` | — | ** re-run it as |
-| `1204` | — | ** once a native ARM64 Steam client exists, redo this head-to-head on one CPU-bound title |
-| `1224` | — | ** repeat on a second title (Esoteric Ebb |
-| `1942` | Crysis 2: Game of the Year | ** Investigate audio issue. |
-| `1944` | Crysis | ** Retest at 5120x1440 ultrawide. |
-| `1946` | Far Cry 2 | ** Retest to find optimal settings balance. |
-| `1959` | Left 4 Dead | ** Retest with lower settings to find optimal balance. |
-| `1970` | PEAK | ** Retest with DX11/DX12 renderer — may be more stable via DXVK/VKD3D. |
-| `1983` | Space Engineers | ** Retest with High preset instead of Photo/Extreme to find stable ceiling. |
-| `2088` | Quake 4 | ** 104 recurring access violations at `ntdll.so + 0x71f0` (faulting address `0x7c`) begin at input init and run the whole session; the user reported m |
-| `2650` | — | Iterate launch options:** |
+| [`DLSS5.md` › A · NGX gate probe — RUN 2026-09-05. The gate is NOT GPU …](dgx/DLSS5.md#a--ngx-gate-probe--run-2026-09-05-the-gate-is-not-gpu-architecture) | — | ** check whether |
+| [`DLSS5.md` › E · ReShade under FEX — RUN 2026-09-06. FULL INJECTION CH…](dgx/DLSS5.md#e--reshade-under-fex--run-2026-09-06-full-injection-chain-works) | — | ** re-run pinned to `proton_11` to confirm it |
+| [`DLSS5.md` › E-old · ReShade standalone — superseded, see above](dgx/DLSS5.md#e-old--reshade-standalone--superseded-see-above) | — | ** re-test properly with ReShade as `dxgi.dll` in a real DX12 title. |
+| [`PROTON.md` › Proton 11.0 x86-64 — confirmed running on GB10 (2026-09-05)](dgx/PROTON.md#proton-110-x86-64--confirmed-running-on-gb10-2026-09-05) | — | ** re-run it as |
+| [`PROTON.md` › A/B result: Proton 11.0 (ARM64) does not run on this rig …](dgx/PROTON.md#ab-result-proton-110-arm64-does-not-run-on-this-rig-tested-2026-09-05) | — | ** once a native ARM64 Steam client exists, redo this head-to-head on one CPU-bound title |
+| [`PROTON.md` › Proton 11 regression on Half-Life 2 (2026-09-05)](dgx/PROTON.md#proton-11-regression-on-half-life-2-2026-09-05) | — | ** repeat on a second title (Esoteric Ebb |
+| [`RESULTS.md` › Tested by AGB](dgx/RESULTS.md#tested-by-agb) | Crysis 2: Game of the Year | ** Investigate audio issue. |
+| [`RESULTS.md` › Tested by AGB](dgx/RESULTS.md#tested-by-agb) | Crysis | ** Retest at 5120x1440 ultrawide. |
+| [`RESULTS.md` › Tested by AGB](dgx/RESULTS.md#tested-by-agb) | Far Cry 2 | ** Retest to find optimal settings balance. |
+| [`RESULTS.md` › Tested by AGB](dgx/RESULTS.md#tested-by-agb) | Left 4 Dead | ** Retest with lower settings to find optimal balance. |
+| [`RESULTS.md` › Tested by AGB](dgx/RESULTS.md#tested-by-agb) | PEAK | ** Retest with DX11/DX12 renderer — may be more stable via DXVK/VKD3D. |
+| [`RESULTS.md` › Tested by AGB](dgx/RESULTS.md#tested-by-agb) | Space Engineers | ** Retest with High preset instead of Photo/Extreme to find stable ceiling. |
+| [`RESULTS.md` › Known Issues](dgx/RESULTS.md#known-issues) | Quake 4 | ** 104 recurring access violations at `ntdll.so + 0x71f0` (faulting address `0x7c`) begin at input init and run the whole session; the user reported m |
+| [`RESULTS.md` › id Tech 4 family — installed and armed 2026-09-07, awaiti…](dgx/RESULTS.md#id-tech-4-family--installed-and-armed-2026-09-07-awaiting-a-per-jit-run) | — | Iterate launch options:** |
 
 Highest value of these, because it is a *correctness* question rather than a tuning one:
-line 899 (re-run pinned to `proton_11` and read the compat tool from `config_info` rather than
-trusting intent) and line 1224 (a second title before believing a one-data-point regression).
+the `proton_11` re-run in [`DLSS5.md` › E · ReShade under FEX](dgx/DLSS5.md#e--reshade-under-fex--run-2026-09-06-full-injection-chain-works)
+(read the compat tool from `config_info` rather than trusting intent) and the second title in
+[`PROTON.md` › Proton 11 regression on Half-Life 2](dgx/PROTON.md#proton-11-regression-on-half-life-2-2026-09-05)
+(before believing a one-data-point regression).
 
 ---
 
@@ -280,7 +285,7 @@ Flagged 2026-09-08. Two claims in this repo contradict each other and one of the
   32-bit Wine program (Box64: 320/320; a 64-bit build under FEX: 320/320). Confirmed with the
   window both **mapped and unmapped**, so it is not an artifact of the probe hiding its window.
   Quake 4 fails the same way in a real run.
-- README records **Daikatana** — 32-bit, `ref_gl.dll`, which imports `SetPixelFormat` /
+- `docs/dgx/RESULTS.md` records **Daikatana** — 32-bit, `ref_gl.dll`, which imports `SetPixelFormat` /
   `ChoosePixelFormat` / `wglCreateContext` — as running **excellently** "through FEX's 32-bit path".
 
 The Daikatana runs (`~/dgx-gaming-work/runs/242980-*`) **predate `run.json`**, so they carry no

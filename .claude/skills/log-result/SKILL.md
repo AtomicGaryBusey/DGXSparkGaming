@@ -1,6 +1,6 @@
 ---
 name: log-result
-description: Record a game test result or an experiment finding in README.md to this project's conventions, with a verification pass that must be completed before anything is written. Use whenever a game has been tested, an experiment has produced a result, or a claim is about to be added to the log.
+description: Record a game test result or an experiment finding in the platform's results log (docs/dgx/RESULTS.md for DGX Spark, docs/rtx/RESULTS.md for RTX Spark) to this project's conventions, with a verification pass that must be completed before anything is written. Use whenever a game has been tested, an experiment has produced a result, or a claim is about to be added to the log.
 ---
 
 # Recording a result
@@ -73,4 +73,6 @@ Follow the conventions in CLAUDE.md exactly:
 If a published claim turns out to be wrong, **correct it in place with a visible
 callout** — do not quietly edit it away. The wrong version and the reason it was
 wrong are the most useful content in this repo. See the `⚠️ CORRECTION` blocks in
-README.md for the house style.
+`docs/dgx/` (most are in `DLSS5.md` and `RESULTS.md`) for the house style. A result itself
+goes in the platform's results file: `docs/dgx/RESULTS.md` or `docs/rtx/RESULTS.md`.
+A title measured on both platforms also gets a row in `docs/COMPARISON.md`, your platform's column only.

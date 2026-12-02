@@ -19,7 +19,9 @@
 #   The status of each title is read from the results log itself — "Tested by AGB"
 #   means it works, "Known Issues" means it does not — so the log audits its own
 #   claims and cannot drift out of sync with them. The file is $STATUS_FILE,
-#   relative to the repo (default README.md).
+#   relative to the repo: default docs/dgx/RESULTS.md, where the DGX results moved
+#   from README.md on 2026-12-01. The logs scanned are Proton logs, so this is a
+#   DGX-side tool.
 #
 #   FAILS LOUDLY, never quietly (2026-12-01). If that file yields no WORKS or no
 #   FAILS rows -- a heading renamed, the tables moved -- every title would read
@@ -44,7 +46,7 @@ MODE=fixed
 PAT="$1"; shift || true
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 STEAM="${STEAM_ROOT:-$HOME/.local/share/Steam}"
-STATUS_FILE="${STATUS_FILE:-README.md}"
+STATUS_FILE="${STATUS_FILE:-docs/dgx/RESULTS.md}"
 
 PAT="$PAT" MODE="$MODE" REPO="$REPO" STEAM="$STEAM" STATUS_FILE="$STATUS_FILE" python3 - "$@" <<'PY'
 import os, re, sys, glob, subprocess, traceback

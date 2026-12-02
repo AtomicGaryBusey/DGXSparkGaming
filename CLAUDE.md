@@ -5,7 +5,10 @@ Guidance for working on this repo. Read this first when continuing DGX Spark gam
 ## What this project is
 
 A **living compatibility log** for running Steam / x86-64 PC games on an **NVIDIA DGX Spark
-(GB10 Grace-Blackwell, ARM64)**. The primary deliverable is **`README.md`** — most commits are
+(GB10 Grace-Blackwell, ARM64)**, and since 2026-12-01 on its Windows sibling, the **RTX Spark**.
+The deliverable is the Markdown log: **`README.md`** is the two-platform overview, and the
+per-platform deep dives live in **`docs/dgx/`** (DGX Spark: `RESULTS.md`, `SETUP.md`,
+`PROTON.md`, `DLSS5.md`, `COMPATIBILITY.md`) and **`docs/rtx/`** (RTX Spark). Most commits are
 documentation edits recording a new test result, a diagnosis, or a system change.
 Author/tester identity is **AGB** (AtomicGaryBusey).
 
@@ -88,12 +91,12 @@ failure it prevents — because that rationale is the point of this repo. Curren
   means suspect the test rather than the translators. This is how Quake 4 was shown to play under
   Box64 and fail at `SetPixelFormat` under FEX.
 - **`tools/signature-check.sh`** — **run this before citing ANY log line as a root cause.**
-  Greps every Proton log, resolves each title's status from README.md itself, and refuses the
+  Greps every Proton log, resolves each title's status from `docs/dgx/RESULTS.md`, and refuses the
   claim if a title recorded as WORKING emits the same line. Reproduces the 2026-09-07
   descriptor_buffer retraction in one command. Exit 1 = refuted, 2 = not found ("nothing to
   conclude", never a silent pass), 4 = no verdict (results file gave no WORKS/FAILS rows, or
-  an internal error; a crash used to exit 1 and read as "refuted"). `STATUS_FILE=` names the
-  results file once it moves out of README.md.
+  an internal error; a crash used to exit 1 and read as "refuted"). `STATUS_FILE=` overrides the
+  results file (default `docs/dgx/RESULTS.md`).
 - **`tools/check-links.py`** — every relative link and `#anchor` in the repo's Markdown, checked
   against GitHub's heading slugs. **Run it after moving any section.** A dead anchor on GitHub
   fails silently.
@@ -205,7 +208,7 @@ Escape hatch for the two PreToolUse hooks: append `# HOOK_OVERRIDE: <reason>` to
 Deliberate, visible in the transcript, and it makes you say why. There is no silent bypass.
 
 **Skill: `log-result`** (`.claude/skills/log-result/`) — invoke it before adding any result to
-README.md. It asks the six questions that would have prevented the worst claim in this log:
+the log (`docs/dgx/RESULTS.md` or `docs/rtx/RESULTS.md`). It asks the six questions that would have prevented the worst claim in this log:
 is the counter *specific* to the feature or a generic hook it rides on; what is the control;
 if it should change pixels, did anyone look at the pixels; what would falsify it; where is the
 artifact. A human A/B beat every counter being read that day.
@@ -384,7 +387,7 @@ extensions they touch.
 anything about the title. **Method note:** after switching Proton versions, take the *second* run —
 a version switch empties `shadercache/<appid>/DXVK_state_cache/`, so the first run measures shader
 compilation, not the runtime. An earlier revision of this file said "default to Proton 11"
-unqualified; that came from reasoning, not benchmarking. See the README's *Which Proton on ARM64*.
+unqualified; that came from reasoning, not benchmarking. See *Which Proton on ARM64* in `docs/dgx/PROTON.md`.
 
 **The DGX Spark is a FIXED platform — every unit from every vendor is GB10 + 128 GB unified,
 Linux-only on DGX OS. So a result measured here applies to every DGX Spark, which is a stronger
@@ -510,10 +513,18 @@ Harmless noise: pressure-vessel `nvidia_layers.json` warnings; Steam UI showing 
 
 ## How to add a test result (conventions)
 
-`README.md` section order, roughly: Status → System Info → Architecture → Setup Steps →
-Compatibility Guidelines → **Tested by AGB** → Community-Reported → Likely to Work → Known
-Issues → Compatibility Test Plan → Installed-Not-Yet-Tested (grouped by API) → Downloading →
-Known Not to Launch → other-clients / native-ARM64 / display / resources.
+**Results go in the platform's own file, never in `README.md`** (restructured 2026-12-01):
+- **DGX Spark** → `docs/dgx/RESULTS.md`, in this order: **Tested by AGB** → Community-Reported →
+  Likely to Work → Known Issues → Compatibility Test Plan → Installed-Not-Yet-Tested (grouped by
+  API) → Downloading → Known Not to Launch. Setup and stack: `SETUP.md`; Proton: `PROTON.md`;
+  DLSS 5: `DLSS5.md`; guidelines, other clients and display: `COMPATIBILITY.md`.
+  `tools/signature-check.sh` reads the **Tested by AGB** and **Known Issues** tables, so keep
+  those heading names and the `| **Game** |` row shape exactly.
+- **RTX Spark** → `docs/rtx/` (owned by the RTX Spark session).
+- **A title tested on both** → also a row in `docs/COMPARISON.md`, each platform filling only its
+  own column. Wording rule: a title working on one platform shows the other's failure is not
+  intrinsic to the title on this GPU family; it does not say which layer is at fault.
+- `README.md` is the overview: change it only for a headline, and announce it first (shared file).
 
 When a game is tested, **move it** from its "Installed — Not Yet Tested" / "Likely to Work"
 list into the right destination:
@@ -633,7 +644,9 @@ new tool. It bit here twice in two days, once for `.sh` and once for `.S`.
 
 | | |
 |---|---|
-| `README.md` | the compatibility log — results, per title |
+| `README.md` | the two-platform overview, and pointers for every section that moved out of it |
+| **`docs/dgx/`** | **the DGX Spark deep dive: `RESULTS.md` (per title), `SETUP.md`, `PROTON.md`, `DLSS5.md`, `COMPATIBILITY.md`** |
+| `docs/rtx/` | the RTX Spark deep dive (RTX Spark session) |
 | **`docs/SPARK-PLATFORM.md`** | **the hardware. Single source of truth for specs — CPU/GPU/memory/networking, the DGX Spark vs ZGX matrix, what carries to RTX Spark, and the hardware gotchas. Never restate a hardware fact elsewhere; link here.** |
 | **`docs/HANDOFF-2026-09-09.md`** | **the last session's hand-off: machine state, what was settled, exactly where to resume. Read after this file.** |
 | **`docs/OPEN-QUESTIONS.md`** | **what is settled / open / ruled out, each with its next step. Read FIRST when resuming work.** |

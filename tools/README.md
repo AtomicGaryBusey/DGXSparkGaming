@@ -65,7 +65,7 @@ id Tech 4 x87 crash. That question is now permanently unanswerable.
 
 | Tool | Use it when |
 |---|---|
-| **`signature-check.sh '<log line>'`** | **Before citing any log line as a root cause.** Greps every Proton log, resolves each title's status from `README.md` itself, and refuses the claim if a *working* title emits the same line. |
+| **`signature-check.sh '<log line>'`** | **Before citing any log line as a root cause.** Greps every Proton log, resolves each title's status from `docs/dgx/RESULTS.md` (`STATUS_FILE=` overrides), and refuses the claim if a *working* title emits the same line. |
 | **`run-both.sh <cmd>`** | Any claim naming a runtime. Also `--which`, which says who binfmt would hand an x86 ELF to. |
 | **`isa-probe.sh [filter]`** | Testing a CPU-semantics hypothesis. Freestanding probes whose correct answers come from the Intel SDM. |
 | **`check-links.py`** | After moving or renaming ANY Markdown section. Checks every relative link and `#anchor` in tracked `.md` files against GitHub's heading slugs; `--anchors` lists them for a before/after diff. A dead anchor on GitHub fails silently (the page just opens at the top). |

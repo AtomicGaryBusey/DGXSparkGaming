@@ -41,7 +41,7 @@ document transfers between the two**, since the translation stack runs on the id
 > the USB-C DP path already (`xrandr` shows the sole connected output as `USB-C-2`). **It did not
 > lift the ceiling: 5120×1440 still tops out at 120 Hz** — DP 1.4a lacks the bandwidth for
 > 5120×1440 @ 240 Hz without DSC, and NVIDIA's Linux driver does not implement DSC. Same limit on
-> both video-outs, same reason. See README's *Display Notes*.
+> both video-outs, same reason. See *Display Notes* in [`dgx/COMPATIBILITY.md`](dgx/COMPATIBILITY.md#display-notes).
 
 ## DGX Spark: a fixed platform
 
