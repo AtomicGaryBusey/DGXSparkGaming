@@ -72,6 +72,21 @@ the runtime's order. No DLSS-SR NGX log was written. The test that would settle 
 capture with a real upscale mode (for example `quality`). If NR's network stays at output size while
 SR's input drops, NR runs after SR. That run is optional, and AGB would have to do it.
 
+**The 310.9.16 runtime, compared here 2026-12-02.** AGB had both of War Thunder's
+`nvngx_dlssnr.dll` builds copied from his laptop to this machine (he owns the game; the files stay
+outside this repository, which records hashes only). Against the 310.8 copy used in September:
+
+| | 310.8 x64 (NBA 2K27) | 310.9.16 x64 (War Thunder) | 310.9.16 ARM64EC |
+|---|---|---|---|
+| SHA-256 | `e16bcf15…` | `2bc19bc0…789f` | `68bb3427…a685` |
+| Size | 165,840,496 | 266,424,944 | 266,489,456 |
+| Exports | 55 | the same 55 names | the same 55 names |
+| `DLSSNR.*` parameter keys | 61 | 62: adds `DLSSNR.MaskBlendMode` | the same 62 |
+
+So the forwarder's export contract holds for 310.9.16, and every key it sets still exists. That is
+a static comparison: 310.9.16 has not been loaded on the DGX. The ARM64EC build cannot run here
+(FEX executes x86-64 only); it is for comparison.
+
 What this settles:
 - **The GPU is not the blocker.** A compute-capability-12.1 part passes NR's architecture gate and
   changes pixels. GB10 reports the same 12.1, and both 310.9.16 builds carry kernels for `sm_120`
