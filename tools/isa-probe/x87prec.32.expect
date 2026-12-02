@@ -1,0 +1,15 @@
+# PC=extended (FINIT): 1 + 2^-60 is exact in a 64-bit significand.
+# Significand = 2^63 + 2^3 -> high dword 0x80000000, low dword 0x00000008.
+# A runtime computing in doubles (Prism's documented default) gives low = 0.
+P64L  0x8
+P64H  0x80000000
+# (1 + 2^-60) - 1 = 2^-60 exactly: biased exponent 16383-60 = 0x3fc3, normalised.
+# In doubles the sum was already 1.0, so this is +0: exponent 0, significand 0.
+D64E  0x3fc3
+D64H  0x80000000
+# CONTROL. PC=double (CW 0x027F): FADD rounds to 53 bits, so the sum is exactly 1.0
+# and the difference is +0. Every correct runtime passes this block; it proves the
+# probe can produce the "lost precision" answer, so a P64L of 0 is not the probe's fault.
+P53L  0x0
+P53H  0x80000000
+D53E  0x0

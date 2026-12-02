@@ -18,7 +18,7 @@ int main(void){
      r[0], ((r[0]>>8)&0xf)+((r[0]>>20)&0xff), (((r[0]>>16)&0xf)<<4)|((r[0]>>4)&0xf), r[0]&0xf, r[1], r[2], r[3]);
   printf(" leaf1.EDX:\n");
   bit("FPU",r[3],0); bit("VME",r[3],1); bit("DE  (debug ext)",r[3],2);
-  bit("PSE (page size ext)",r[3],3); bit("TSC",r[3],4); bit("CX8",r[3],5);
+  bit("PSE (page size ext)",r[3],3); bit("TSC",r[3],4); bit("CX8",r[3],8);
   bit("CMOV",r[3],15); bit("CLFSH",r[3],19); bit("MMX",r[3],23);
   bit("FXSR",r[3],24); bit("SSE",r[3],25); bit("SSE2",r[3],26); bit("HTT",r[3],28);
   printf(" leaf1.ECX:\n");

@@ -39,7 +39,7 @@ _start:
     fld1
     fincstp
     fnstenv env
-    movl    env+8, %edx
+    movzwl  env+8, %edx
     movl    %edx, buf+4
 
     /* --- DEC1: one push then FDECSTP. R7 stays in use -> 0x3FFF ---------- */
@@ -48,7 +48,7 @@ _start:
     fld1
     fdecstp
     fnstenv env
-    movl    env+8, %edx
+    movzwl  env+8, %edx
     movl    %edx, buf+12
 
     /* --- RT1: FINCSTP then FDECSTP -> back where we started, 0x3FFF ------
@@ -59,7 +59,7 @@ _start:
     fincstp
     fdecstp
     fnstenv env
-    movl    env+8, %edx
+    movzwl  env+8, %edx
     movl    %edx, buf+20
 
     /* --- IN7: seven pushes then FINCSTP. R1..R7 in use -> 0x0003 --------- */
@@ -74,7 +74,7 @@ _start:
     fld1
     fincstp
     fnstenv env
-    movl    env+8, %edx
+    movzwl  env+8, %edx
     movl    %edx, buf+28
 
     movl    $4, %eax                    /* write(1, buf, 32) */

@@ -1,0 +1,21 @@
+# Condition codes, status word & 0x4700 (C3=0x4000 C2=0x0400 C0=0x0100).
+# SDM vol.1 table 8-6, FCOM/FUCOM: ST(0)>src 000, ST(0)<src C0, equal C3, unordered all three.
+CEQ   0x4000
+CLT   0x0100
+CGT   0x0
+CUN   0x4500
+# Measured 2026-12-01: qemu-i386 TCG matches every line below except PUC1. FEX sets
+# only IE; Box64 sets none of the three. Neither JIT keeps ZE/PE sticky flags.
+# Sticky exception flags, status word & 0x3F, all exceptions masked (FINIT).
+# 0/0 -> IE (0x01) only. 1/0 -> ZE (0x04) only. 1/3 -> PE (0x20) only.
+EIE   0x1
+EZE   0x4
+EPE   0x20
+# 1 + 1 = 2 is exact: no flag at all. The control for the three above.
+NONE  0x0
+# UNCONFIRMED (2026-12-01): FEX, Box64 AND qemu-i386 8.2.2 TCG all give 0 here. Three
+# emulators agreeing against the SDM says nothing about silicon or Prism; until one of
+# those answers, a 0 on this line alone is not evidence of a bug.
+# FST: C1 set when the inexact result was rounded UP. pi as a float is 0x40490FDB
+# = 3.14159274 > pi, so C1 = 0x0200.
+PUC1  0x200

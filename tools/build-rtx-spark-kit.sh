@@ -77,6 +77,7 @@ build fmt64.exe        "$CC64" -O1 -o "$OUT/fmt64.exe"   "$HERE/probes/wgl/wgl-f
 build x87ctx32.exe     "$CC32" -O0 -o "$OUT/x87ctx32.exe" "$HERE/fex-tests/x87-wine-context32.c"
 build namedobj32.exe   "$CC32" -O1 -o "$OUT/namedobj32.exe" "$HERE/probes/namedobj/namedobj32.c"
 build hook64.exe       "$CC64" -O0 -o "$OUT/hook64.exe" "$HERE/fex-tests/hook-inline-patch.c"
+build arm64x-hook64.exe "$CC64" -O0 -o "$OUT/arm64x-hook64.exe" "$HERE/win/arm64x-export-hook.c"
 
 cat > "$OUT/README-KIT.txt" <<'TXT'
 RTX Spark day-one probe kit, built by tools/build-rtx-spark-kit.sh in the DGXSparkGaming repo.
@@ -106,8 +107,18 @@ never from whichever runtime ran first. No game, GPU or install is involved.
 
 5. namedobj32.exe: a control. Box64 returns ERROR_NOACCESS on a file-exists collision; FEX is clean.
 
-6. hook64.exe: inline hooking under Prism. NVIDIA's porting guide says not to patch OS libraries;
-   ReShade and OptiScaler do exactly that. Run this before trying either.
+6. hook64.exe: inline hooking of the probe's OWN function under Prism. It does NOT answer whether
+   OS libraries can be patched -- arm64x-hook64.exe does: it inline-hooks d3d11!D3D11CreateDevice
+   and dxgi!CreateDXGIFactory1 (ARM64X system DLLs) and dumps what x64 code sees at each export.
+   NVIDIA's porting guide says not to patch OS libraries; ReShade and OptiScaler do exactly that.
+
+7. x87prec.32.exe and x87sw.32.exe (graded by Check-IsaProbe.ps1): x87 PRECISION and STATUS FLAGS,
+   which the other isa-probes do not measure. Run each at Default and with "Disable floating point
+   optimization". Microsoft documents a 64-bit approximation at Default, so x87prec's P64L/D64E/D64H
+   should fail there and pass with the setting; its P53* lines are the control. On the ZGX, FEX and
+   qemu-i386 pass x87prec and Box64 computes in doubles. In x87sw, PUC1 is unconfirmed on silicon.
+
+8. fmt32.exe -v / fmt64.exe -v: lists every REFUSED pixel format with its descriptor flags.
 
 Bring every output back to the repo verbatim. The probes' own source headers explain how to read them.
 TXT
