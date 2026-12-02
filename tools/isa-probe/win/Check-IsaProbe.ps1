@@ -18,8 +18,12 @@ WHY THIS EXISTS
 HOW TO A/B PRISM SETTINGS
   Settings are stored per executable, so the kit ships each probe once and you make
   copies:   .\Check-IsaProbe.ps1 -MakeVariant fp80
-  creates   x87top.32-fp80.exe etc. Apply the setting to those copies by hand in
-  Properties, then:   .\Check-IsaProbe.ps1 -Variant fp80
+  creates   x87top.32-fp80.exe etc. Set the flag on those copies with the repo's
+  tools\win\Set-PrismFlags.ps1 (or by hand in Properties), then:
+              .\Check-IsaProbe.ps1 -Variant fp80
+  e.g.  Set-PrismFlags.ps1 -Path '.\*-fp80.exe' -Set ARM64ENABLESTRONGFLOAT
+  The script reads the flag back from the registry. Keep its output with the results:
+  it is the proof of which Prism mode the variant ran in.
   Results append to results.tsv with the variant label, so Default and fp80 sit
   side by side. A failure at Default that disappears at fp80 is the finding.
   Change ONE setting per variant -- a win with three set at once teaches nothing.
@@ -53,6 +57,8 @@ if ($MakeVariant) {
     Write-Host "made $dst"
   }
   Write-Host "Now set ONE Prism emulation setting on each *-$MakeVariant.exe, then run -Variant $MakeVariant"
+  Write-Host ("  e.g. tools\win\Set-PrismFlags.ps1 -Path '{0}' -Set ARM64ENABLESTRONGFLOAT" -f (Join-Path $here "*-$MakeVariant.exe"))
+  Write-Host "  (or Properties > Compatibility > Windows on Arm, by hand; the script also reads the flag back)"
   exit 0
 }
 
