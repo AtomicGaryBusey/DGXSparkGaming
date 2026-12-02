@@ -101,7 +101,7 @@ failure it prevents — because that rationale is the point of this repo. Curren
   against GitHub's heading slugs. **Run it after moving any section.** A dead anchor on GitHub
   fails silently.
 - **`tools/run-both.sh`** — runs one x86 command under FEX **and** Box64 and compares.
-  `--which` just names who binfmt would hand it to. Different wrong answers = the translator is
+  `--which` MEASURES who binfmt hands an x86 ELF to (runs one by path, reads `/proc/<pid>/exe`). Different wrong answers = the translator is
   implicated; identical wrong answers = suspect the test. Found the Box64 x87 bug in a bare ELF.
 - **`tools/isa-probe.sh`** + **`tools/isa-probe/`** — freestanding probes that ask the translator
   a question whose answer the Intel SDM already fixes, built with the x86 binutils inside FEX's
@@ -272,7 +272,19 @@ with zenity dialogs flashing over the user's screen). Warn the user before firin
 
 ### Which runtime are you ACTUALLY measuring? (2026-09-07)
 
-`binfmt_misc` here registers **only Box64** for x86 ELF — FEX is not registered at all. So:
+> **⚠️ CHANGED 2026-12-01 — by path is now QEMU, not Box64.** `apt install qemu-user clang llvm`
+> on **2026-09-27** pulled in `qemu-user-binfmt`, which registers `qemu-x86_64` / `qemu-i386`
+> after Box64's entries, and the most recently registered handler wins. Measured: an x86 ELF run by
+> path has `/proc/<pid>/exe` = `/usr/bin/qemu-x86_64` (or `qemu-i386`). With no x86 loader
+> installed, **Wine under "Box64" cannot start** (`x86_64-binfmt-P: Could not open
+> '/lib64/ld-linux-x86-64.so.2'`), so `game-run.sh RUNTIME=auto|box64` now refuses. `box64 <elf>`
+> invoked explicitly (as `isa-probe.sh` does) is unaffected. To restore the setup described below:
+> `sudo update-binfmts --disable qemu-x86_64` and `--disable qemu-i386`, then
+> `tools/run-both.sh --which`, which now MEASURES the winner instead of reading the registry. Evidence:
+> `evidence/2026-12-01-dgx-prism-probes-under-wine/`.
+
+As of 2026-09-07, `binfmt_misc` here registered **only Box64** for x86 ELF; FEX is not registered
+at all. So, while that holds:
 
 - launched from a shell **by path** → **Box64/Box32**
 - launched via `FEXBash` / `FEXInterpreter`, or spawned by a process already inside FEX → **FEX**
@@ -573,7 +585,7 @@ run the tool, then act.**
 | **cite a log line as a root cause** | **`tools/signature-check.sh '<line>'`** | The single most expensive recurring error here. "descriptor_buffer" survived months because nobody grepped a WORKING game; Cyberpunk and Daikatana both emit it and both run fine |
 | write ANY freestanding probe | **put constants in `.bss`, never `.data`** | A `.data` section triggers an FEX bug that runs the instruction before an `a3` store twice. A fuzzer with `.data` "proved" FEX computes `0x3800 >> 11 = 0` and every finding it produced was that bug |
 | test a CPU-semantics hypothesis | **`tools/isa-probe.sh`** | A 40-line probe answers in seconds what a game install answers in 45 minutes and 36 GB — and its expected value comes from the SDM, not from whichever runtime ran first |
-| claim "FEX does X" | **`tools/run-both.sh --which`** | binfmt registers **only Box64** for x86 ELF. Run a binary by path and you measured Box64. Steam is FEX-hosted, so its games are FEX; almost nothing else you type is |
+| claim "FEX does X" | **`tools/run-both.sh --which`** | FEX is never what binfmt picks, and the handler that IS picked changed silently once already (Box64 → QEMU, 2026-09-27). Run a binary by path and you measured whatever `--which` says (QEMU today, not Box64). Steam is FEX-hosted, so its games are FEX; almost nothing else you type is |
 | wonder which JIT a title needs | **`tools/pick-runtime.py <exe>`** — `game-run.sh` runs it automatically | The rule is the RENDER API, not the word size. "Box64 for 32-bit" is wrong: Half-Life 2 is 32-bit and maxed at 5120x1440 on FEX via DXVK. What FEX cannot do is 32-bit **OpenGL** (0/320 pixel formats) |
 | test any id Tech 4 title | **`tools/idtech4-prep.sh <appid>`** | The engine prints its whole x87 environment one line before dying, and this log went months without turning the log on |
 | blame a game's launcher | **`tools/make-launcher-shim.sh`** | The engine usually works: Far Cry's Dunia renders fine when the exe is started directly, and Cyberpunk needed a 10 KB shim after ~10 failed hand-offs |
