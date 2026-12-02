@@ -87,6 +87,11 @@ So the forwarder's export contract holds for 310.9.16, and every key it sets sti
 a static comparison: 310.9.16 has not been loaded on the DGX. The ARM64EC build cannot run here
 (FEX executes x86-64 only); it is for comparison.
 
+**War Thunder's native Linux build has no NR (checked 2026-12-02).** Its Linux depot ships DLSS
+Super Resolution and Ray Reconstruction as x86-64 `.so` files (310.5.3) and no NR library. The game
+binary carries the engine's NR code names but has nothing to load. Evidence:
+[`evidence/2026-12-02-warthunder-linux-depot/`](../../evidence/2026-12-02-warthunder-linux-depot/).
+
 What this settles:
 - **The GPU is not the blocker.** A compute-capability-12.1 part passes NR's architecture gate and
   changes pixels. GB10 reports the same 12.1, and both 310.9.16 builds carry kernels for `sm_120`
