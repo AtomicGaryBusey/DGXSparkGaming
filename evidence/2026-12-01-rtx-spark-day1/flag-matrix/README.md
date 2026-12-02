@@ -40,7 +40,7 @@ The default-mode output of the new probes is in `../kit3-prism-probes/`.
 
 **Default-mode finding:** a 64-bit process that stores into the immediate of the very next
 instruction and falls through to it runs the OLD code (prism-smc64 case D, three independent
-runs). The 32-bit build of the same probe runs NEW. x86 hardware runs NEW. The patched
+runs). The 32-bit build of the same probe runs NEW. The Intel manual requires NEW (no x86 hardware was measured here). The patched
 instruction is directly adjacent in both builds (encodings checked on the ZGX). Strict
 self-modifying-code support, or the Strict/Very strict presets, fixes it.
 
