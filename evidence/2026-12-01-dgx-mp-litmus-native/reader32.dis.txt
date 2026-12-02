@@ -1,0 +1,47 @@
+000017d0 <reader>:
+    17d0:	endbr32
+    17d4:	push   %esi
+    17d5:	push   %ebx
+    17d6:	call   1640 <__x86.get_pc_thunk.bx>
+    17db:	add    $0x27c1,%ebx
+    17e1:	sub    $0x4,%esp
+    17e4:	mov    0x7c(%ebx),%eax
+    17ea:	test   %eax,%eax
+    17ec:	js     17f3 <reader+0x23>
+    17ee:	call   1740 <pin.part.0>
+    17f3:	movl   $0x1,0x98(%ebx)
+    17fd:	xor    %ecx,%ecx
+    17ff:	xor    %esi,%esi
+    1801:	lea    0x0(%esi,%eiz,1),%esi
+    1808:	mov    0x9c(%ebx),%eax
+    180e:	lea    (%eax,%ecx,4),%edx
+    1811:	lea    0x0(%esi,%eiz,1),%esi
+    1818:	mov    (%edx),%eax
+    181a:	test   %eax,%eax
+    181c:	je     1818 <reader+0x48>
+    181e:	mov    0x8c(%ebx),%eax
+    1824:	test   %eax,%eax
+    1826:	je     1860 <reader+0x90>
+    1828:	mfence
+    182b:	mov    0xa0(%ebx),%eax
+    1831:	add    %ecx,%eax
+    1833:	cmpl   $0x2,0x94(%ebx)
+    183a:	je     1868 <reader+0x98>
+    183c:	mov    (%eax),%eax
+    183e:	cmp    $0x1,%eax
+    1841:	adc    $0x0,%esi
+    1844:	add    $0x10,%ecx
+    1847:	cmp    $0x400000,%ecx
+    184d:	jne    1808 <reader+0x38>
+    184f:	mov    %esi,0x88(%ebx)
+    1855:	add    $0x4,%esp
+    1858:	xor    %eax,%eax
+    185a:	pop    %ebx
+    185b:	pop    %esi
+    185c:	ret
+    185d:	lea    0x0(%esi),%esi
+    1860:	jmp    182b <reader+0x5b>
+    1862:	lea    0x0(%esi),%esi
+    1868:	mov    0x4(%eax),%eax
+    186b:	jmp    183e <reader+0x6e>
+    186d:	lea    0x0(%esi),%esi

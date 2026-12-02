@@ -1,0 +1,8 @@
+MP litmus (64-bit ELF), 262144 iters x 8 rounds per kind, fence=reader
+cpus_in_affinity=20  writer cpu=2  reader cpu=3
+MP mov    iters=2097152 violations=16 <-- x86-TSO forbids this outcome
+MP sse    iters=2097152 violations=265 <-- x86-TSO forbids this outcome
+MP x87    iters=2097152 violations=40 <-- x86-TSO forbids this outcome
+MP string iters=2097152 violations=599 <-- x86-TSO forbids this outcome
+RESULT: ORDERING LOSS OBSERVED
+rc=1

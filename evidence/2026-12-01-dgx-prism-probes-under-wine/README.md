@@ -86,10 +86,14 @@ rewrites the command line, so the sampler could not match the probe; the proof t
 does a plain load of `DATA`, with no fence and no `lock`. `DATA == 0` after `FLAG == 1` is the
 outcome x86-TSO forbids. The writer was checked earlier: plain stores, no fences. The **same
 binary** gives **0 violations under FEX + Wine and under Prism**. So the probe discriminates.
-Box64 0.4.4 loses store ordering on this message-passing pattern by default, and its strongest
-`STRONGMEM` level does not remove it. (A plausible reason: `STRONGMEM` adds barriers around stores,
-while this pattern also needs the reader's two loads kept in order. That is a reading of the
-option's purpose, not something measured here.)
+Box64 0.4.4 loses store ordering on this message-passing pattern at `STRONGMEM` 0, 1 and 3.
+
+> **⚠️ CORRECTION (same day).** This paragraph first said "its strongest `STRONGMEM` level does not
+> remove it". **Wrong:** Box64 documents a level **4**, "Mimic x86 TSO", which was not tested here,
+> and levels 1–3 are documented as "limited". The RTX Spark session caught it. Re-tested as a
+> native ELF (`../2026-12-01-dgx-mp-litmus-native/`): **at STRONGMEM=4 Box64 gives 0 violations in
+> every case**, so these Wine-run violations are documented behaviour, not a bug. The same run
+> measured what was only guessed here: level 3 keeps store order but lets the reader's loads reorder.
 
 ## The 32-bit CPU count: FEX, not Wine
 

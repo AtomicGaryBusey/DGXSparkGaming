@@ -68,6 +68,7 @@ id Tech 4 x87 crash. That question is now permanently unanswerable.
 | **`signature-check.sh '<log line>'`** | **Before citing any log line as a root cause.** Greps every Proton log, resolves each title's status from `docs/dgx/RESULTS.md` (`STATUS_FILE=` overrides), and refuses the claim if a *working* title emits the same line. |
 | **`run-both.sh <cmd>`** | Any claim naming a runtime. Also `--which`, which says who binfmt would hand an x86 ELF to. |
 | **`isa-probe.sh [filter]`** | Testing a CPU-semantics hypothesis. Freestanding probes whose correct answers come from the Intel SDM. |
+| **`setup-x86-linux-cross.sh`** | Building a native x86 Linux ELF here (an upstream reproducer, or any probe that needs glibc and pthreads). Ubuntu's own cross gcc into a local prefix, no sudo. `FEXBash -c gcc` is NOT an x86 compiler: it falls through to the host's aarch64 gcc. |
 | **`check-links.py`** | After moving or renaming ANY Markdown section. Checks every relative link and `#anchor` in tracked `.md` files against GitHub's heading slugs; `--anchors` lists them for a before/after diff. A dead anchor on GitHub fails silently (the page just opens at the top). |
 
 **Why `signature-check.sh` exists.** `vkGetPhysicalDeviceDescriptorSizeEXT` was cited for

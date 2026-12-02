@@ -1,0 +1,79 @@
+00001870 <writer>:
+    1870:	endbr32
+    1874:	push   %edi
+    1875:	push   %esi
+    1876:	push   %ebx
+    1877:	call   1640 <__x86.get_pc_thunk.bx>
+    187c:	add    $0x2720,%ebx
+    1882:	sub    $0x10,%esp
+    1885:	mov    %gs:0x14,%eax
+    188b:	mov    %eax,0xc(%esp)
+    188f:	mov    0x80(%ebx),%eax
+    1895:	test   %eax,%eax
+    1897:	js     18a0 <writer+0x30>
+    1899:	call   1740 <pin.part.0>
+    189e:	xchg   %ax,%ax
+    18a0:	mov    0x98(%ebx),%eax
+    18a6:	test   %eax,%eax
+    18a8:	je     18a0 <writer+0x30>
+    18aa:	xor    %edx,%edx
+    18ac:	mov    $0x1,%eax
+    18b1:	lea    0x6c(%ebx),%esi
+    18b7:	jmp    18dd <writer+0x6d>
+    18b9:	lea    0x0(%esi,%eiz,1),%esi
+    18c0:	mfence
+    18c3:	mov    0x9c(%ebx),%ecx
+    18c9:	lea    (%ecx,%edx,4),%ecx
+    18cc:	add    $0x10,%edx
+    18cf:	movl   $0x1,(%ecx)
+    18d5:	cmp    $0x400000,%edx
+    18db:	je     1938 <writer+0xc8>
+    18dd:	mov    0xa0(%ebx),%edi
+    18e3:	mov    0x94(%ebx),%ecx
+    18e9:	add    %edx,%edi
+    18eb:	cmp    $0x2,%ecx
+    18ee:	je     1920 <writer+0xb0>
+    18f0:	jg     1910 <writer+0xa0>
+    18f2:	test   %ecx,%ecx
+    18f4:	je     1930 <writer+0xc0>
+    18f6:	cmp    $0x1,%ecx
+    18f9:	jne    1901 <writer+0x91>
+    18fb:	movups (%esi),%xmm0
+    18fe:	movups %xmm0,(%edi)
+    1901:	mov    0x90(%ebx),%ecx
+    1907:	test   %ecx,%ecx
+    1909:	jne    18c0 <writer+0x50>
+    190b:	jmp    18c3 <writer+0x53>
+    190d:	lea    0x0(%esi),%esi
+    1910:	cmp    $0x3,%ecx
+    1913:	jne    1901 <writer+0x91>
+    1915:	mov    $0x4,%ecx
+    191a:	cld
+    191b:	rep stos %eax,%es:(%edi)
+    191d:	jmp    1901 <writer+0x91>
+    191f:	nop
+    1920:	fld1
+    1922:	fstpl  (%esp)
+    1925:	fldl   (%esp)
+    1928:	fstpl  (%edi)
+    192a:	jmp    1901 <writer+0x91>
+    192c:	lea    0x0(%esi,%eiz,1),%esi
+    1930:	movl   $0x1,(%edi)
+    1936:	jmp    1901 <writer+0x91>
+    1938:	mov    0xc(%esp),%eax
+    193c:	sub    %gs:0x14,%eax
+    1943:	jne    194e <writer+0xde>
+    1945:	add    $0x10,%esp
+    1948:	xor    %eax,%eax
+    194a:	pop    %ebx
+    194b:	pop    %esi
+    194c:	pop    %edi
+    194d:	ret
+    194e:	call   1960 <__stack_chk_fail_local>
+    1953:	xchg   %ax,%ax
+    1955:	xchg   %ax,%ax
+    1957:	xchg   %ax,%ax
+    1959:	xchg   %ax,%ax
+    195b:	xchg   %ax,%ax
+    195d:	xchg   %ax,%ax
+    195f:	nop

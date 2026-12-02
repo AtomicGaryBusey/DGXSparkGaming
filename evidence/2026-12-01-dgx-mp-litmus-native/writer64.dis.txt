@@ -1,0 +1,66 @@
+00000000000017c0 <writer>:
+    17c0:	endbr64
+    17c4:	sub    $0x18,%rsp
+    17c8:	mov    0x2856(%rip),%edi        # 4024 <cpuW>
+    17ce:	mov    %fs:0x28,%rax
+    17d7:	mov    %rax,0x8(%rsp)
+    17dc:	xor    %eax,%eax
+    17de:	test   %edi,%edi
+    17e0:	js     17f0 <writer+0x30>
+    17e2:	call   16a0 <pin.part.0>
+    17e7:	nopw   0x0(%rax,%rax,1)
+    17f0:	mov    0x288e(%rip),%eax        # 4084 <go>
+    17f6:	test   %eax,%eax
+    17f8:	je     17f0 <writer+0x30>
+    17fa:	movsd  0x986(%rip),%xmm1        # 2188 <_IO_stdin_used+0x188>
+    1802:	xor    %edx,%edx
+    1804:	mov    $0x1,%eax
+    1809:	mov    $0x4,%r8d
+    180f:	lea    0x27fa(%rip),%rsi        # 4010 <one4>
+    1816:	jmp    1841 <writer+0x81>
+    1818:	nopl   0x0(%rax,%rax,1)
+    1820:	mfence
+    1823:	mov    0x285e(%rip),%rcx        # 4088 <FLAG>
+    182a:	lea    (%rcx,%rdx,4),%rcx
+    182e:	add    $0x10,%rdx
+    1832:	movl   $0x1,(%rcx)
+    1838:	cmp    $0x400000,%rdx
+    183f:	je     18a0 <writer+0xe0>
+    1841:	mov    0x2848(%rip),%rdi        # 4090 <DATA>
+    1848:	mov    0x2832(%rip),%ecx        # 4080 <kind>
+    184e:	add    %rdx,%rdi
+    1851:	cmp    $0x2,%ecx
+    1854:	je     1888 <writer+0xc8>
+    1856:	jg     1878 <writer+0xb8>
+    1858:	test   %ecx,%ecx
+    185a:	je     1898 <writer+0xd8>
+    185c:	cmp    $0x1,%ecx
+    185f:	jne    1867 <writer+0xa7>
+    1861:	movups (%rsi),%xmm0
+    1864:	movups %xmm0,(%rdi)
+    1867:	mov    0x280f(%rip),%ecx        # 407c <wfence>
+    186d:	test   %ecx,%ecx
+    186f:	jne    1820 <writer+0x60>
+    1871:	jmp    1823 <writer+0x63>
+    1873:	nopl   0x0(%rax,%rax,1)
+    1878:	cmp    $0x3,%ecx
+    187b:	jne    1867 <writer+0xa7>
+    187d:	mov    %r8,%rcx
+    1880:	cld
+    1881:	rep stos %eax,%es:(%rdi)
+    1883:	jmp    1867 <writer+0xa7>
+    1885:	nopl   (%rax)
+    1888:	movsd  %xmm1,(%rsp)
+    188d:	fldl   (%rsp)
+    1890:	fstpl  (%rdi)
+    1892:	jmp    1867 <writer+0xa7>
+    1894:	nopl   0x0(%rax)
+    1898:	movl   $0x1,(%rdi)
+    189e:	jmp    1867 <writer+0xa7>
+    18a0:	mov    0x8(%rsp),%rax
+    18a5:	sub    %fs:0x28,%rax
+    18ae:	jne    18b7 <writer+0xf7>
+    18b0:	xor    %eax,%eax
+    18b2:	add    $0x18,%rsp
+    18b6:	ret
+    18b7:	call   1150 <__stack_chk_fail@plt>

@@ -32,7 +32,7 @@ the answer, where one does.
 | Inline hook of `d3d11`/`dxgi` exports from x64 (`arm64x-hook64`) | hooks and restores | n/a (Windows' ARM64X DLLs; Wine's d3d11 is a different question) | n/a | n/a | hooks and restores | — |
 | Self-modifying code, rewrite of the very next instruction, 64-bit (`prism-smc64` D) | NEW code runs | **NEW**, all 5 cases (under Proton Wine)ᵍ | **NEW**, all 5 cases (under Proton Wine)ʰ | n/a (needs Win32) | **OLD** (3 runs) | *Strict self-modifying code support*, or the Strict / Very strict presets: NEW |
 | Same, 32-bit (`prism-smc32` D) | NEW | NEW, all 5 cases (under Proton Wine)ᵍ | NEW, all 5 cases (under Proton Wine)ʰ | n/a (needs Win32) | NEW | — |
-| x86-TSO message-passing litmus, 4 store kinds (`prism-memorder`) | 0 violations | 0 / 2,097,152 per kind, 32- and 64-bit (under Proton Wine)ᵍ | **violations in every kind**, 32- and 64-bit: e.g. 64-bit mov 854, sse 20,334 of 2,097,152; still present with `BOX64_DYNAREC_STRONGMEM=1` and `=3` (under Proton Wine)ʰ | n/a (needs Win32) | 0 / 2,097,152 per kind, 32- and 64-bit | — |
+| x86-TSO message-passing litmus, 4 store kinds (`prism-memorder`) | 0 violations | 0 / 2,097,152 per kind, 32- and 64-bit (under Proton Wine)ᵍ | **violations in every kind**, 32- and 64-bit: e.g. 64-bit mov 854, sse 20,334 of 2,097,152; still present with `BOX64_DYNAREC_STRONGMEM=1` and `=3` (under Proton Wine)ʰ; **0 at `STRONGMEM=4`** ("mimic x86 TSO", native ELF)ⁱ | n/a (needs Win32) | 0 / 2,097,152 per kind, 32- and 64-bit | — |
 
 DGX sources (FEX / Box64 / qemu-i386):
 - Cells without a footnote mark: [`../evidence/2026-12-01-dgx-comparison-baseline/`](../evidence/2026-12-01-dgx-comparison-baseline/),
@@ -56,6 +56,10 @@ DGX sources (FEX / Box64 / qemu-i386):
   under Proton Experimental's Wine. These were measured after QEMU's x86 binfmt entries, which had
   taken x86 over on 2026-09-27, were masked on 2026-12-01. The litmus is sound: the same binary
   gives 0 under FEX and Prism, and the reader and writer were disassembled.
+- ⁱ [`../evidence/2026-12-01-dgx-mp-litmus-native/`](../evidence/2026-12-01-dgx-mp-litmus-native/):
+  the same test as a plain Linux ELF (`tools/probes/memorder/mp-litmus.c`). Box64 documents levels
+  1–3 as "limited" and level 4 as x86-TSO; level 4 gives 0 violations, 32- and 64-bit, in every
+  fence mode. So the Wine-run violations are documented behaviour of the default, not a defect.
 - "not run": the probe has not been run on the DGX side. It is a Win32 PE, so it would run under
   Wine as well as the translator.
 

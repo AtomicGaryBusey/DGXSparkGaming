@@ -97,6 +97,10 @@ failure it prevents — because that rationale is the point of this repo. Curren
   conclude", never a silent pass), 4 = no verdict (results file gave no WORKS/FAILS rows, or
   an internal error; a crash used to exit 1 and read as "refuted"). `STATUS_FILE=` overrides the
   results file (default `docs/dgx/RESULTS.md`).
+- **`tools/setup-x86-linux-cross.sh`** — Ubuntu's x86-64 and i686 **Linux** cross gcc + glibc dev
+  into a local prefix (no sudo); use its `bin/x86-64-gcc` / `bin/i686-gcc` wrappers. **Needed for any
+  upstream reproducer a translator maintainer can run** (a plain x86 ELF, not a PE under Wine). Trap
+  it exists to avoid: `FEXBash -c gcc` is the HOST aarch64 gcc, because the RootFS has no x86 gcc.
 - **`tools/check-links.py`** — every relative link and `#anchor` in the repo's Markdown, checked
   against GitHub's heading slugs. **Run it after moving any section.** A dead anchor on GitHub
   fails silently.

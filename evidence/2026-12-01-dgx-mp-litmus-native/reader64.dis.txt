@@ -1,0 +1,41 @@
+0000000000001720 <reader>:
+    1720:	endbr64
+    1724:	sub    $0x8,%rsp
+    1728:	mov    0x28f2(%rip),%edi        # 4020 <cpuR>
+    172e:	test   %edi,%edi
+    1730:	js     1737 <reader+0x17>
+    1732:	call   16a0 <pin.part.0>
+    1737:	movl   $0x1,0x2943(%rip)        # 4084 <go>
+    1741:	xor    %ecx,%ecx
+    1743:	xor    %esi,%esi
+    1745:	nopl   (%rax)
+    1748:	mov    0x2939(%rip),%rax        # 4088 <FLAG>
+    174f:	lea    (%rax,%rcx,4),%rdx
+    1753:	nopl   0x0(%rax,%rax,1)
+    1758:	mov    (%rdx),%eax
+    175a:	test   %eax,%eax
+    175c:	je     1758 <reader+0x38>
+    175e:	mov    0x2914(%rip),%eax        # 4078 <rfence>
+    1764:	test   %eax,%eax
+    1766:	je     17a8 <reader+0x88>
+    1768:	mfence
+    176b:	mov    0x291e(%rip),%rax        # 4090 <DATA>
+    1772:	add    %rcx,%rax
+    1775:	cmpl   $0x2,0x2904(%rip)        # 4080 <kind>
+    177c:	je     17b0 <reader+0x90>
+    177e:	mov    (%rax),%eax
+    1780:	cmp    $0x1,%eax
+    1783:	adc    $0x0,%rsi
+    1787:	add    $0x10,%rcx
+    178b:	cmp    $0x400000,%rcx
+    1792:	jne    1748 <reader+0x28>
+    1794:	mov    %rsi,0x28d5(%rip)        # 4070 <viol>
+    179b:	xor    %eax,%eax
+    179d:	add    $0x8,%rsp
+    17a1:	ret
+    17a2:	nopw   0x0(%rax,%rax,1)
+    17a8:	jmp    176b <reader+0x4b>
+    17aa:	nopw   0x0(%rax,%rax,1)
+    17b0:	mov    0x4(%rax),%eax
+    17b3:	jmp    1780 <reader+0x60>
+    17b5:	data16 cs nopw 0x0(%rax,%rax,1)
