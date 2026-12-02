@@ -22,7 +22,9 @@ Measured, not taken from reviews. These are *variables* on RTX Spark, so they go
 - Driver 32.0.16.2147, newer than the 1742 build reviewed. OpenGL reports `4.6.0 NVIDIA 621.47`.
 - Windows 11 Pro 26H1, build 28000.3620, ARM64.
 - 20 cores, no SMT.
-- Windows sees 64.0 GB. The 64/64 split is **inferred**, not read from the NVIDIA app.
+- 128 GB installed, **split 64/64, measured**: Windows sees 63.98 GB; the GPU reports 64,000 MiB
+  (`nvidia-smi`, and the display driver's `qwMemorySize`). This was inferred at first and
+  measured later the same day.
 - Balanced power plan, on AC.
 
 Full table: `docs/SPARK-PLATFORM.md`, RTX Spark section.
