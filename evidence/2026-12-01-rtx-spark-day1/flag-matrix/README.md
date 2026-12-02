@@ -32,7 +32,7 @@ The default-mode output of the new probes is in `../kit3-prism-probes/`.
 | `ARM64STRICTEXECUTION` (preset Strict) | = CHPEDISABLED + INTERNALSELFMODRESTRICTED on these probes | b |
 | `ARM64VERYSTRICTEXECUTION` (preset Very strict) | same as Strict on these probes | b |
 | `ARM64FASTSELFMODDISABLED` (Disable RWX page performance optimization) | none seen. The RWX cross-patch case is already NEW at Default | a, b |
-| `ARM64BARRIERSX87_SIMD_ATOMIC`, `ARM64BARRIERSSTRINGSTORES` (multi-core Strict / Very strict) | none seen. The MP litmus shows 0 TSO violations even at Default ("Fast"), so there is nothing to tighten. The test can fail: the same binary under Wine+Box64 0.4.4 violates TSO in every store kind (`evidence/2026-12-01-dgx-prism-probes-under-wine/`), so 0 here is a real negative | a, b |
+| `ARM64BARRIERSX87_SIMD_ATOMIC`, `ARM64BARRIERSSTRINGSTORES` (multi-core Strict / Very strict) | none seen. The MP litmus shows 0 TSO violations even at Default ("Fast"), so there is nothing to tighten. The test can fail: the same binary under Wine+Box64 0.4.4 at its default setting violates TSO in every store kind (0 at `BOX64_DYNAREC_STRONGMEM=4`, its documented TSO mode) (`evidence/2026-12-01-dgx-prism-probes-under-wine/`), so 0 here is a real negative | a, b |
 | `ARM64MISCLIGHTWEIGHTFIXES` (Additional lightweight emulation protections) | none seen. It changes how volatile metadata is treated; these mingw-built probes have none | a, b |
 | `ARM64JITCACHEDISABLED` (Disable application cache) | none seen in any probe answer, as expected. Tested separately by `Test-PrismAppCache.ps1` (needs admin); first run gave no verdict (dead control) | a, b |
 
