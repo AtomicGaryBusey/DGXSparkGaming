@@ -1,0 +1,7 @@
+[x86] checkboxes: 5044=Hide x64 emulation capability (x86 apps only); 5048=Show newer emulated CPU features (x86 apps only); 5023=Disable application cache; 5024=Disable hybrid execution mode (x86 apps only); 5046=Additional lightweight emulation protections; 5031=Strict self-modifying code support; 5025=Disable RWX page performance optimization; 5043=Disable floating point optimization
+[x86] group combo: Default | Safe emulation | Strict execution | Very strict execution
+[x86] multi-core combo: Fast | Strict multi-core operation | Very strict multi-core operation | Force single-core operation
+[x64] checkboxes: 5044=Hide x64 emulation capability (x86 apps only); 5047=Hide newer emulated CPU features (x64 apps only); 5023=Disable application cache; 5024=Disable hybrid execution mode (x86 apps only); 5046=Additional lightweight emulation protections; 5031=Strict self-modifying code support; 5025=Disable RWX page performance optimization; 5043=Disable floating point optimization
+[x64] group combo: Default | Safe emulation | Strict execution | Very strict execution
+[x64] multi-core combo: Fast | Strict multi-core operation | Very strict multi-core operation | Force single-core operation
+leftover survey values: 0

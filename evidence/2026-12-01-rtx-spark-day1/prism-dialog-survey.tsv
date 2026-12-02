@@ -1,0 +1,35 @@
+arch	option	after_dialog_ok	after_properties_ok
+x86	(nothing changed)		
+x86	[advanced on, nothing else]		
+x86	Hide x64 emulation capability (x86 apps only)		~ ARM64FORCEX86ONLY
+x86	Show newer emulated CPU features (x86 apps only)		~ ARM64SHOWAVX
+x86	Disable application cache		~ ARM64JITCACHEDISABLED
+x86	Disable hybrid execution mode (x86 apps only)		~ ARM64CHPEDISABLED
+x86	Additional lightweight emulation protections		~ ARM64MISCLIGHTWEIGHTFIXES
+x86	Strict self-modifying code support		~ ARM64INTERNALSELFMODRESTRICTED
+x86	Disable RWX page performance optimization		~ ARM64FASTSELFMODDISABLED
+x86	Disable floating point optimization		~ ARM64ENABLESTRONGFLOAT
+x86	group = Safe emulation		~ ARM64SAFEEMULATION
+x86	group = Strict execution		~ ARM64STRICTEXECUTION
+x86	group = Very strict execution		~ ARM64VERYSTRICTEXECUTION
+x86	advanced + multi-core = Fast		
+x86	advanced + multi-core = Strict multi-core operation		~ ARM64BARRIERSX87_SIMD_ATOMIC
+x86	advanced + multi-core = Very strict multi-core operation		~ ARM64BARRIERSSTRINGSTORES
+x86	advanced + multi-core = Force single-core operation		~ ARM64SINGLECORESPECIFIC
+x64	(nothing changed)		
+x64	[advanced on, nothing else]		
+x64	Hide x64 emulation capability (x86 apps only)	DISABLED	
+x64	Hide newer emulated CPU features (x64 apps only)		~ ARM64HIDEAVX
+x64	Disable application cache		~ ARM64JITCACHEDISABLED
+x64	Disable hybrid execution mode (x86 apps only)	DISABLED	
+x64	Additional lightweight emulation protections		~ ARM64MISCLIGHTWEIGHTFIXES
+x64	Strict self-modifying code support		~ ARM64INTERNALSELFMODRESTRICTED
+x64	Disable RWX page performance optimization		~ ARM64FASTSELFMODDISABLED
+x64	Disable floating point optimization		~ ARM64ENABLESTRONGFLOAT
+x64	group = Safe emulation		~ ARM64SAFEEMULATION
+x64	group = Strict execution		~ ARM64STRICTEXECUTION
+x64	group = Very strict execution		~ ARM64VERYSTRICTEXECUTION
+x64	advanced + multi-core = Fast		
+x64	advanced + multi-core = Strict multi-core operation		~ ARM64BARRIERSX87_SIMD_ATOMIC
+x64	advanced + multi-core = Very strict multi-core operation		~ ARM64BARRIERSSTRINGSTORES
+x64	advanced + multi-core = Force single-core operation		~ ARM64SINGLECORESPECIFIC
