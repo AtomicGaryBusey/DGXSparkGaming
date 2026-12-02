@@ -196,6 +196,14 @@ foreach ($grp in @($Add, $Remove, $Set)) { if ($grp) { Test-Flags $grp } }
 function Resolve-One([string]$p) {
   if (Test-Path -LiteralPath $p -PathType Leaf) { return @((Get-Item -LiteralPath $p).FullName) }
   $hits = @(Get-Item -Path $p -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer })
+  if (-not $hits) {
+    # A pattern like "C:\kits\run [2]\*-fp80.exe": the [2] in the FOLDER is literal, not a
+    # character class. Retry with the folder escaped and only the leaf treated as a wildcard.
+    $dir = Split-Path -Parent $p; $leaf = Split-Path -Leaf $p
+    if ($dir) {
+      $hits = @(Get-ChildItem -LiteralPath $dir -File -Filter $leaf -ErrorAction SilentlyContinue)
+    }
+  }
   if (-not $hits) { Stop-Usage "no such file: $p" }
   return @($hits.FullName)
 }
