@@ -16,9 +16,17 @@
 #   Both would have died to ONE grep against a working game's log. That grep is
 #   this script, so that nobody has to think of it at the decision moment.
 #
-#   The status of each title is read from README.md itself — "Tested by AGB" means
-#   it works, "Known Issues" means it does not — so the log audits its own claims
-#   and cannot drift out of sync with them.
+#   The status of each title is read from the results log itself — "Tested by AGB"
+#   means it works, "Known Issues" means it does not — so the log audits its own
+#   claims and cannot drift out of sync with them. The file is $STATUS_FILE,
+#   relative to the repo (default README.md).
+#
+#   FAILS LOUDLY, never quietly (2026-12-01). If that file yields no WORKS or no
+#   FAILS rows -- a heading renamed, the tables moved -- every title would read
+#   "unrecorded" and every line would look like a plausible signature. So that is
+#   exit 4, not a verdict. Same for any crash: an uncaught Python error exits 1,
+#   which is this script's "refuted" code, and that is exactly how it failed on
+#   2026-12-01 when Cyberpunk 2077 was uninstalled and its log had no name.
 #
 # Usage:
 #   tools/signature-check.sh 'DescriptorSizeEXT'
@@ -28,6 +36,7 @@
 # Exit: 0 = only failing titles emit it (a plausible signature)
 #       1 = a WORKING title emits it too -> NOT a failure signature
 #       2 = no title emits it at all (nothing to conclude)
+#       4 = the tool could not decide (status file unreadable, or an internal error)
 set -uo pipefail
 [ $# -ge 1 ] || { sed -n '/^# Usage:/,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 3; }
 MODE=fixed
@@ -35,16 +44,24 @@ MODE=fixed
 PAT="$1"; shift || true
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 STEAM="${STEAM_ROOT:-$HOME/.local/share/Steam}"
+STATUS_FILE="${STATUS_FILE:-README.md}"
 
-PAT="$PAT" MODE="$MODE" REPO="$REPO" STEAM="$STEAM" python3 - "$@" <<'PY'
-import os, re, sys, glob
+PAT="$PAT" MODE="$MODE" REPO="$REPO" STEAM="$STEAM" STATUS_FILE="$STATUS_FILE" python3 - "$@" <<'PY'
+import os, re, sys, glob, subprocess, traceback
+
+def _crash(t, v, tb):
+    traceback.print_exception(t, v, tb)
+    print("signature-check: INTERNAL ERROR -- no verdict (exit 4). Not 'refuted'.")
+    sys.exit(4)
+sys.excepthook = _crash
 
 pat, mode = os.environ["PAT"], os.environ["MODE"]
 repo, steam = os.environ["REPO"], os.environ["STEAM"]
 rx = re.compile(re.escape(pat) if mode == "fixed" else pat)
 
-# --- title status, straight out of README.md so the two can never disagree -----
-readme = open(os.path.join(repo, "README.md"), encoding="utf-8", errors="replace").read()
+# --- title status, straight out of the results log so the two can never disagree
+status_file = os.path.join(repo, os.environ["STATUS_FILE"])
+readme = open(status_file, encoding="utf-8", errors="replace").read()
 def rows_under(heading):
     i = readme.find(heading)
     if i < 0: return set()
@@ -55,6 +72,11 @@ def rows_under(heading):
             for m in re.finditer(r'^\|\s*\*\*(.+?)\*\*\s*\|', seg, re.M)}
 works = rows_under("### Tested by AGB")
 fails = rows_under("### Known Issues")
+if not works or not fails:
+    print(f"signature-check: {os.environ['STATUS_FILE']} gave {len(works)} WORKS and {len(fails)} FAILS rows.")
+    print("  Without both there is no control, so no verdict (exit 4). Has the results log moved?")
+    print("  Point STATUS_FILE at it.")
+    sys.exit(4)
 
 def status(name):
     if not name: return "?"
@@ -68,8 +90,18 @@ def appname(appid):
     p = os.path.join(steam, "steamapps", f"appmanifest_{appid}.acf")
     try:
         m = re.search(r'"name"\s*"([^"]*)"', open(p, encoding="utf-8", errors="replace").read())
-        return m.group(1) if m else ""
+        if m: return m.group(1)
     except OSError:
+        pass
+    # No appmanifest: the title was uninstalled, but its log is still evidence.
+    # Steam's own appinfo.vdf still names it (Cyberpunk 2077, 2026-12-01).
+    try:
+        r = subprocess.run([sys.executable, os.path.join(repo, "tools", "appinfo.py"), appid, "--name"],
+                           capture_output=True, text=True, timeout=60)
+        out = r.stdout.strip().splitlines()
+        # Its "not present" message also goes to stdout: trust the output only on success.
+        return out[0] if r.returncode == 0 and out else ""
+    except Exception:
         return ""
 
 # --- scan: proton logs are named by appid, so they carry the mapping for free --
@@ -103,7 +135,7 @@ if not hits:
 
 w = max(len(h[1] or h[0]) for h in hits)
 for appid, name, st, n, _ in sorted(hits, key=lambda h: (h[2] != "WORKS", -h[3])):
-    mark = {"WORKS": "  <-- WORKING TITLE", "FAILS": "", "unrecorded": "  (status not in README)"}[st]
+    mark = {"WORKS": "  <-- WORKING TITLE", "FAILS": ""}.get(st, f"  (status not in {os.environ['STATUS_FILE']})")
     print(f"  {(name or appid):<{w}}  {st:<10} {n:>5} hit(s){mark}")
 
 good = [h for h in hits if h[2] == "WORKS"]

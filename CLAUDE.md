@@ -91,7 +91,12 @@ failure it prevents — because that rationale is the point of this repo. Curren
   Greps every Proton log, resolves each title's status from README.md itself, and refuses the
   claim if a title recorded as WORKING emits the same line. Reproduces the 2026-09-07
   descriptor_buffer retraction in one command. Exit 1 = refuted, 2 = not found ("nothing to
-  conclude", never a silent pass).
+  conclude", never a silent pass), 4 = no verdict (results file gave no WORKS/FAILS rows, or
+  an internal error; a crash used to exit 1 and read as "refuted"). `STATUS_FILE=` names the
+  results file once it moves out of README.md.
+- **`tools/check-links.py`** — every relative link and `#anchor` in the repo's Markdown, checked
+  against GitHub's heading slugs. **Run it after moving any section.** A dead anchor on GitHub
+  fails silently.
 - **`tools/run-both.sh`** — runs one x86 command under FEX **and** Box64 and compares.
   `--which` just names who binfmt would hand it to. Different wrong answers = the translator is
   implicated; identical wrong answers = suspect the test. Found the Box64 x87 bug in a bare ELF.

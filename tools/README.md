@@ -68,12 +68,17 @@ id Tech 4 x87 crash. That question is now permanently unanswerable.
 | **`signature-check.sh '<log line>'`** | **Before citing any log line as a root cause.** Greps every Proton log, resolves each title's status from `README.md` itself, and refuses the claim if a *working* title emits the same line. |
 | **`run-both.sh <cmd>`** | Any claim naming a runtime. Also `--which`, which says who binfmt would hand an x86 ELF to. |
 | **`isa-probe.sh [filter]`** | Testing a CPU-semantics hypothesis. Freestanding probes whose correct answers come from the Intel SDM. |
+| **`check-links.py`** | After moving or renaming ANY Markdown section. Checks every relative link and `#anchor` in tracked `.md` files against GitHub's heading slugs; `--anchors` lists them for a before/after diff. A dead anchor on GitHub fails silently (the page just opens at the top). |
 
 **Why `signature-check.sh` exists.** `vkGetPhysicalDeviceDescriptorSizeEXT` was cited for
 months as the root cause of three AAA titles. Cyberpunk 2077 emits it 16 times and runs
 fine; Daikatana emits it 4 times and runs excellently. One `grep` against a working game's
 log would have caught it on day one. Exit 1 = refuted, 2 = not found (*nothing to
-conclude*, never a silent pass).
+conclude*, never a silent pass), 4 = no verdict: the results file yielded no WORKS or no
+FAILS rows (`STATUS_FILE` points it elsewhere), or the tool itself errored. Before
+2026-12-01 a crash exited 1, so it read as "refuted": an uninstalled Cyberpunk 2077 had
+no appmanifest, its log had no name, and the check died half-way through its own
+acceptance case. Names now fall back to `appinfo.py`.
 
 **Why both runtimes, always.** Different wrong answers ⇒ the translator is implicated.
 *Identical* wrong answers ⇒ suspect the test — a hook test here once failed the same way
