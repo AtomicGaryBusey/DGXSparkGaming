@@ -1,0 +1,49 @@
+# RTX Spark: game results
+
+> Part of the RTX Spark deep dive. Same conventions as [`../dgx/RESULTS.md`](../dgx/RESULTS.md),
+> plus the conditions that vary on this platform. **A result without its Prism flags, memory split
+> and power state is not comparable with another**, so those are columns, not footnotes. How to
+> read each: [`SETUP.md`](SETUP.md#conditions-to-record-with-every-result).
+
+## Tested by AGB
+
+Games personally tested on the RTX Spark (Surface Laptop Ultra, Windows 11 on Arm, Prism).
+
+| Game | API | Performance | Prism flags | Memory split | Power | Notes |
+|------|-----|-------------|-------------|--------------|-------|-------|
+
+*No games tested yet (2026-12-01). The probe results that come first are in [`PRISM.md`](PRISM.md).*
+
+- *Prism flags*: the exact `Set-PrismFlags.ps1 -Path` output for the exe that was launched, or
+  "Default". Name the exe if it is not the obvious one.
+- *Memory split*: e.g. "64/64" (system/GPU GB).
+- *Power*: plan + AC/battery, e.g. "Balanced, AC".
+- *Notes*: engine + render path, launch options, the driver and Windows build if they differ from
+  [`SETUP.md`](SETUP.md), caveats. Prefix follow-ups with **`TODO:`**.
+
+## Known Issues
+
+| Game | Prism flags | Issue |
+|------|-------------|-------|
+
+*None recorded yet.* A failure needs a diagnosis, not just "crashes", and a check for
+Kernel-Power 41 first (see [`SETUP.md`](SETUP.md#hazards)).
+
+## Test plan
+
+In order, from [`../../notes/2026-11-12-rtx-spark-transfer-research.md`](../../notes/2026-11-12-rtx-spark-transfer-research.md).
+Each first test runs at Prism Default. Where a setting is suggested, run it again with that one
+setting changed.
+
+| Title | Why | Setting to try after Default |
+|---|---|---|
+| **Quake 4** | id Tech 4: 32-bit OpenGL (precondition met here) plus x87 stack checks. It prints its x87 environment before dying; set `logFile 2` | Disable floating point optimization |
+| **Prey (2006)**, **DOOM 3** | same engine family | same |
+| **Red Dead Redemption 2** | control for the DGX `FLT_INVALID_OPERATION` diagnosis | Disable floating point optimization, if it fails |
+| **Elden Ring** | control for an undiagnosed DGX failure (DX12, anti-cheat) | — |
+| No Man's Sky, Halo Infinite | same, undiagnosed on DGX | — |
+| A Ubisoft Connect title | the launcher crashes on DGX | — |
+| Black Myth: Wukong | Wave64 shaders were rejected by VKD3D on DGX; native D3D12 here | — |
+| Cyberpunk 2077 | performance reference; DLSS path | — |
+
+A title tested on both platforms also gets a row in [`../COMPARISON.md`](../COMPARISON.md).

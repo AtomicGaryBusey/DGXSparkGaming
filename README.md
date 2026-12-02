@@ -25,7 +25,7 @@ defects upstream with reproducers rather than complaining about them here. See [
 | You have | Read | In one line |
 |---|---|---|
 | **DGX Spark**, or the spec-identical **HP ZGX Nano G1n** (DGX OS, Linux) | **[`docs/dgx/`](docs/dgx/)** — start with [`RESULTS.md`](docs/dgx/RESULTS.md) for per-title results, [`SETUP.md`](docs/dgx/SETUP.md) to build the stack | Steam under FEX; games through Proton, DXVK / VKD3D-Proton and the FEX or Box64 translator. Every unit is the same machine, so a result here applies to all of them |
-| **RTX Spark** laptop (Windows 11 on Arm) | the RTX Spark deep dive (`docs/rtx/`, being written); until then, the day-one findings in [`notes/2026-12-01-rtx-spark-day1.md`](notes/2026-12-01-rtx-spark-day1.md) | Windows runs x86 games itself, through Microsoft's **Prism** translator, with per-program emulation settings. Units vary (memory split, power), so every result carries its conditions |
+| **RTX Spark** laptop (Windows 11 on Arm) | the RTX Spark deep dive, [`docs/rtx/`](docs/rtx/README.md): results, setup and conditions, and what the probes found about Prism. Day-one write-up: [`notes/2026-12-01-rtx-spark-day1.md`](notes/2026-12-01-rtx-spark-day1.md) | Windows runs x86 games itself, through Microsoft's **Prism** translator, with per-program emulation settings. Units vary (memory split, power), so every result carries its conditions |
 
 Hardware facts for both live in one place: **[`docs/SPARK-PLATFORM.md`](docs/SPARK-PLATFORM.md)**.
 
@@ -46,7 +46,7 @@ They are facts about software, and the two machines run different software.
 **How to read a result that differs between them.** A game that works on one platform and fails on
 the other shows that the failure is **not intrinsic to the game on this GPU family**. It does not
 say which layer on the failing side is at fault; that takes a bisection on that side. Titles and
-probes measured on both are collected in `docs/COMPARISON.md` (being written).
+probes measured on both are collected in [`docs/COMPARISON.md`](docs/COMPARISON.md).
 
 ## Headline findings
 
