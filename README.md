@@ -71,9 +71,18 @@ probes measured on both are collected in `docs/COMPARISON.md` (being written).
 - **Prism's default x87 floating point is a 64-bit approximation**, as Microsoft documents. The
   per-program setting *Disable floating point optimization* makes it match the Intel manual on all
   7 precision checks and all 9 status-flag checks this repo has.
+  **None of the presets, not even *Very strict*, turns on 80-bit x87**, so for old x87 games set
+  *Disable floating point optimization* on its own
+  ([flag matrix](evidence/2026-12-01-rtx-spark-day1/flag-matrix/README.md)).
 - **Inline hooking of Windows' graphics DLLs works under Prism from 64-bit (x64) programs**, the
   technique ReShade and OptiScaler depend on. This shows the technique works; it does not show
   those tools run.
+- **A 64-bit program that rewrites the very next instruction and runs straight into it gets the old
+  code under Prism's Default settings** (the Intel manual requires the new code to run; no x86
+  hardware was measured here). The 32-bit build of the same
+  probe is correct, and *Strict self-modifying code support* (or the Strict / Very strict presets)
+  fixes it. Measured with a probe, three runs; whether any shipping game does this is untested
+  ([flag matrix](evidence/2026-12-01-rtx-spark-day1/flag-matrix/README.md)).
 - Prism's per-program emulation settings can be set and verified from a script
   ([`tools/win/Set-PrismFlags.ps1`](tools/win/Set-PrismFlags.ps1)), and all 15 of their registry
   names are mapped to the dialog's options, measured
