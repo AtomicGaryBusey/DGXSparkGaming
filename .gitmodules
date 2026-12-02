@@ -1,0 +1,3 @@
+[submodule "tools/Windows-on-ARM-Tools"]
+	path = tools/Windows-on-ARM-Tools
+	url = https://hobbygit.aurora.zebeth.ai/HobbyClaude/Windows-on-ARM-Tools.git

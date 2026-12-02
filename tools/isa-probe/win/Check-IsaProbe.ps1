@@ -19,7 +19,7 @@ HOW TO A/B PRISM SETTINGS
   Settings are stored per executable, so the kit ships each probe once and you make
   copies:   .\Check-IsaProbe.ps1 -MakeVariant fp80
   creates   x87top.32-fp80.exe etc. Set the flag on those copies with the repo's
-  tools\win\Set-PrismFlags.ps1 (or by hand in Properties), then:
+  tools\Windows-on-ARM-Tools\prism-flags\Set-PrismFlags.ps1 (or by hand in Properties), then:
               .\Check-IsaProbe.ps1 -Variant fp80
   e.g.  Set-PrismFlags.ps1 -Path '.\*-fp80.exe' -Set ARM64ENABLESTRONGFLOAT
   Set-PrismFlags.ps1 lives in the REPO, not the kit: run it from the repo root, or by
@@ -76,7 +76,7 @@ if ($MakeVariant) {
   if ($probes.Count -eq 0) { Write-Host "NO PROBES FOUND in $here (*.32.exe) - made nothing (exit 2)"; exit 2 }
   Write-Host "Now set ONE Prism emulation setting on each *-$MakeVariant.exe, then run -Variant $MakeVariant"
   Write-Host "  e.g. from the REPO root (Set-PrismFlags.ps1 is not in the kit):"
-  Write-Host ("    .\tools\win\Set-PrismFlags.ps1 -Path '{0}' -Set ARM64ENABLESTRONGFLOAT" -f (Join-Path $here "*-$MakeVariant.exe"))
+  Write-Host ("    .\tools\Windows-on-ARM-Tools\prism-flags\Set-PrismFlags.ps1 -Path '{0}' -Set ARM64ENABLESTRONGFLOAT" -f (Join-Path $here "*-$MakeVariant.exe"))
   Write-Host "  (or Properties > Compatibility > Windows on Arm, by hand)."
   Write-Host "  -Variant $MakeVariant then reads each copy's flags back and refuses any copy that has none."
   exit 0

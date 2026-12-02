@@ -84,7 +84,8 @@ probes measured on both are collected in `docs/COMPARISON.md` (being written).
   fixes it. Measured with a probe, three runs; whether any shipping game does this is untested
   ([flag matrix](evidence/2026-12-01-rtx-spark-day1/flag-matrix/README.md)).
 - Prism's per-program emulation settings can be set and verified from a script
-  ([`tools/win/Set-PrismFlags.ps1`](tools/win/Set-PrismFlags.ps1)), and all 15 of their registry
+  ([`Set-PrismFlags.ps1`](https://github.com/AtomicGaryBusey/Windows-on-ARM-Tools/blob/v0.1.0/prism-flags/Set-PrismFlags.ps1), from the separate
+  [Windows-on-ARM-Tools](https://github.com/AtomicGaryBusey/Windows-on-ARM-Tools) repo), and all 15 of their registry
   names are mapped to the dialog's options, measured
   ([survey](evidence/2026-12-01-rtx-spark-day1/prism-dialog-survey.tsv)).
 

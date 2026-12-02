@@ -1,6 +1,7 @@
 # Prism flag-effect matrix (2026-12-01)
 
-Each run is `tools/win/Measure-PrismFlagEffects.ps1`: every probe x every one of the 15 Prism
+Each run is `tools/win/Measure-PrismFlagEffects.ps1` (its path on 2026-12-01; now
+`tools/Windows-on-ARM-Tools/prism-flags/Measure-PrismFlagEffects.ps1`): every probe x every one of the 15 Prism
 per-exe flags. Each copy carries exactly ONE flag, set and read back by `Set-PrismFlags.ps1`.
 The baseline runs three times, each in its own folder. A line that varies between baselines is
 masked as noise; so is the known noise listed in the script header (paths, 64-bit addresses,

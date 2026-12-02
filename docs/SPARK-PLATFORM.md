@@ -138,7 +138,7 @@ and the registry; nothing here comes from a review.
 | Memory | **128.0 GB installed, split 64/64** (measured 2026-12-01). Installed: `Win32_PhysicalMemory` = 128.0 GB in one module. System: `TotalPhysicalMemory` = 63.98 GB. GPU: `nvidia-smi` `memory.total` = 64,000 MiB, and the display-driver registry key `HardwareInformation.qwMemorySize` = 62.5 GiB (the same 64,000 MiB). Two independent reads of the GPU side, plus the installed total, so this is no longer an inference | **yes** (split adjustable in the NVIDIA app: record it with every perf result, e.g. `nvidia-smi --query-gpu=memory.total --format=csv`) |
 | Power | Balanced plan, on AC | **yes**: record with every perf result |
 | Storage | 953 GB `C:` | per unit |
-| x86 translator | Prism, with **per-exe settings** (`tools/win/Set-PrismFlags.ps1`) | **yes**: record the exe's `Layers` value with every result |
+| x86 translator | Prism, with **per-exe settings** (`tools/Windows-on-ARM-Tools/prism-flags/Set-PrismFlags.ps1`) | **yes**: record the exe's `Layers` value with every result |
 
 Third-party figures that remain **unverified** here:
 - 10 performance + 10 efficiency cores (StorageReview)

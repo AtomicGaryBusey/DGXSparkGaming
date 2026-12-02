@@ -78,14 +78,15 @@ Microsoft documents what each emulation setting does but not its registry name.
   The value name is the exe's full path and the data is `~ FLAG …`.
 - The complete set of names on build 28000 is the 15 `ARM64*` strings in
   `C:\Windows\System32\acppage.dll`, the Compatibility property page.
-- `tools/win/Set-PrismFlags.ps1` sets, reads back and clears them. It writes exactly what the
+- `tools/win/Set-PrismFlags.ps1` (now `tools/Windows-on-ARM-Tools/prism-flags/`, in the separate Windows-on-ARM-Tools repo)
+  sets, reads back and clears them. It writes exactly what the
   dialog writes, preserves unrelated compat layers, and refuses unknown names.
 - Two flags are **verified end to end**: the dialog writes the name, the script writes the same
   format, and Prism honours it on the next launch with no cache flush.
   - `ARM64ENABLESTRONGFLOAT` (x87prec)
   - `ARM64SHOWAVX` (cpuidprobe32)
 - **Update, same day:** all 15 names are now mapped to their dialog options, one-to-one, by
-  `tools/win/Survey-PrismDialog.ps1` driving the real dialog
+  `Survey-PrismDialog.ps1` (now `tools/Windows-on-ARM-Tools/prism-flags/`) driving the real dialog
   (`evidence/2026-12-01-rtx-spark-day1/prism-dialog-survey.tsv`). That proves which option each
   name *is*. For 13 of them it does not prove what Prism then *does*; that still needs a probe
   per flag.

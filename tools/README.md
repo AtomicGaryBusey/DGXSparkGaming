@@ -209,17 +209,22 @@ actually produced an artifact. `mousefeel.sh` reported three confident findings 
 that was never running, because Wine silently ignored the raw-input flags it registered with. It
 now says `CONTROL DEAD` instead. Apply the same suspicion to any probe added here.
 
-## RTX Spark (Windows on Arm): `tools/win/` (2026-12-01)
+## RTX Spark (Windows on Arm): `tools/Windows-on-ARM-Tools/` (2026-12-01)
 
 Run these **on the RTX Spark**, under Windows' own PowerShell 7 or Git Bash. Nothing above this
 section runs there: there is no Wine, Proton, FEX or Box64, and x86 code runs under Microsoft's
 **Prism**. Results and their limits: `../notes/2026-12-01-rtx-spark-day1.md`.
 
+`tools/Windows-on-ARM-Tools/` is a **git submodule**: the public Windows-on-ARM-Tools repo
+([Forgejo](https://hobbygit.aurora.zebeth.ai/HobbyClaude/Windows-on-ARM-Tools), primary; [GitHub](https://github.com/AtomicGaryBusey/Windows-on-ARM-Tools), mirror; MIT), pinned to a tag. These tools are
+useful to anyone on Windows on Arm, so they live there. Run `git submodule update --init` after
+cloning. `tools/win/` is kept for Windows scripts that are specific to this project.
+
 | Tool | Use it when |
 |---|---|
-| **`win/Set-PrismFlags.ps1`** | **Before any Prism A/B, and to record which mode a run used.** Sets, shows and clears an exe's per-exe emulation flags (`HKCU\…\AppCompatFlags\Layers`, `~ ARM64…`), the same value the Properties → Compatibility → *Windows on Arm* dialog writes. No admin; `-AllUsers` for HKLM. `-List` shows all 15 names (taken from `acppage.dll`, since Microsoft does not document them), each with its exact dialog label, the architecture the dialog offers it for, and how it is confirmed. All 15 are **dialog**-confirmed by `Survey-PrismDialog.ps1`; `ARM64ENABLESTRONGFLOAT` and `ARM64SHOWAVX` are also **EFFECT**-confirmed by a probe. Reads back every change, keeps unrelated compat layers, refuses unknown names, and warns if a flag the dialog greys out for the exe's architecture is written. Takes `-Path a.exe,b.exe` and wildcards; a path naming an existing file is always literal, commas and `[ ]` included. **A registry value is the request, not the effect:** pair a change with a probe whose answer moves. |
-| **`win/Survey-PrismDialog.ps1`** | **After every Windows update**, or whenever a Prism flag's meaning is in doubt. Drives the real *Arm emulation settings* dialog with Win32 messages on throwaway copies of an x86 and an x64 exe, sets exactly one option per round, applies it and reads the registry back. Proves which `ARM64*` name each option writes (on build 28000: one-to-one, all 15). Windows open and close on screen for about two minutes; run it with `pwsh -STA` and don't click in them. |
-| **`win/arm64x-export-hook.c`** | Asking whether ReShade/OptiScaler-style hooking can work under Prism. An x64 PE that inline-patches `d3d11`/`dxgi` exports and restores them, and follows the ARM64X fast-forward sequence to its ARM64EC target. Built on the ZGX with `setup-mingw.sh`; there is no toolchain on the laptop. |
+| **`Windows-on-ARM-Tools/prism-flags/Set-PrismFlags.ps1`** | **Before any Prism A/B, and to record which mode a run used.** Sets, shows and clears an exe's per-exe emulation flags (`HKCU\…\AppCompatFlags\Layers`, `~ ARM64…`), the same value the Properties → Compatibility → *Windows on Arm* dialog writes. No admin; `-AllUsers` for HKLM. `-List` shows all 15 names (taken from `acppage.dll`, since Microsoft does not document them), each with its exact dialog label, the architecture the dialog offers it for, and how it is confirmed. All 15 are **dialog**-confirmed by `Survey-PrismDialog.ps1`; 10 of them are also **EFFECT**-confirmed by a probe (`Measure-PrismFlagEffects.ps1`). Reads back every change, keeps unrelated compat layers, refuses unknown names, and warns if a flag the dialog greys out for the exe's architecture is written. Takes `-Path a.exe,b.exe` and wildcards; a path naming an existing file is always literal, commas and `[ ]` included. **A registry value is the request, not the effect:** pair a change with a probe whose answer moves. |
+| **`Windows-on-ARM-Tools/prism-flags/Survey-PrismDialog.ps1`** | **After every Windows update**, or whenever a Prism flag's meaning is in doubt. Drives the real *Arm emulation settings* dialog with Win32 messages on throwaway copies of an x86 and an x64 exe, sets exactly one option per round, applies it and reads the registry back. Proves which `ARM64*` name each option writes (on build 28000: one-to-one, all 15). Windows open and close on screen for about two minutes; run it with `pwsh -STA` and don't click in them. |
+| **`Windows-on-ARM-Tools/probes/arm64x-export-hook.c`** | Asking whether ReShade/OptiScaler-style hooking can work under Prism. An x64 PE that inline-patches `d3d11`/`dxgi` exports and restores them, and follows the ARM64X fast-forward sequence to its ARM64EC target. Built on the ZGX with `setup-mingw.sh`; there is no toolchain on the laptop. |
 | **`isa-probe/win/Check-IsaProbe.ps1`** | Grading the PE32 isa-probes from `build-rtx-spark-kit.sh` against the SDM under Prism. `-MakeVariant NAME` copies the probes; set the flag on the copies with `Set-PrismFlags.ps1` (not the dialog), then run `-Variant NAME`. |
 
 **Windows traps that already cost time here:**

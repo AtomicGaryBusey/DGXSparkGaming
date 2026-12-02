@@ -163,12 +163,12 @@ failure it prevents — because that rationale is the point of this repo. Curren
   arms one of four layers (`baseline`/`reshade`/`probe`/`nr`) by file, then samples CPU until it can
   say HUNG or EXITED. Run the layers in that order and **stop at the first that hangs** — that layer
   owns the bug. Exists because a deadlock was nearly attributed to the NR pass with no baseline.
-- **`tools/win/Set-PrismFlags.ps1`** (RTX Spark only, PowerShell) — sets, shows and clears Prism's
+- **`tools/Windows-on-ARM-Tools/prism-flags/Set-PrismFlags.ps1`** (RTX Spark only, PowerShell) — sets, shows and clears Prism's
   per-exe emulation flags: `HKCU\…\AppCompatFlags\Layers`, `~ ARM64…`, the value the Properties →
   Compatibility → *Windows on Arm* dialog writes. It is this platform's equivalent of running FEX
   and Box64 side by side.
   - The 15 flag names come from `acppage.dll`; Microsoft does not document them.
-    `tools/win/Survey-PrismDialog.ps1` drove the real dialog and proved each name ↔ option
+    `tools/Windows-on-ARM-Tools/prism-flags/Survey-PrismDialog.ps1` drove the real dialog and proved each name ↔ option
     one-to-one. `ARM64ENABLESTRONGFLOAT` (x87 80-bit) and `ARM64SHOWAVX` (AVX for 32-bit) are
     also proven to change behaviour. `-List` shows which is which. **Re-run the survey after
     every Windows update.**
@@ -176,7 +176,11 @@ failure it prevents — because that rationale is the point of this repo. Curren
     CPUID probe sees AVX.
   - **Log an exe's flags with every Prism result**, as `run.json` logs `runtime_actual`. A Prism
     mode you cannot prove you ran in is an adjective.
-  - The rest of `tools/win/` and the Windows traps are listed in `tools/README.md`.
+  - **`tools/Windows-on-ARM-Tools/` is a git submodule**: the public Windows-on-ARM-Tools repo (Forgejo
+    primary, GitHub mirror, MIT), pinned to a tag. Clone with `--recurse-submodules`, or run
+    `git submodule update --init`. Changes are made and pushed in that repo (one `git push` updates
+    both remotes), then the pin here is bumped. The rest of it and the Windows traps are listed in
+    `tools/README.md`.
 
 ### Enforced by hooks — not by your good intentions (added 2026-09-07)
 
@@ -573,7 +577,7 @@ run the tool, then act.**
 | wonder which JIT a title needs | **`tools/pick-runtime.py <exe>`** — `game-run.sh` runs it automatically | The rule is the RENDER API, not the word size. "Box64 for 32-bit" is wrong: Half-Life 2 is 32-bit and maxed at 5120x1440 on FEX via DXVK. What FEX cannot do is 32-bit **OpenGL** (0/320 pixel formats) |
 | test any id Tech 4 title | **`tools/idtech4-prep.sh <appid>`** | The engine prints its whole x87 environment one line before dying, and this log went months without turning the log on |
 | blame a game's launcher | **`tools/make-launcher-shim.sh`** | The engine usually works: Far Cry's Dunia renders fine when the exe is started directly, and Cyberpunk needed a 10 KB shim after ~10 failed hand-offs |
-| A/B a Prism setting on RTX Spark, or report a Prism result | **`tools/win/Set-PrismFlags.ps1`** (`-Path x.exe` shows the current flags) | Every A/B on 2026-12-01 needed a dialog click per copy, and the only proof of the mode was a registry read afterwards. Set it from the script, read it back, and record it with the result |
+| A/B a Prism setting on RTX Spark, or report a Prism result | **`tools/Windows-on-ARM-Tools/prism-flags/Set-PrismFlags.ps1`** (`-Path x.exe` shows the current flags) | Every A/B on 2026-12-01 needed a dialog click per copy, and the only proof of the mode was a registry read afterwards. Set it from the script, read it back, and record it with the result |
 | edit a guard hook | **`.claude/hooks/test-guards.sh`** | 34 cases (+4 Windows-only under Git Bash), every one a real command, a real false positive, or a real fail-open (the RTX Spark laptop, 2026-12-01). Rule 3 once blocked an `echo` that merely CONTAINED `-applaunch` |
 
 ## Common requests & how to handle them
