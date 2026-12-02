@@ -26,7 +26,7 @@ with another result taken under the same ones.
 
 A Windows-side launcher that records all of these automatically, the counterpart of the DGX's
 `tools/game-run.sh` and `run.json`, is **not built yet**. Until it is, record them by hand in the
-result row.
+result row. The plan for it, and for the rest of the DGX tooling, is in [`TOOLING.md`](TOOLING.md).
 
 ## Setting and proving a Prism mode
 

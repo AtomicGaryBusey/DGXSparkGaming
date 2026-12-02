@@ -13,6 +13,7 @@ carries its conditions (see [`SETUP.md`](SETUP.md)), and a result without them i
 |---|---|
 | [`RESULTS.md`](RESULTS.md) | **Per-title results.** Same table shape as the DGX Spark's, plus the conditions that vary here: Prism flags, memory split and power. No games tested yet. |
 | [`SETUP.md`](SETUP.md) | The measured machine, the conditions to record with every result (and the commands that read them), how to set and prove a Prism mode, and known hazards. |
+| [`TOOLING.md`](TOOLING.md) | Each DGX Spark tool, test and telemetry source mapped to its Windows equivalent, the gaps, and the plan to close them. |
 | [`PRISM.md`](PRISM.md) | What the probes found about Prism: x87, CPUID, OpenGL, hooking, self-modifying code, memory ordering, and what each per-program emulation setting measurably changes. |
 
 Hardware facts: [`../SPARK-PLATFORM.md`](../SPARK-PLATFORM.md) (RTX Spark section). First-day
