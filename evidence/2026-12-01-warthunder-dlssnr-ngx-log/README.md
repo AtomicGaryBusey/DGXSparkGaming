@@ -12,6 +12,12 @@ wrote this log with NVIDIA's own logging switch (`tools/win/Set-NgxLogging.ps1 -
 - 3270x2180, RTX Spark N1X, driver 621.47, Windows 28000.3620.
 - AGB: tank test drive, NR on, then off. Steam screenshots (F12) at 23:51:07 (NR on) and
   23:51:34 (NR off), same parked view. Frame rate per AGB: **about 40 fps off, about 19 fps on**.
+- **The game's graphics menu says NR needs DLSS on** (AGB, 2026-12-02). An earlier screenshot
+  (23:50:19) was taken with NR switched on but DLSS off, at about 40 fps. The log agrees: there is
+  no `CreateFeature` until 23:50:53, after DLSS was enabled. So NR does nothing without DLSS, and
+  the on/off pair below (DLSS on in both) differs only in NR. **Caveat:** the "about 40 fps"
+  figure was measured with DLSS off, not DLAA with NR off. So the cost of NR alone is not yet
+  measured; the 40 → 19 drop also includes DLAA.
 
 ## What the log says ([`nvngx_dlssnr_310_9_16.log`](nvngx_dlssnr_310_9_16.log), 1383 lines)
 
