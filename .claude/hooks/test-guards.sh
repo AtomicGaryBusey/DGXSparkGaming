@@ -13,6 +13,10 @@
 #   false positive that actually happened. Run after ANY hook edit:
 #       .claude/hooks/test-guards.sh
 set -uo pipefail
+# Absolute path to this script, taken BEFORE the cd: a relative $0 (the documented
+# `bash .claude/hooks/test-guards.sh` from the repo root) is invalid after it, and the
+# CRLF re-run below exited 127 that way (found by the RTX Spark session, 2026-12-01).
+SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$(dirname "$0")"
 pass=0; fail=0
 
@@ -169,7 +173,9 @@ if [ -z "${GUARD_CRLF:-}" ]; then
   echo "== whole suite again with CRLF Python stdout (native-Windows simulation) =="
   CR="$(mktemp -d)"
   printf 'import sys\nsys.stdout.reconfigure(newline="\\r\\n")\n' > "$CR/sitecustomize.py"
-  GUARD_CRLF=1 PYTHONPATH="$CR" bash "$0"; rc=$?
+  # Run exactly as CLAUDE.md documents it -- from the repo root, by RELATIVE path --
+  # so that invocation is exercised on every run, not just the one you happened to use.
+  (cd "$(dirname "$SELF")/../.." && GUARD_CRLF=1 PYTHONPATH="$CR" bash .claude/hooks/test-guards.sh); rc=$?
   rm -rf "$CR"
   exit $rc
 fi
