@@ -58,15 +58,22 @@ param(
   [switch]$AllowFlagMismatch
 )
 $ErrorActionPreference = "Stop"
+# Any error nobody anticipated is "no verdict" (2), never "mismatch" (1). Until
+# 2026-12-01 an uncaught error exited 1, so a kit folder named "cip [pwsh]" -- where
+# the results.tsv write threw -- read as a probe failure (RTX Spark session, case 4).
+trap { Write-Host "ERROR: $_"; Write-Host "no verdict (exit 2)"; exit 2 }
+# Every path below uses -LiteralPath: -Path treats [ ] in a folder name as a wildcard
+# character class, matches nothing, and the script then grades nothing.
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$probes = Get-ChildItem -Path $here -Filter "*.32.exe" | Where-Object { $_.BaseName -notmatch '-' }
+$probes = @(Get-ChildItem -LiteralPath $here -Filter "*.32.exe" | Where-Object { $_.BaseName -notmatch '-' })
 
 if ($MakeVariant) {
   foreach ($p in $probes) {
     $dst = Join-Path $here ("{0}-{1}.exe" -f $p.BaseName, $MakeVariant)
-    Copy-Item $p.FullName $dst -Force
+    Copy-Item -LiteralPath $p.FullName -Destination $dst -Force
     Write-Host "made $dst"
   }
+  if ($probes.Count -eq 0) { Write-Host "NO PROBES FOUND in $here (*.32.exe) - made nothing (exit 2)"; exit 2 }
   Write-Host "Now set ONE Prism emulation setting on each *-$MakeVariant.exe, then run -Variant $MakeVariant"
   Write-Host "  e.g. from the REPO root (Set-PrismFlags.ps1 is not in the kit):"
   Write-Host ("    .\tools\win\Set-PrismFlags.ps1 -Path '{0}' -Set ARM64ENABLESTRONGFLOAT" -f (Join-Path $here "*-$MakeVariant.exe"))
@@ -126,7 +133,7 @@ Write-Host "variant: $label"
 Write-Host ""
 
 $tsv = Join-Path $here "results.tsv"
-if (-not (Test-Path $tsv)) { "time`tvariant`truntime`tbuild`tprobe`ttag`texpect`tgot`tverdict" | Out-File $tsv -Encoding ascii }
+if (-not (Test-Path -LiteralPath $tsv)) { "time`tvariant`truntime`tbuild`tprobe`ttag`texpect`tgot`tverdict" | Out-File -LiteralPath $tsv -Encoding ascii }
 $stamp = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ssK")
 
 $bad = 0; $broken = 0; $ran = 0
@@ -135,8 +142,8 @@ foreach ($p in $probes) {
   if ($Filter -and ($base -notlike "*$Filter*")) { continue }
   $exe = if ($Variant) { Join-Path $here "$base-$Variant.exe" } else { $p.FullName }
   $exp = Join-Path $here "$base.expect"
-  if (-not (Test-Path $exp)) { Write-Host "skip $base - no .expect"; continue }
-  if (-not (Test-Path $exe)) { Write-Host "skip $base - $exe missing (run -MakeVariant $Variant first)"; continue }
+  if (-not (Test-Path -LiteralPath $exp)) { Write-Host "skip $base - no .expect"; continue }
+  if (-not (Test-Path -LiteralPath $exe)) { Write-Host "skip $base - $exe missing (run -MakeVariant $Variant first)"; continue }
 
   Write-Host "== $base =="
   # Prove the mode before grading (only meaningful where Prism is the translator).
@@ -172,7 +179,7 @@ foreach ($p in $probes) {
   }
 
   $pbad = 0
-  foreach ($line in Get-Content $exp) {
+  foreach ($line in Get-Content -LiteralPath $exp) {
     $l = ($line -split '#')[0].Trim()
     if (-not $l) { continue }
     $parts = $l -split '\s+'
@@ -188,7 +195,7 @@ foreach ($p in $probes) {
     if ($verdict -eq "MISMATCH" -or $verdict -eq "missing") { $pbad++ }
     $mark = if ($verdict -eq "ok" -or $verdict -eq "info") { "" } else { "  <-- $verdict" }
     Write-Host ("  {0,-6} expect {1,-8} {2}={3}{4}" -f $tag, $spec, $who, $got, $mark)
-    "$stamp`t$label`t$runtime`t$osBuild`t$base`t$tag`t$spec`t$got`t$verdict" | Out-File $tsv -Append -Encoding ascii
+    "$stamp`t$label`t$runtime`t$osBuild`t$base`t$tag`t$spec`t$got`t$verdict" | Out-File -LiteralPath $tsv -Append -Encoding ascii
   }
   if ($pbad) { $bad++ ; Write-Host "  -> $pbad mismatch(es)" } else { Write-Host "  -> all match" }
   Write-Host ""
