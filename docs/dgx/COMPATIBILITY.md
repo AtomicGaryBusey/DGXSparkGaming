@@ -24,7 +24,7 @@ Games run through a multi-layer translation stack: Game → Proton/Wine → DXVK
 - **Proton 11.0 (ARM64)** for anything GPU-bound — it is fast on the CPU side, and it *does* ship
   dxvk-nvapi, but NGX resolution fails because the aarch64 driver has no `nvidia/wine/nvngx.dll`, so
   DLSS and Frame Generation silently disable
-  ([why](#why-the-arm64-build-loses-dlss-diagnosed-on-this-rig-2026-09-05)). On a 273 GB/s part that
+  ([why](PROTON.md#why-the-arm64-build-loses-dlss-diagnosed-on-this-rig-2026-09-05)). On a 273 GB/s part that
   is usually a net loss.
 
 ### Key Environment Variables (auto-set by Proton)
@@ -138,6 +138,6 @@ Measured on the ZGX Nano + Samsung Odyssey G9 OLED, 2026-09-05 (`xrandr`, X11 `:
   | 1920×1080 | 239.99 Hz |
 
   Note `3840x1080` is the mode NVIDIA's own Cyberpunk-on-Spark guide targets, and the
-  [Cyberpunk row](#tested-by-agb) in this log was recorded at that resolution.
+  [Cyberpunk row](RESULTS.md#tested-by-agb) in this log was recorded at that resolution.
 - **DLSS upscaling helps**: render at a lower internal resolution, output at native — the right lever
-  on a 273 GB/s part. See [Why DLSS 4 Matters](#why-dlss-4-matters).
+  on a 273 GB/s part. See [Why DLSS 4 Matters](RESULTS.md#why-dlss-4-matters).

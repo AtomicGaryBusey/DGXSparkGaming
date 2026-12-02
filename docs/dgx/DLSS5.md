@@ -18,7 +18,7 @@
 visible change. See [the correction](#optiscaler-runs-on-gb10--but-nr-does-not-apply-per-frame-2026-09-07),
 including the claim this log got wrong first. "Impossible" was always the wrong word; "it runs" was
 premature.
-Refined 2026-09-05 after a 102-agent adversarial research run ([notes/](notes/)) plus first-hand
+Refined 2026-09-05 after a 102-agent adversarial research run ([notes/](../../notes/)) plus first-hand
 probes on this machine. Three-part answer:
 
 - **Officially: no.** NVIDIA scopes DLSS 5 to GeForce RTX 50. Not just marketing —
@@ -180,7 +180,7 @@ nothing but forward Init/Create/Evaluate/Release.
   [Issue #3](https://github.com/NapXDD/addon-dlssnr-linux/issues/3) is a **failure** report against
   that forwarder (process dies in the trampoline, feature 18 never created); the success on that
   machine came from a *different* implementation. Corrected here — see
-  [notes/](notes/2026-09-05-dlss5-research-critique.md).
+  [notes/](../../notes/2026-09-05-dlss5-research-critique.md).
 
 **What GB10 already satisfies — all measured first-hand on this machine:**
 

@@ -15,7 +15,7 @@ The GB10's main bottleneck is memory bandwidth (273 GB/s vs ~900+ GB/s on a disc
 Games personally tested on this DGX Spark (GB10, Proton 10.0, FEX-Emu, driver 580.126.09).
 
 > These results were recorded on **Proton 10.0 / driver 580.126.09**. The stack has since moved to
-> **Proton 11.0-2 / driver 580.173.02** ([Stack Currency](#stack-currency-2026-09-05)); expect minor
+> **Proton 11.0-2 / driver 580.173.02** ([Stack Currency](SETUP.md#stack-currency-2026-09-05)); expect minor
 > per-title variance and re-verify before treating an old row as gospel.
 
 | Game | API | Performance | Notes |
@@ -48,7 +48,7 @@ Games personally tested on this DGX Spark (GB10, Proton 10.0, FEX-Emu, driver 58
 | **Heretic: Shadow of the Serpent Riders** | DOS | Smooth | Classic DOS version. No issues. |
 | **Heretic + Hexen** (remastered) | KEX | Smooth | KEX remaster (SDL3). Both Heretic and Hexen from the same launcher. No issues. |
 | **Half-Life** | OpenGL | Smooth, maxed, 5120x1440 | GoldSrc engine via DXVK. No issues. |
-| **Half-Life 2** | DX9 | Smooth, maxed, 5120x1440 — **on Proton 10** | Source engine via DXVK. No issues on Proton 10.0-4b. **Notably worse on Proton 11.0-2c** — choppy and inconsistent even with warm caches; see [Proton 11 regression](#proton-11-regression-on-half-life-2-2026-09-05). Use Proton 10 for this title. |
+| **Half-Life 2** | DX9 | Smooth, maxed, 5120x1440 — **on Proton 10** | Source engine via DXVK. No issues on Proton 10.0-4b. **Notably worse on Proton 11.0-2c** — choppy and inconsistent even with warm caches; see [Proton 11 regression](PROTON.md#proton-11-regression-on-half-life-2-2026-09-05). Use Proton 10 for this title. |
 | **Half-Life 2: Episode One** | DX9 | Smooth, maxed, 5120x1440 | Source engine via DXVK. No issues. |
 | **Half-Life 2: Episode Two** | DX9 | Smooth, maxed, 5120x1440 | Source engine via DXVK. No issues. |
 | **Half-Life 2: Lost Coast** | DX9 | Smooth, maxed, 5120x1440 | Source engine via DXVK. No issues. |
@@ -212,7 +212,7 @@ Console emulation also reported working: Skate 3 (PS3 via RPCS3) at 60 FPS, Forz
 > So on this rig **Quake 4 — an id Tech 4 title — is playable**, and the thing that stops it under
 > FEX is not the famous x87 assertion at all (it never fires) but WGL pixel-format selection.
 >
-> **Localised 2026-09-08** with a 130-line probe and no game at all ([`evidence/2026-09-08-setpixelformat-fex/`](evidence/2026-09-08-setpixelformat-fex/)): under FEX the driver enumerates all **320** pixel formats and `ChoosePixelFormat` returns 1 — identical to Box64 — but `SetPixelFormat` returns FALSE **while setting no error code**, and `wglCreateContext` then correctly reports `2000 ERROR_INVALID_PIXEL_FORMAT`. Box64 completes the same sequence and reports a real `GL 4.6.0 NVIDIA 580.173.02` context on `NVIDIA GB10/PCIe`. So it is not the driver, not the ICD, not format selection and not the X11 connection — it is `SetPixelFormat` itself, where winex11 binds a GLX config to the window.
+> **Localised 2026-09-08** with a 130-line probe and no game at all ([`evidence/2026-09-08-setpixelformat-fex/`](../../evidence/2026-09-08-setpixelformat-fex/)): under FEX the driver enumerates all **320** pixel formats and `ChoosePixelFormat` returns 1 — identical to Box64 — but `SetPixelFormat` returns FALSE **while setting no error code**, and `wglCreateContext` then correctly reports `2000 ERROR_INVALID_PIXEL_FORMAT`. Box64 completes the same sequence and reports a real `GL 4.6.0 NVIDIA 580.173.02` context on `NVIDIA GB10/PCIe`. So it is not the driver, not the ICD, not format selection and not the X11 connection — it is `SetPixelFormat` itself, where winex11 binds a GLX config to the window.
 >
 > **What this does NOT establish.** The original crash that started this whole thread printed
 > `TAGS=0000ffc0`, and `0xffc0` is *Box64's* signature tag-word bug (it writes the FSAVE tag word in
@@ -252,7 +252,7 @@ below was re-verified locally.
 6. At `ntdll.so + 0x465d6` the dispatcher executes `call dword ptr [eax+edx*4]` with
    **`eax=00000000`, `edx=00000000`** — exactly what the fault dump shows.
 
-**Evidence:** [`evidence/2026-09-08-steamclient-init-box64/`](evidence/2026-09-08-steamclient-init-box64/) — including `verify.sh`, which re-runs all 16 checks (16/16 pass as of 2026-09-08) and is written so each one *can* fail. **Observed in that run's Proton log:** 2× each of
+**Evidence:** [`evidence/2026-09-08-steamclient-init-box64/`](../../evidence/2026-09-08-steamclient-init-box64/) — including `verify.sh`, which re-runs all 16 checks (16/16 pass as of 2026-09-08) and is written so each one *can* fail. **Observed in that run's Proton log:** 2× each of
 `Symbol {arc4random,strfromf128,strtof128,strtold} not found, cannot apply R_386_JMP_SLOT`
 → `Error: relocating Plt symbols in elf libstdc++.so.6` → one `steamclient_init` AV.
 The FEX run of the same title: **zero of each**.
@@ -278,7 +278,7 @@ and the access violation is gone. **Four entries in one table.** Worth filing up
 An earlier attempt passing the binary via `BOX64_BIN` showed *unchanged* errors and would have
 been easy to mis-file as a refutation — it tested nothing, because `BOX64_BIN` only affects the
 first process (`reaper`) while everything after it goes through `binfmt_misc` to the stock
-build. That near-miss is recorded in [`docs/OPEN-QUESTIONS.md`](docs/OPEN-QUESTIONS.md).
+build. That near-miss is recorded in [`docs/OPEN-QUESTIONS.md`](../OPEN-QUESTIONS.md).
 
 **This unblocks the DRM layer, not necessarily the game.** Prey still did not reach its engine
 config within a 150 s run under the patched build; a longer run is needed to see whether
@@ -352,7 +352,7 @@ if (rot) phys_tags = (phys_tags << rot) | (phys_tags >> (16 - rot));
 An all-empty tag word is `0xffff`, and rotating `0xffff` by any amount is still `0xffff`, so a
 genuinely empty stack cannot regress. Verified by `tools/isa-probe.sh`: `TAG3` goes
 `0xffc0` → `0x03ff` while `TAG0`, `TAGB`, `TOP3` and `CWD0` are unchanged.
-Evidence: [`evidence/2026-09-08-box64-x87-tagword/`](evidence/2026-09-08-box64-x87-tagword/).
+Evidence: [`evidence/2026-09-08-box64-x87-tagword/`](../../evidence/2026-09-08-box64-x87-tagword/).
 
 **Attribution of the original Quake 4 crash remains open.** Its tag word had a shape consistent
 with this bug, but shape is not attribution, and the `TOP=0` reading rules this bug out as the

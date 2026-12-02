@@ -13,8 +13,8 @@
 | FEX-Emu | Installed | `fex-emu-armv8.4` 2607 + `fex-emu-wine` 2608 (PPA) |
 | Steam | Installed + Launched | client auto-updated 2026-09-05 |
 | Box64 | Installed | **v0.4.4** (Dynarec, armv9.2-a) |
-| Proton | Configured | **11.0-2c x86-64** — the one to use. 11.0-2c ARM64 installed but **unusable** (no aarch64 Steam client); 10.0-4b as fallback. See [Which Proton](#which-proton-on-arm64) |
-| DLSS | Working | **DLSS 4 + MFG**. DLSS 5: host problem **solved** (self-built OptiScaler runs stably on GB10, ReShade deadlock gone) but **NR does not work either way** — post-SR it is inert, pre-SR it hangs the game. Both branches tested cleanly, reproduced twice each. See [the correction](#optiscaler-runs-on-gb10--but-nr-does-not-apply-per-frame-2026-09-07) |
+| Proton | Configured | **11.0-2c x86-64** — the one to use. 11.0-2c ARM64 installed but **unusable** (no aarch64 Steam client); 10.0-4b as fallback. See [Which Proton](PROTON.md#which-proton-on-arm64) |
+| DLSS | Working | **DLSS 4 + MFG**. DLSS 5: host problem **solved** (self-built OptiScaler runs stably on GB10, ReShade deadlock gone) but **NR does not work either way** — post-SR it is inert, pre-SR it hangs the game. Both branches tested cleanly, reproduced twice each. See [the correction](DLSS5.md#optiscaler-runs-on-gb10--but-nr-does-not-apply-per-frame-2026-09-07) |
 
 > This table is the **reference configuration** proven on the DGX Sparks (target versions). For
 > the live bring-up state of a given machine, run the [Prerequisites Checklist](#prerequisites-checklist).
@@ -32,13 +32,13 @@ the driver row is a deliberate hold.
 | Box64 | **v0.4.4** (was v0.4.3) | v0.4.4 (2026-08-02) | Rebuilt from source 2026-09-05. A `v0.4.5-1` git tag exists but is **not** a published release — don't chase it |
 | Proton | **11.0-2c x86-64** (+ 11.0-2c ARM64, 10.0-4b) | 11.0-2 (2026-08-21) | Bundles FEX-2607, DXVK 2.7.1, VKD3D-Proton 3.0a, dxvk-nvapi 0.9.2. Installed 2026-09-05; Experimental retained |
 | Steam client | auto-updated 2026-09-05 | — | Self-updates on launch (~460 MB after a long gap) |
-| DLSS | **4 + Multi-Frame Generation** | DLSS 5 (2026-09-03) | **No supported path.** The host problem is solved — a self-built OptiScaler runs on GB10 under FEX and the ReShade deadlock is gone — but **NR itself does not reach the image**: 2 dispatches, 124 rejected scan candidates, no visual change. See [the correction](#optiscaler-runs-on-gb10--but-nr-does-not-apply-per-frame-2026-09-07) |
+| DLSS | **4 + Multi-Frame Generation** | DLSS 5 (2026-09-03) | **No supported path.** The host problem is solved — a self-built OptiScaler runs on GB10 under FEX and the ReShade deadlock is gone — but **NR itself does not reach the image**: 2 dispatches, 124 rejected scan candidates, no visual change. See [the correction](DLSS5.md#optiscaler-runs-on-gb10--but-nr-does-not-apply-per-frame-2026-09-07) |
 
 ### Driver Branch Policy
 
 > **⚠️ CORRECTED 2026-09-05.** This section previously said *"NVIDIA's sbsa repo offers 580.65.06 →
 > 580.178.04 and nothing newer"* and told you to stay on 580. **That was wrong** — see
-> [B2](#b2--gb10-is-pinned-to-the-580-branch--dead-this-was-our-error). The sbsa repo carries
+> [B2](DLSS5.md#b2--gb10-is-pinned-to-the-580-branch--dead-this-was-our-error). The sbsa repo carries
 > **590, 595 and 610 up to 610.57.04**. The error came from querying the *old* metapackage name;
 > NVIDIA renamed `nvidia-driver-<N>-open` → **`nvidia-open`** from R590 on, so the old query returns
 > nothing and reads like a ceiling.
@@ -119,7 +119,7 @@ normal compatibility list can make, and the reason these results are worth publi
 
 > **Full specifications, the DGX Spark vs HP ZGX Nano G1n comparison matrix, what does and does
 > not carry over to the RTX Spark, and known hardware gotchas live in
-> [`docs/SPARK-PLATFORM.md`](docs/SPARK-PLATFORM.md).** That file is the single source of truth
+> [`docs/SPARK-PLATFORM.md`](../SPARK-PLATFORM.md).** That file is the single source of truth
 > for hardware facts; this section deliberately does not repeat them.
 
 > **Gaming-relevant difference — now tested (2026-09-05):** the ZGX Nano exposes **DisplayPort
@@ -128,7 +128,7 @@ normal compatibility list can make, and the reason these results are worth publi
 > output as `USB-C-2`). **It did not lift the ceiling: 5120×1440 still tops out at 120 Hz.** DP 1.4a
 > lacks the bandwidth for 5120×1440 @ 240 Hz without **DSC**, and NVIDIA's Linux driver does not
 > implement DSC — so the limit is the same on both video-outs, for the same reason. See
-> [Display Notes](#display-notes).
+> [Display Notes](COMPATIBILITY.md#display-notes).
 
 **This test rig (HP ZGX Nano G1n, 1 TB):**
 - **Display:** Samsung Odyssey G9 OLED (5120×1440 @ 120 Hz) via **USB-C DisplayPort alt mode** (X11 output `USB-C-2`) — *not* HDMI, contrary to earlier revisions of this doc
@@ -242,7 +242,7 @@ Two known caveats on this unit:
 
 Caveat 1 above is **resolved** — the Protons were installed via `steam://install/<appid>`, which
 sidesteps the CEF Compatibility dropdown entirely (one Install confirmation click each; AppIDs in
-[Which Proton on ARM64](#which-proton-on-arm64)). Caveat 2 (occasional Steam UI crashes) still
+[Which Proton on ARM64](PROTON.md#which-proton-on-arm64)). Caveat 2 (occasional Steam UI crashes) still
 stands, and a related trap surfaced: **Steam silently swallows `steam://` URLs while its UI is still
 on "Loading user data…"** — under FEX that can take several minutes after launch. Wait for the
 library to render before firing them.
@@ -444,7 +444,7 @@ DISPLAY=:1 setsid FEXBash -c steam &
 >
 > **Always verify Steam is really down before relaunching** — `pgrep -c -f steamwebhelper` is *not*
 > a reliable check on its own, because a shell whose own command line contains the pattern matches
-> itself (see [process hygiene](CLAUDE.md)). Use the bracketed `'[s]teamwebhelper'` form.
+> itself (see [process hygiene](../../CLAUDE.md)). Use the bracketed `'[s]teamwebhelper'` form.
 
 > ### ⚠️ Steam window "crashing and relaunching" and stealing focus — usually neither
 >
@@ -612,11 +612,11 @@ box64 --version
 1. Use an **x86-64 Proton** — **11.0** (AppID `4628710`) or **10.0-4b** (`3658110`) — *not* the ARM64
    build, which cannot run here at all. Proton 10.0-4b is what NVIDIA's own Spark guide specifies and
    what most results in this log were recorded on; it is also the measured winner on
-   [Half-Life 2](#proton-11-regression-on-half-life-2-2026-09-05). **Always record which you used.**
-   See [Which Proton on ARM64](#which-proton-on-arm64).
+   [Half-Life 2](PROTON.md#proton-11-regression-on-half-life-2-2026-09-05). **Always record which you used.**
+   See [Which Proton on ARM64](PROTON.md#which-proton-on-arm64).
 2. Enable **DLSS 4 + Multi-Frame Generation** in supported games. DLSS 5 is not reachable on GB10 —
-   see [DLSS 5 Status](#dlss-5-status-2026-09-05-corrected-same-day).
-3. Target **5120x1440 @ 120 Hz** — the ceiling is NVIDIA Linux's lack of **DSC**, not the connector, so it applies on both HDMI 2.1a and DP 1.4a. Drop to 3840×1080 if you want 240 Hz. See [Display Notes](#display-notes).
+   see [DLSS 5 Status](DLSS5.md#dlss-5-status-2026-09-05-corrected-same-day).
+3. Target **5120x1440 @ 120 Hz** — the ceiling is NVIDIA Linux's lack of **DSC**, not the connector, so it applies on both HDMI 2.1a and DP 1.4a. Drop to 3840×1080 if you want 240 Hz. See [Display Notes](COMPATIBILITY.md#display-notes).
 
 **Installing a Proton build without touching the Compatibility dropdown** (that dropdown is the CEF
 widget that trips the `steamwebhelper` crash). With Steam *running and fully loaded* — the URL is
