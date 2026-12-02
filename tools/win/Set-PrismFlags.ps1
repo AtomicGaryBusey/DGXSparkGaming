@@ -17,22 +17,24 @@ WHERE THE SETTINGS LIVE (measured on Windows 11 26H1, build 28000.3620)
   such as RUNASADMIN or WIN7RTM, so this script only ever adds or removes ARM64* tokens and
   preserves everything else it finds.
 
-WHERE THE FLAG NAMES COME FROM
-  Not from documentation: Microsoft documents what each setting does but not its registry
-  name. The 15 names below are the complete set of ARM64* strings in
-  C:\Windows\System32\acppage.dll, the Compatibility property page that writes them
-  (UTF-16 string scan, 2026-12-01). The meaning of each is matched to Microsoft Learn's
-  "Adjust emulation settings on Arm". Two are VERIFIED end to end (2026-12-01):
-    - the dialog writes that exact name (registry read back), AND
-    - this script, with no dialog involved, writes it in the dialog's exact "~ FLAG" format,
-      AND Prism honours it: ARM64ENABLESTRONGFLOAT turns x87prec.32's 64-bit-mantissa
-      failures into SDM-exact passes; ARM64SHOWAVX makes a 32-bit cpuidprobe report
-      XSAVE/OSXSAVE/AVX/AVX2. No restart or cache flush was needed: the next launch
-      picked up the change.
-  The rest are INFERRED from their names and are labelled so in -List output. Do not cite an
-  inferred meaning as fact; verify it the same way first: dialog read-back plus a probe
-  whose answer moves. A new Windows build can add or rename flags: re-scan acppage.dll after
-  an OS update.
+WHERE THE FLAG NAMES COME FROM, AND HOW EACH MEANING IS KNOWN
+  Microsoft documents what each setting does but not its registry name.
+  - Names: the 15 ARM64* strings in C:\Windows\System32\acppage.dll, the Compatibility page
+    (UTF-16 string scan, 2026-12-01). That is the complete set on build 28000.
+  - Meanings, ALL 15 CONFIRMED: tools/win/Survey-PrismDialog.ps1 drove the real dialog on
+    throwaway x86 and x64 copies, set exactly one option per round, applied it, and read the
+    registry back. Each option writes exactly one name, and each name is written by exactly
+    one option. The two names an earlier version marked ambiguous are
+    INTERNALSELFMODRESTRICTED = "Strict self-modifying code support" and
+    FASTSELFMODDISABLED = "Disable RWX page performance optimization". The dialog greys out
+    FORCEX86ONLY, SHOWAVX and CHPEDISABLED for x64 exes, and HIDEAVX for x86 exes; this script
+    warns if you write one anyway.
+  - Effect: two are also proven to change Prism's behaviour when written by THIS script, with
+    no dialog involved, on the next launch with no cache flush. ENABLESTRONGFLOAT makes
+    x87prec.32 and x87sw.32 SDM-exact; SHOWAVX makes a 32-bit cpuidprobe report
+    XSAVE/OSXSAVE/AVX/AVX2. The other 13 are proven to be what the dialog writes, which is a
+    claim about the name, not about what Prism then does.
+  A new Windows build can add or rename flags: re-run Survey-PrismDialog.ps1 after an OS update.
 
 USAGE
   .\Set-PrismFlags.ps1 -List                              # known flags, meanings, verified?
@@ -45,12 +47,18 @@ USAGE
   -AllUsers writes HKLM instead of HKCU (needs an elevated shell). -WhatIf previews.
   Unknown flag names are refused unless -Force, so a typo cannot silently do nothing.
   Flags may be comma-separated even under `pwsh -File` (which passes "A,B" as one string).
-  Paths are NOT split on commas, since a Windows filename may contain one: use a wildcard
-  or one call per path.
-TESTED 2026-12-01 on the RTX Spark, 14 cases on throwaway copies: show, add, idempotent add,
-  second flag, remove, set, clear (value deleted), unknown flag refused (exit 2, nothing
-  written), non-ARM64 name refused, -WhatIf writes nothing, missing file refused, an
-  unrelated WIN7RTM layer preserved through add and clear, wildcard set.
+  Paths may be too: -Path a.exe,b.exe. A path that names an existing file is always taken
+  literally, so a filename that really contains a comma (or [ ]) still works.
+TESTED 2026-12-01 on the RTX Spark, 25 cases on throwaway copies:
+  - basics: show, add, idempotent add, second flag, remove, set, clear (value deleted)
+  - refusals: unknown flag (exit 2, nothing written), non-ARM64 name, missing file, a comma
+    list with one missing file (nothing written)
+  - -WhatIf writes nothing
+  - an unrelated WIN7RTM layer preserved through add and clear
+  - paths: wildcard set, comma list, a real comma in a filename, [ ] in a filename, and a
+    decoy whose path matches [v1.2] as a wildcard keeping its own flag through a -Clear of
+    the bracketed exe
+  - a duplicate path written and shown once
 
 OUTPUT / EXIT
   One line per exe: "<path><TAB><flags>" after the change, read back from the registry.
@@ -86,34 +94,74 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-# name -> @(meaning, status). Status: VERIFIED = dialog set + registry read back on RTX Spark.
+# name -> @(exact dialog label, applies-to, status)
+#   applies-to: x86 / x64 / both, from whether the dialog enables the option for that exe type.
+#   status:     dialog = the real dialog writes exactly this name for exactly this option
+#                        (tools/win/Survey-PrismDialog.ps1, build 28000.3620, 2026-12-01;
+#                        evidence/2026-12-01-rtx-spark-day1/prism-dialog-survey.tsv)
+#               EFFECT = dialog-confirmed AND, set by this script, moves a probe's answer the
+#                        way Microsoft documents (evidence/2026-12-01-rtx-spark-day1/kit2/)
 $Known = [ordered]@{
-  # VERIFIED = (1) the dialog writes exactly this name, and (2) setting it with THIS script
-  # changes a probe's answer the way Microsoft documents (evidence/2026-12-01-rtx-spark-day1/).
-  'ARM64ENABLESTRONGFLOAT'         = @('Disable floating point optimization (x87 80-bit instead of 64-bit approximation)', 'VERIFIED: x87prec')
-  'ARM64SHOWAVX'                   = @('Show newer emulated CPU features (32-bit x86 apps: AVX/AVX2/BMI/FMA/F16C)', 'VERIFIED: cpuidprobe32')
-  'ARM64HIDEAVX'                   = @('Hide newer emulated CPU features (x64 apps)', 'inferred')
-  'ARM64FORCEX86ONLY'              = @('Hide x64 emulation capability (x86 apps see no x64)', 'inferred')
-  'ARM64JITCACHEDISABLED'          = @('Disable application cache', 'inferred')
-  'ARM64CHPEDISABLED'              = @('Disable hybrid execution mode (CHPE, x86 apps only)', 'inferred')
-  'ARM64MISCLIGHTWEIGHTFIXES'      = @('Additional lightweight emulation protections (ignore volatile metadata)', 'inferred')
-  'ARM64INTERNALSELFMODRESTRICTED' = @('Strict self-modifying code support OR disable RWX page optimization (one of the two)', 'AMBIGUOUS')
-  'ARM64FASTSELFMODDISABLED'       = @('Strict self-modifying code support OR disable RWX page optimization (the other one)', 'AMBIGUOUS')
-  'ARM64BARRIERSX87_SIMD_ATOMIC'   = @('Multi-core memory ordering: barriers on x87/SIMD/atomics (a stricter level)', 'inferred')
-  'ARM64BARRIERSSTRINGSTORES'      = @('Multi-core memory ordering: barriers on string stores (a stricter level)', 'inferred')
-  'ARM64SINGLECORESPECIFIC'        = @('Multi-core memory ordering: force single core', 'inferred')
-  'ARM64SAFEEMULATION'             = @('Preset: Safe', 'inferred')
-  'ARM64STRICTEXECUTION'           = @('Preset: Strict', 'inferred')
-  'ARM64VERYSTRICTEXECUTION'       = @('Preset: Very strict', 'inferred')
+  'ARM64FORCEX86ONLY'              = @('Hide x64 emulation capability', 'x86', 'dialog')
+  'ARM64SHOWAVX'                   = @('Show newer emulated CPU features', 'x86', 'EFFECT: cpuidprobe32')
+  'ARM64HIDEAVX'                   = @('Hide newer emulated CPU features', 'x64', 'dialog')
+  'ARM64JITCACHEDISABLED'          = @('Disable application cache', 'both', 'dialog')
+  'ARM64CHPEDISABLED'              = @('Disable hybrid execution mode', 'x86', 'dialog')
+  'ARM64MISCLIGHTWEIGHTFIXES'      = @('Additional lightweight emulation protections', 'both', 'dialog')
+  'ARM64INTERNALSELFMODRESTRICTED' = @('Strict self-modifying code support', 'both', 'dialog')
+  'ARM64FASTSELFMODDISABLED'       = @('Disable RWX page performance optimization', 'both', 'dialog')
+  'ARM64ENABLESTRONGFLOAT'         = @('Disable floating point optimization (x87 80-bit)', 'both', 'EFFECT: x87prec, x87sw')
+  'ARM64SAFEEMULATION'             = @('Emulation settings group: Safe emulation', 'both', 'dialog')
+  'ARM64STRICTEXECUTION'           = @('Emulation settings group: Strict execution', 'both', 'dialog')
+  'ARM64VERYSTRICTEXECUTION'       = @('Emulation settings group: Very strict execution', 'both', 'dialog')
+  'ARM64BARRIERSX87_SIMD_ATOMIC'   = @('Multi-core settings: Strict multi-core operation', 'both', 'dialog')
+  'ARM64BARRIERSSTRINGSTORES'      = @('Multi-core settings: Very strict multi-core operation', 'both', 'dialog')
+  'ARM64SINGLECORESPECIFIC'        = @('Multi-core settings: Force single-core operation', 'both', 'dialog')
 }
 
 if ($List) {
-  foreach ($k in $Known.Keys) { "{0,-32} {1,-20} {2}" -f $k, $Known[$k][1], $Known[$k][0] }
+  "{0,-32} {1,-5} {2,-22} {3}" -f 'FLAG', 'FOR', 'CONFIRMED BY', 'DIALOG OPTION'
+  foreach ($k in $Known.Keys) { "{0,-32} {1,-5} {2,-22} {3}" -f $k, $Known[$k][1], $Known[$k][2], $Known[$k][0] }
+  ''
+  'The dialog itself writes nothing for "Default" group, "Fast" multi-core, or "Use advanced settings"'
+  'alone: those are the defaults. dialog = name<->option proven; EFFECT = also proven to change behaviour.'
   exit 0
 }
 
-$hive = if ($AllUsers) { 'HKLM:' } else { 'HKCU:' }
-$key  = "$hive\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"
+# PE machine of an exe: 'x86', 'x64', or $null (not a PE / unreadable). Used only to WARN
+# when a flag the dialog greys out for that architecture is written anyway.
+function Get-PeArch([string]$f) {
+  try {
+    $fs = [IO.File]::OpenRead($f)
+    try {
+      $br = New-Object IO.BinaryReader($fs)
+      if ($br.ReadUInt16() -ne 0x5A4D) { return $null }
+      $fs.Position = 0x3C; $pe = $br.ReadInt32()
+      if ($pe -lt 0 -or $pe + 6 -gt $fs.Length) { return $null }
+      $fs.Position = $pe
+      if ($br.ReadUInt32() -ne 0x00004550) { return $null }
+      switch ($br.ReadUInt16()) { 0x014C { 'x86' } 0x8664 { 'x64' } default { $null } }
+    } finally { $fs.Dispose() }
+  } catch { return $null }
+}
+
+# Registry access goes through .NET RegistryKey, NOT Get-/Set-/Remove-ItemProperty: those treat
+# -Name as a WILDCARD pattern, and these value names are file paths. Measured 2026-12-01: for
+# "Game [v1.2].exe" the write landed but the read-back missed it, and -Clear could have deleted
+# the flags of a DIFFERENT exe whose path matched the [v1.2] character class.
+$subkey = 'Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
+$root   = if ($AllUsers) { [Microsoft.Win32.Registry]::LocalMachine } else { [Microsoft.Win32.Registry]::CurrentUser }
+function Read-Layer([string]$name) {
+  $k = $root.OpenSubKey($subkey, $false); if (-not $k) { return $null }
+  try { return $k.GetValue($name, $null) } finally { $k.Dispose() }
+}
+function Write-Layer([string]$name, [string]$data) {    # $null/'' deletes the value
+  $k = $root.CreateSubKey($subkey, $true)
+  try {
+    if ([string]::IsNullOrEmpty($data)) { $k.DeleteValue($name, $false) }
+    else { $k.SetValue($name, $data, [Microsoft.Win32.RegistryValueKind]::String) }
+  } finally { $k.Dispose() }
+}
 
 # Refusals go to stderr and exit 2. Not Write-Error: under $ErrorActionPreference='Stop' it
 # terminates first, and the script would exit 1, which means "read-back mismatch" here.
@@ -137,17 +185,32 @@ function Test-Flags([string[]]$names) {
 # (Loop variable is NOT $set: PowerShell names are case-insensitive, so it would overwrite -Set.)
 foreach ($grp in @($Add, $Remove, $Set)) { if ($grp) { Test-Flags $grp } }
 
-# Expand wildcards; every target must be an existing file, recorded by its full path,
-# because that full path IS the registry value name.
-$targets = @()
-foreach ($p in $Path) {
+# Resolve targets. Every one must be an existing file, recorded by its full path, because that
+# full path IS the registry value name. In order:
+#   1. An argument naming an existing file is taken LITERALLY. That covers a filename containing
+#      a comma, and one containing [ ] (wildcard syntax to -Path, so "Game [v1.2].exe" used to fail).
+#   2. Otherwise, an argument containing commas is a list: `pwsh -File` passes "-Path a.exe,b.exe"
+#      as ONE string, so split it and resolve each piece.
+#   3. Otherwise it is a path or wildcard pattern.
+# Duplicates (e.g. a file named twice, or by a pattern and by name) are written once.
+function Resolve-One([string]$p) {
+  if (Test-Path -LiteralPath $p -PathType Leaf) { return @((Get-Item -LiteralPath $p).FullName) }
   $hits = @(Get-Item -Path $p -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer })
   if (-not $hits) { Stop-Usage "no such file: $p" }
-  $targets += $hits.FullName
+  return @($hits.FullName)
 }
+$targets = @()
+foreach ($p in $Path) {
+  if (-not (Test-Path -LiteralPath $p -PathType Leaf) -and $p.Contains(',')) {
+    foreach ($q in ($p -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) { $targets += Resolve-One $q }
+  } else {
+    $targets += Resolve-One $p
+  }
+}
+$targets = @($targets | Select-Object -Unique)
 
 function Get-Tokens([string]$exe) {
-  $v = (Get-ItemProperty -Path $key -Name $exe -ErrorAction SilentlyContinue).$exe
+  $v = Read-Layer $exe
   if ($null -eq $v) { return @{ Prefix = '~'; Tokens = @() } }
   $parts = @($v.Trim() -split '\s+' | Where-Object { $_ })
   $prefix = if ($parts.Count -and $parts[0] -eq '~') { '~' } else { '' }
@@ -169,15 +232,21 @@ foreach ($exe in $targets) {
   $want = @($want)
 
   if ($PSCmdlet.ParameterSetName -ne 'Show') {
+    # Warn (do not refuse) when the dialog would grey the option out for this exe's arch.
+    $peArch = Get-PeArch $exe
+    foreach ($f in $want) {
+      if ($Known.Contains($f) -and $peArch -and $Known[$f][1] -ne 'both' -and $Known[$f][1] -ne $peArch) {
+        Write-Warning "$f is a $($Known[$f][1])-only option in the dialog, but $exe is $peArch; Prism probably ignores it."
+      }
+    }
     $tokens = @($other + $want)
     $changed = (($arm -join ' ') -ne ($want -join ' '))
     if ($changed -and $PSCmdlet.ShouldProcess($exe, "Prism flags: [$($arm -join ' ')] -> [$($want -join ' ')]")) {
-      if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
       if ($tokens.Count -eq 0) {
-        Remove-ItemProperty -Path $key -Name $exe -ErrorAction SilentlyContinue
+        Write-Layer $exe $null
       } else {
         $prefix = if ($cur.Prefix) { $cur.Prefix } else { '~' }
-        Set-ItemProperty -Path $key -Name $exe -Value (($prefix + ' ' + ($tokens -join ' ')).Trim()) -Type String
+        Write-Layer $exe (($prefix + ' ' + ($tokens -join ' ')).Trim())
       }
     }
     # Read back from the registry rather than trusting the write.
