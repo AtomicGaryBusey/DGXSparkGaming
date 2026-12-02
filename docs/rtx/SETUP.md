@@ -22,6 +22,7 @@ with another result taken under the same ones.
 | Windows build | Prism changes with Windows updates | `(Get-CimInstance Win32_OperatingSystem).BuildNumber` plus `UBR` from `HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion` |
 | Power plan | Shared CPU+GPU power envelope | `powercfg /getactivescheme` |
 | AC or battery | Same reason | `(Get-CimInstance Win32_Battery).BatteryStatus` (2 = on AC) |
+| **Dynamic refresh rate** (Settings → Display → Advanced display) | When it's on, the desktop mode is "60 Hz or 120 Hz" and games see **60 Hz**: vsync locks to 60, and frame generation that requires ≥120 Hz turns itself off. Found on Skyrim, 2026-12-02 | the Settings page; `Get-CimInstance Win32_VideoController` is **not** reliable here |
 | Resolution / display | As on DGX | the game's own settings |
 
 A Windows-side launcher that records all of these automatically, the counterpart of the DGX's

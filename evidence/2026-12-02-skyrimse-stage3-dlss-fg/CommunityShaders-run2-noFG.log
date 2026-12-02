@@ -1,0 +1,553 @@
+[09:56:46.721] [31832] [I] CommunityShaders v2-0-1-0
+[09:56:46.721] [31832] [I] Community Shaders 2.0.1 | branch: (detached) | describe: b4ad52aa3-dirty | hash: b4ad52aa3 (dirty)
+[09:56:46.926] [31832] [I] [I18n] Loaded 5667 keys from 'c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Translations\en.json'
+[09:56:46.927] [31832] [I] [I18n] Initialized. Locale: en  |  10 available locale(s)  |  5667 fallback keys
+[09:56:46.930] [31832] [I] Applied user settings from: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\SettingsUser.json
+[09:56:46.930] [31832] [I] Discovered 0 Baseline files
+[09:56:46.931] [31832] [I] Loading core settings
+[09:56:46.931] [31832] [I] Loading 'Disable at Boot' settings
+[09:56:46.931] [31832] [I] Loading Feature: 'TruePBR'
+[09:56:46.931] [31832] [I] TruePBR.ini 1-3-0 successfully loaded
+[09:56:46.931] [31832] [I] Loading True PBR settings
+[09:56:46.931] [31832] [I] Loading Feature: 'VolumetricShadows'
+[09:56:46.931] [31832] [I] VolumetricShadows.ini 2-1-2 successfully loaded
+[09:56:46.931] [31832] [I] Loading default settings for Volumetric Shadows
+[09:56:46.931] [31832] [I] Loading Feature: 'GrassLighting'
+[09:56:46.931] [31832] [I] GrassLighting.ini 2-2-0 successfully loaded
+[09:56:46.931] [31832] [I] Loading Grass Lighting settings
+[09:56:46.932] [31832] [I] Loading Feature: 'GrassCollision'
+[09:56:46.932] [31832] [I] GrassCollision.ini 3-2-2 successfully loaded
+[09:56:46.932] [31832] [I] Loading Grass Collision settings
+[09:56:46.932] [31832] [I] Loading Feature: 'GrassOptimizations'
+[09:56:46.932] [31832] [I] GrassOptimizations.ini failed to load, feature disabled
+[09:56:46.932] [31832] [I] Loading Feature: 'ScreenSpaceShadows'
+[09:56:46.932] [31832] [I] ScreenSpaceShadows.ini 2-2-1 successfully loaded
+[09:56:46.932] [31832] [I] Loading Screen Space Shadows settings
+[09:56:46.932] [31832] [I] Loading Feature: 'ExtendedMaterials'
+[09:56:46.932] [31832] [I] ExtendedMaterials.ini 1-5-1 successfully loaded
+[09:56:46.932] [31832] [I] Loading Extended Materials settings
+[09:56:46.932] [31832] [I] Loading Feature: 'WetnessEffects'
+[09:56:46.932] [31832] [I] WetnessEffects.ini failed to load, feature disabled
+[09:56:46.932] [31832] [I] Loading Feature: 'LightLimitFix'
+[09:56:46.932] [31832] [I] LightLimitFix.ini 3-5-0 successfully loaded
+[09:56:46.932] [31832] [I] Loading Light Limit Fix settings
+[09:56:46.932] [31832] [I] Loading Feature: 'DynamicCubemaps'
+[09:56:46.932] [31832] [I] DynamicCubemaps.ini 2-6-2 successfully loaded
+[09:56:46.932] [31832] [I] Loading Dynamic Cubemaps settings
+[09:56:46.932] [31832] [I] Loading Feature: 'CloudShadows'
+[09:56:46.932] [31832] [I] CloudShadows.ini 1-6-0 successfully loaded
+[09:56:46.932] [31832] [I] Loading Cloud Shadows settings
+[09:56:46.932] [31832] [I] Loading Feature: 'WaterEffects'
+[09:56:46.932] [31832] [I] WaterEffects.ini 1-3-2 successfully loaded
+[09:56:46.932] [31832] [I] Loading default settings for Water Effects
+[09:56:46.932] [31832] [I] Loading Feature: 'PerformanceOverlay'
+[09:56:46.932] [31832] [I] PerformanceOverlay.ini 1-4-0 successfully loaded
+[09:56:46.932] [31832] [I] Loading Performance Overlay settings
+[09:56:46.932] [31832] [I] Loading Feature: 'SubsurfaceScattering'
+[09:56:46.932] [31832] [I] SubsurfaceScattering.ini 3-3-2 successfully loaded
+[09:56:46.932] [31832] [I] Loading Subsurface Scattering settings
+[09:56:46.932] [31832] [I] Loading Feature: 'TerrainShadows'
+[09:56:46.932] [31832] [I] TerrainShadows.ini 1-3-0 successfully loaded
+[09:56:46.932] [31832] [I] Loading Terrain Shadows settings
+[09:56:46.932] [31832] [I] Loading Feature: 'ScreenSpaceGI'
+[09:56:46.932] [31832] [I] ScreenSpaceGI.ini failed to load, feature disabled
+[09:56:46.932] [31832] [I] Loading Feature: 'Skylighting'
+[09:56:46.932] [31832] [I] Skylighting.ini failed to load, feature disabled
+[09:56:46.933] [31832] [I] Loading Feature: 'SkySync'
+[09:56:46.933] [31832] [I] SkySync.ini 1-4-1 successfully loaded
+[09:56:46.933] [31832] [I] Loading Sky Sync settings
+[09:56:46.933] [31832] [I] Loading Feature: 'TerrainBlending'
+[09:56:46.933] [31832] [I] TerrainBlending.ini failed to load, feature disabled
+[09:56:46.933] [31832] [I] Loading Feature: 'TerrainHelper'
+[09:56:46.933] [31832] [I] TerrainHelper.ini failed to load, feature disabled
+[09:56:46.933] [31832] [I] Loading Feature: 'VolumetricLighting'
+[09:56:46.933] [31832] [I] VolumetricLighting.ini 1-1-0 successfully loaded
+[09:56:46.933] [31832] [I] Loading Volumetric Lighting settings
+[09:56:46.933] [31832] [I] Loading Feature: 'ViewAtmosphere'
+[09:56:46.933] [31832] [I] ViewAtmosphere.ini 1-0-1 successfully loaded
+[09:56:46.933] [31832] [I] Loading Atmosphere and Fog settings
+[09:56:46.933] [31832] [I] Loading Feature: 'LODBlending'
+[09:56:46.933] [31832] [I] LODBlending.ini 1-0-0 successfully loaded
+[09:56:46.933] [31832] [I] Loading LOD Blending settings
+[09:56:46.933] [31832] [I] Loading Feature: 'HairSpecular'
+[09:56:46.933] [31832] [I] HairSpecular.ini failed to load, feature disabled
+[09:56:46.933] [31832] [I] Loading Feature: 'InteriorSun'
+[09:56:46.933] [31832] [I] InteriorSun.ini 1-0-2 successfully loaded
+[09:56:46.933] [31832] [I] Loading Interior Sun settings
+[09:56:46.933] [31832] [I] Loading Feature: 'ProceduralSun'
+[09:56:46.933] [31832] [I] ProceduralSun.ini 1-0-0 successfully loaded
+[09:56:46.933] [31832] [I] Loading Procedural Sun settings
+[09:56:46.933] [31832] [I] Loading Feature: 'TerrainVariation'
+[09:56:46.933] [31832] [I] TerrainVariation.ini failed to load, feature disabled
+[09:56:46.933] [31832] [I] Loading Feature: 'ImageBasedLighting'
+[09:56:46.933] [31832] [I] ImageBasedLighting.ini 1-5-0 successfully loaded
+[09:56:46.933] [31832] [I] Loading Image Based Lighting settings
+[09:56:46.933] [31832] [I] Loading Feature: 'ExtendedTranslucency'
+[09:56:46.933] [31832] [I] ExtendedTranslucency.ini 1-0-0 successfully loaded
+[09:56:46.933] [31832] [I] Loading Extended Translucency settings
+[09:56:46.933] [31832] [I] Loading Feature: 'Upscaling'
+[09:56:46.933] [31832] [I] Upscaling.ini 1-4-0 successfully loaded
+[09:56:46.933] [31832] [I] Loading Upscaling settings
+[09:56:46.934] [31832] [I] Loading Feature: 'DeveloperTools'
+[09:56:46.934] [31832] [I] DeveloperTools.ini 1-0-0 successfully loaded
+[09:56:46.934] [31832] [I] Loading Developer Tools settings
+[09:56:46.934] [31832] [I] Loading Feature: 'CSEditor'
+[09:56:46.934] [31832] [I] CSEditor.ini 2-1-0 successfully loaded
+[09:56:46.934] [31832] [I] Loading default settings for CS Editor
+[09:56:46.934] [31832] [I] Loading Feature: 'SceneManager'
+[09:56:46.934] [31832] [I] SceneManager.ini 1-0-0 successfully loaded
+[09:56:46.934] [31832] [I] Loading Feature: 'Screenshot'
+[09:56:46.934] [31832] [I] Screenshot.ini 1-4-1 successfully loaded
+[09:56:46.934] [31832] [I] Loading Screenshot settings
+[09:56:46.934] [31832] [I] Loading Feature: 'LinearLighting'
+[09:56:46.934] [31832] [I] LinearLighting.ini 1-3-0 successfully loaded
+[09:56:46.934] [31832] [I] Loading Linear Lighting settings
+[09:56:46.934] [31832] [I] Loading Feature: 'Effects11'
+[09:56:46.934] [31832] [I] Effects11.ini failed to load, feature disabled
+[09:56:46.934] [31832] [I] Loading Feature: 'RainRefraction'
+[09:56:46.934] [31832] [I] RainRefraction.ini 1-0-0 successfully loaded
+[09:56:46.934] [31832] [I] Loading Rain Refraction settings
+[09:56:46.934] [31832] [I] Loading Feature: 'UnifiedWater'
+[09:56:46.934] [31832] [I] UnifiedWater.ini 1-0-0 successfully loaded
+[09:56:46.934] [31832] [I] Loading default settings for Unified Water
+[09:56:46.934] [31832] [I] Loading Feature: 'HorizonFix'
+[09:56:46.934] [31832] [I] HorizonFix.ini 1-1-0 successfully loaded
+[09:56:46.934] [31832] [I] Loading Horizon Fix settings
+[09:56:46.934] [31832] [I] Loading Feature: 'TreeWind'
+[09:56:46.934] [31832] [I] TreeWind.ini failed to load, feature disabled
+[09:56:46.934] [31832] [I] Loading Feature: 'ExponentialHeightFog'
+[09:56:46.934] [31832] [I] ExponentialHeightFog.ini failed to load, feature disabled
+[09:56:46.934] [31832] [I] Loading Feature: 'HDRDisplay'
+[09:56:46.934] [31832] [I] HDRDisplay.ini failed to load, feature disabled
+[09:56:46.934] [31832] [I] Loading Feature: 'PhysicalSky'
+[09:56:46.934] [31832] [I] PhysicalSky.ini failed to load, feature disabled
+[09:56:46.934] [31832] [I] Loading Feature: 'Skin'
+[09:56:46.934] [31832] [I] Skin.ini failed to load, feature disabled
+[09:56:46.934] [31832] [I] Loading Feature: 'PostProcessing'
+[09:56:46.934] [31832] [I] PostProcessing.ini failed to load, feature disabled
+[09:56:46.934] [31832] [I] Loading Feature: 'ProceduralAurora'
+[09:56:46.934] [31832] [I] ProceduralAurora.ini failed to load, feature disabled
+[09:56:46.935] [31832] [I] Loading Settings Complete
+[09:56:46.935] [31832] [I] No active theme preset set; skipping preset load
+[09:56:46.935] [31832] [I] Ensured themes directory exists: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[09:56:46.935] [31832] [I] Theme files already exist, skipping default creation
+[09:56:46.935] [31832] [I] Checking base themes directory: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[09:56:46.935] [31832] [I] Base themes directory exists, added to search paths
+[09:56:46.935] [31832] [I] Data path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data
+[09:56:46.935] [31832] [I] Parent path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition
+[09:56:46.935] [31832] [I] Checking MO2 Overwrite path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\overwrite\SKSE\Plugins\CommunityShaders\Themes
+[09:56:46.935] [31832] [I] MO2 Overwrite themes directory does not exist
+[09:56:46.935] [31832] [I] Discovering themes in 1 directories
+[09:56:46.935] [31832] [I] Searching for themes in: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\Themes
+[09:56:46.936] [31832] [I] Discovered theme: Default (Default Dark)
+[09:56:46.936] [31832] [I] Discovered theme: DragonBlood (Dragon Blood)
+[09:56:46.937] [31832] [I] Discovered theme: DwemerBronze (Dwemer Bronze)
+[09:56:46.937] [31832] [I] Discovered theme: HighContrast (High Contrast)
+[09:56:46.938] [31832] [I] Discovered theme: Light (Default Light)
+[09:56:46.938] [31832] [I] Discovered theme: NordicFrost (Nordic Frost)
+[09:56:46.938] [31832] [I] Theme discovery complete. Found 6 themes
+[09:56:46.939] [31832] [I] Hooking CreateDXGIFactory
+[09:56:46.939] [31832] [I] Calling feature Load methods
+[09:56:46.948] [31832] [I] [Deferred] Installed hooks
+[09:56:46.948] [31832] [I] Hooking BSImageSpace::Init::IBLF
+[09:56:46.948] [31832] [I] Hooking BSInputDeviceManager::PollInputDevices
+[09:56:46.948] [31832] [I] Hooking BSShader::LoadShaders
+[09:56:46.948] [31832] [I] Hooking BSShader::BeginTechnique
+[09:56:46.948] [31832] [I] Hooking BSGraphics::SetDirtyStates
+[09:56:46.948] [31832] [I] Hooking BSGraphics::Renderer::InitD3D
+[09:56:46.948] [31832] [I] Hooking WndProcHandler
+[09:56:46.948] [31832] [I] Hooking BSShaderRenderTargets::Create
+[09:56:46.948] [31832] [I] Hooking BSShaderRenderTargets::Create::CreateRenderTarget(s)
+[09:56:46.949] [31832] [I] Hooking BSImagespaceShader
+[09:56:46.949] [31832] [I] Installing legacy image-space shader contract adapters
+[09:56:46.949] [31832] [I] Installed legacy AlphaBlend bounds-to-extents adapter
+[09:56:46.949] [31832] [I] Installed legacy shadow bounds-to-extents adapter
+[09:56:46.949] [31832] [I] Installed legacy jitter-preservation and State::SetCameraData adapters
+[09:56:46.949] [31832] [I] Installed legacy Skyrim 1.7 FullScreenBlur CPU chain
+[09:56:46.949] [31832] [I] Installed legacy ShadowSceneNode 1.7 tail initialization
+[09:56:46.949] [31832] [I] Hooking BSComputeShader
+[09:56:46.949] [31832] [I] Hooking Renderer::DispatchCSShader
+[09:56:46.949] [31832] [I] Hooking TESWaterReflections::Update_Actor::GetLOSPosition for Sky Reflection Fix
+[09:56:46.949] [31832] [I] Hooking weather extensions
+[09:56:46.950] [31832] [I] Hooking MenuManager::DrawInterfaceStart for menu TAA
+[09:56:46.950] [31832] [I] Installing SetupGeometry hooks
+[09:56:46.950] [31832] [I] Installing post-processing hooks
+[09:56:46.950] [31832] [I] Patching BSLightingShader::SetupGeometry::updateEyePosition
+[09:56:46.950] [31832] [I] [EditorIDCache] Installed
+[09:56:46.950] [31832] [I] [Engine Fixes] Installed Effect Shader No Decals Fix
+[09:56:46.950] [31832] [I] [Engine Fixes] Empty Overlay Cull Fix skips skinned SrcAlpha/InvSrcAlpha shapes whose diffuse is textures\actors\character\overlays\default.dds
+[09:56:46.950] [31832] [I] [Engine Fixes] Installed Empty Overlay Cull Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed Landscape Seams Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed LOD Blend Ring Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed Light List Search Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed Shadowmap Cascade Culling Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed Shadowmap Cascade Rasterizer Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed Sun Shadow Mask Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed Sun Occlusion Poll Fix
+[09:56:46.951] [31832] [I] [Engine Fixes] Installed Water Reflection Cubemap Fix
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BGSTextureSet
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BSLightingShaderProperty
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BSLightingShader
+[09:56:46.951] [31832] [I] [TruePBR] Hooking TESLandTexture
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BSTempEffectSimpleDecal
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BSTempEffectGeometryDecal
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BSGrassShaderProperty
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BSGrassShader
+[09:56:46.951] [31832] [I] [TruePBR] Hooking TESObjectSTAT
+[09:56:46.951] [31832] [I] [TruePBR] Hooking TESObjectLAND
+[09:56:46.951] [31832] [I] [TruePBR] Hooking BSLightingShader::SetupMaterial
+[09:56:46.952] [31832] [I] [GRASS COLLISION] Installed hooks
+[09:56:46.952] [31832] [I] [LLF] Particle lights config conflict policy: first-win
+[09:56:46.952] [31832] [I] [LLF] Loading particle lights configs
+[09:56:46.952] [31832] [I] [LLF] 5 matching inis found
+[09:56:46.952] [31832] [I] [LLF] loading ini: Data\ParticleLights\black.ini
+[09:56:46.952] [31832] [I] [LLF] loading ini: Data\ParticleLights\enblightglow.ini
+[09:56:46.952] [31832] [I] [LLF] loading ini: Data\ParticleLights\fxglowenb.ini
+[09:56:46.952] [31832] [I] [LLF] loading ini: Data\ParticleLights\glowsoft01_enbl.ini
+[09:56:46.952] [31832] [I] [LLF] loading ini: Data\ParticleLights\po3_fullalpha.ini
+[09:56:46.952] [31832] [I] [LLF] Installed hooks
+[09:56:46.952] [31832] [I] [LLF] Installed light attach gate
+[09:56:46.952] [31832] [I] [Cloud Shadows] Installed hooks
+[09:56:46.952] [31832] [I] [SSS] Installed hooks
+[09:56:46.952] [31832] [I] [Terrain Shadows] Installed console time-change hook
+[09:56:46.952] [31832] [I] [Terrain Shadows] Installed Papyrus GameHour change hook
+[09:56:46.953] [31832] [I] [Sky Sync] Installed hooks
+[09:56:46.953] [31832] [I] [Interior Sun] Installed hooks
+[09:56:46.953] [31832] [I] [ExtendedTranslucency] Installed hooks - BSLightingShader_SetupGeometry
+[09:56:46.953] [31832] [I] [Upscaling] Installed hooks
+[09:56:46.984] [31832] [I] [CSEditor] Weather lock hooked 2 SetWeather and 3 ForceWeather call sites
+[09:56:46.984] [31832] [I] [Unified Water] Installed hooks
+[09:56:46.984] [31832] [I] [Horizon Fix] HorizonFix plugin not detected, compatibility disabled
+[09:56:46.993] [31832] [I] Validating True PBR
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Volumetric Shadows
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Grass Lighting
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Grass Collision
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Grass Optimizations
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Screen Space Shadows
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Extended Materials
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Wetness Effects
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Light Limit Fix
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Dynamic Cubemaps
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Cloud Shadows
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Water Effects
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Performance Overlay
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Subsurface Scattering
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Terrain Shadows
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Screen Space GI
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Skylighting
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Sky Sync
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Terrain Blending
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Terrain Helper
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Volumetric Lighting
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating Atmosphere and Fog
+[09:56:46.993] [31832] [I] Installed version and cached version match.
+[09:56:46.993] [31832] [I] Cached feature is valid
+[09:56:46.993] [31832] [I] Validating LOD Blending
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Hair Specular
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Interior Sun
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Procedural Sun
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Terrain Variation
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Image Based Lighting
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Extended Translucency
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Upscaling
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Developer Tools
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating CS Editor
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Scene Manager
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Screenshot
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Linear Lighting
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Effects11
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Rain Refraction
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Unified Water
+[09:56:46.994] [31832] [I] Installed version and cached version match.
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Horizon Fix
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Tree Wind
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Exponential Height Fog
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating HDR Display
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Physical Sky
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Advanced Skin
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Post Processing
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Validating Procedural Aurora
+[09:56:46.994] [31832] [I] Cached feature is valid
+[09:56:46.994] [31832] [I] Using disk cache
+[09:56:49.080] [31832] [I] [Streamline] Interposer loaded at address: 0x7ffe5f550000
+[09:56:49.094] [31832] [I] [Streamline] nvngx_dlss.dll version: 310.5.2
+[09:56:49.094] [31832] [I] [Streamline] sl.common.dll version: 2.10.3
+[09:56:49.094] [31832] [I] [Streamline] sl.dlss.dll version: 2.10.3
+[09:56:49.094] [31832] [I] [Streamline] sl.interposer.dll version: 2.10.3
+[09:56:49.094] [31832] [I] [Streamline] sl.pcl.dll version: 2.10.3
+[09:56:49.094] [31832] [I] [Streamline] sl.reflex.dll version: 2.10.3
+[09:56:49.094] [31832] [I] [Streamline] Initializing Streamline
+[09:56:49.094] [31832] [I] [Streamline] Plugin search path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\Shaders\Upscaling\Streamline
+[09:56:50.352] [31832] [I] [Streamline] Successfully initialized Streamline
+[09:56:50.364] [31832] [I] [FidelityFX] amd_fidelityfx_framegeneration_dx12.dll version: 4.0.0
+[09:56:50.364] [31832] [I] [FidelityFX] amd_fidelityfx_loader_dx12.dll version: 2.2.0
+[09:56:50.364] [31832] [I] [FidelityFX] Loader DLL loaded successfully from plugin directory
+[09:56:50.364] [31832] [I] [FidelityFX] Frame generation DLL found and available
+[09:56:51.716] [31832] [I] [Streamline] Checking features
+[09:56:51.719] [31832] [I] [Streamline] DLSS feature is loaded
+[09:56:51.721] [31832] [I] [Streamline] Reflex feature is loaded
+[09:56:51.721] [31832] [I] [Streamline] PCL feature is loaded
+[09:56:51.721] [31832] [I] [Streamline] Newer RTX GPU detected, DLSS 4.5 will be used instead of DLSS 4.0
+[09:56:51.721] [31832] [I] [Streamline] DLSS is available
+[09:56:51.721] [31832] [I] [Streamline] Reflex is available
+[09:56:51.721] [31832] [I] [Streamline] PCL is available
+[09:56:51.722] [31832] [I] [Streamline] Reflex runtime controls are available
+[09:56:51.722] [31832] [I] [Streamline] PCL marker interface is available
+[09:56:51.735] [31832] [I] [TypedUAVLoad] Probing per-format UAV typed-load support:
+[09:56:51.735] [31832] [I] [TypedUAVLoad] R11G11B10_FLOAT — supported (Dynamic Cubemaps (envCapture/Raw/Position) — non-HDR)
+[09:56:51.735] [31832] [I] [TypedUAVLoad] R16G16B16A16_FLOAT — supported (Dynamic Cubemaps (HDR), Skylighting outProbeArray)
+[09:56:51.735] [31832] [I] [TypedUAVLoad] R16G16B16A16_UNORM — supported (Grass Collision (collisionTexture))
+[09:56:51.735] [31832] [I] [TypedUAVLoad] R16G16_UNORM — supported (Terrain Shadows (RWTexShadowHeights))
+[09:56:51.735] [31832] [I] [TypedUAVLoad] R8G8B8A8_UNORM — supported (HDR Display UI brightness (uiTexture))
+[09:56:51.735] [31832] [I] [TypedUAVLoad] R8_UINT — supported (Skylighting accumulation frames (outAccumFramesArray))
+[09:56:51.735] [31832] [I] [TypedUAVLoad] R16_FLOAT — supported (Vanilla volumetric lighting density (DensityRW))
+[09:56:51.744] [31832] [I] Shader content store: 1211 blobs, 52 MB at c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\ShaderCache\ContentStore, trimmed 0 entries
+[09:56:51.769] [31832] [I] Blackreach.Terrain.HeightMap.-7.-8.7.12.-284.861.dds loaded.
+[09:56:51.769] [31832] [I] ccBGSSSE067DeadlandsWorld.Terrain.HeightMap.-6.-4.4.7.-140.353.dds loaded.
+[09:56:51.769] [31832] [I] ccKRTSSE001QNWorld.Terrain.HeightMap.-3.-4.2.2.-972.265.dds loaded.
+[09:56:51.769] [31832] [I] DeepwoodRedoubtWorld.Terrain.HeightMap.-39.15.-27.24.-618.472.dds loaded.
+[09:56:51.769] [31832] [I] DLC01FalmerValley.Terrain.HeightMap.-16.-13.10.13.-530.2212.dds loaded.
+[09:56:51.769] [31832] [I] DLC01SoulCairn.Terrain.HeightMap.-52.-43.30.44.-188.245.dds loaded.
+[09:56:51.769] [31832] [I] DLC1HunterHQWorld.Terrain.HeightMap.-31.-8.3.5.-662.308.dds loaded.
+[09:56:51.769] [31832] [I] DLC2ApocryphaWorld.Terrain.HeightMap.-6.-1.7.9.-250.-206.dds loaded.
+[09:56:51.769] [31832] [I] DLC2SolstheimWorld.Terrain.HeightMap.-64.-64.127.127.-1024.6342.dds loaded.
+[09:56:51.769] [31832] [I] JaphetsFollyWorld.Terrain.HeightMap.-7.-6.6.6.-210.163.dds loaded.
+[09:56:51.769] [31832] [I] MarkarthWorld.Terrain.HeightMap.-48.-3.-31.5.-3375.2609.dds loaded.
+[09:56:51.769] [31832] [I] SkuldafnWorld.Terrain.HeightMap.40.-21.62.-1.-285.1876.dds loaded.
+[09:56:51.769] [31832] [I] Sovngarde.Terrain.HeightMap.-23.-32.34.40.-1331.4715.dds loaded.
+[09:56:51.769] [31832] [I] Tamriel.Terrain.HeightMap.-57.-43.61.50.-4629.4924.dds loaded.
+[09:56:51.775] [31832] [I] [RCAS] Creating resources
+[09:56:51.785] [31832] [I] [SceneSettings] Loading user settings from: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\SceneSettings\SceneManager.json
+[09:56:51.785] [31832] [I] [SceneSettings] SceneManager.json not found at c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\CommunityShaders\SceneSettings\SceneManager.json
+[09:56:51.803] [31832] [I] [Rain Refraction] Loaded raindrop texture: Data\Shaders\RainRefraction\Raindrops.png (32x32, BC7, 6 mips)
+[09:56:51.804] [31832] [I] Calling original Init3D
+[09:56:51.805] [31832] [I] Accessing render device information
+[09:56:51.805] [31832] [I] Detouring virtual function tables
+[09:56:51.805] [31832] [I] [Hooks] ARM64 host detected: D3D/DXGI virtual functions are hooked by vtable slot swap, not Detours
+[09:56:51.805] [31832] [W] [Hooks] Detours could not patch virtual slot 13 (error 50); swapped the vtable slot in place
+[09:56:51.805] [31832] [W] [Hooks] Detours could not patch virtual slot 8 (error 50); swapped the vtable slot in place
+[09:56:51.805] [31832] [W] [Hooks] Detours could not patch virtual slot 35 (error 50); swapped the vtable slot in place
+[09:56:51.805] [31832] [W] [Hooks] Detours could not patch virtual slot 8 (error 50); swapped the vtable slot in place
+[09:56:51.805] [31832] [W] [Hooks] Detours could not patch virtual slot 23 (error 50); swapped the vtable slot in place
+[09:56:51.805] [31832] [W] [Hooks] Detours could not patch virtual slot 14 (error 50); swapped the vtable slot in place
+[09:56:51.805] [31832] [W] [Hooks] Detours could not patch virtual slot 15 (error 50); swapped the vtable slot in place
+[09:56:51.805] [31832] [I] Loaded theme: Default (Default Dark)
+[09:56:51.806] [31832] [I] Applied Default.json theme immediately after ImGui context creation
+[09:56:51.814] [31832] [W] [I18n] No supplemental CJK font path candidates for locale display 'es': Español
+[09:56:51.814] [31832] [W] [I18n] No supplemental CJK font path candidates for locale display 'fr': Français
+[09:56:51.831] [31832] [I] [I18n] Rebuilt font atlas with locale glyph support for 'en'
+[09:56:51.844] [31832] [I] InitializeMenuIcons: Loading icons from base path: c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\Interface\CommunityShaders\Icons\
+[09:56:51.920] [31832] [I] InitializeMenuIcons: Loaded 23/23 icons successfully
+[09:56:51.921] [31832] [W] CursorLoader::Reload: No cursor images found under Themes/<preset>/ or Interface/CommunityShaders/Cursors/
+[09:56:51.927] [31832] [I] SceneWidgetInterceptor: installed 22 entry points
+[09:56:51.927] [31832] [I] UIHooks: installed
+[09:56:52.696] [31832] [I] BSShader::LoadShaders called on BloodSplatter - ps count 2
+[09:56:52.702] [31832] [I] BSShader::LoadShaders called on DistantTree - ps count 4
+[09:56:52.716] [31832] [I] BSShader::LoadShaders called on RunGrass - ps count 18
+[09:56:52.717] [31832] [I] BSShader::LoadShaders called on Particle - ps count 6
+[09:56:52.719] [31832] [I] BSShader::LoadShaders called on Sky - ps count 9
+[09:56:52.743] [26880] [W] Failed to dispatch message to devbench
+[09:56:52.925] [31832] [I] BSShader::LoadShaders called on Effect - ps count 3217
+[09:56:53.303] [28900] [W] Failed to dispatch message to devbench
+[09:56:53.600] [31832] [I] BSShader::LoadShaders called on Lighting - ps count 6924
+[09:56:53.626] [31832] [I] BSShader::LoadShaders called on Utility - ps count 165
+[09:56:53.716] [35056] [W] Failed to dispatch message to devbench
+[09:56:53.905] [31832] [I] BSShader::LoadShaders called on Water - ps count 2172
+[09:56:53.907] [31832] [I] BSShader::LoadShaders called on ISFXAA - ps count 1
+[09:56:53.908] [31832] [I] BSShader::LoadShaders called on ISCopy - ps count 1
+[09:56:53.908] [31832] [I] BSShader::LoadShaders called on ISCopyDynamicFetchDisabled - ps count 1
+[09:56:53.908] [31832] [I] BSShader::LoadShaders called on ISCopyScaleBias - ps count 1
+[09:56:53.908] [31832] [I] BSShader::LoadShaders called on ISCopyCustomViewport - ps count 1
+[09:56:53.909] [31832] [I] BSShader::LoadShaders called on ISRefraction - ps count 1
+[09:56:53.910] [31832] [I] BSShader::LoadShaders called on ISDoubleVision - ps count 1
+[09:56:53.910] [31832] [I] BSShader::LoadShaders called on ISCopyTextureMask - ps count 1
+[09:56:53.911] [31832] [I] BSShader::LoadShaders called on ISDepthOfField - ps count 1
+[09:56:53.912] [31832] [I] BSShader::LoadShaders called on ISDistantBlur - ps count 1
+[09:56:53.912] [31832] [I] BSShader::LoadShaders called on ISMap - ps count 1
+[09:56:53.913] [31832] [I] BSShader::LoadShaders called on ISWorldMap - ps count 1
+[09:56:53.913] [31832] [I] BSShader::LoadShaders called on ISWorldMapNoSkyBlur - ps count 1
+[09:56:53.914] [31832] [I] BSShader::LoadShaders called on ISRadialBlur - ps count 1
+[09:56:53.914] [31832] [I] BSShader::LoadShaders called on ISRadialBlurMedium - ps count 1
+[09:56:53.915] [31832] [I] BSShader::LoadShaders called on ISRadialBlurHigh - ps count 1
+[09:56:53.915] [31832] [I] BSShader::LoadShaders called on ISCopyGreyScale - ps count 1
+[09:56:53.916] [31832] [I] BSShader::LoadShaders called on ISHDRTonemapBlendCinematic - ps count 1
+[09:56:53.917] [31832] [I] BSShader::LoadShaders called on ISHDRTonemapBlendCinematicFade - ps count 1
+[09:56:53.917] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample16 - ps count 1
+[09:56:53.918] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample4 - ps count 1
+[09:56:53.919] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample16Lum - ps count 1
+[09:56:53.920] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample4RGB2Lum - ps count 1
+[09:56:53.921] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample4LightAdapt - ps count 1
+[09:56:53.921] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample4LumClamp - ps count 1
+[09:56:53.922] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample16LightAdapt - ps count 1
+[09:56:53.923] [31832] [I] BSShader::LoadShaders called on ISHDRDownSample16LumClamp - ps count 1
+[09:56:53.924] [31832] [I] BSShader::LoadShaders called on ISBlur3 - ps count 1
+[09:56:53.924] [31832] [I] BSShader::LoadShaders called on ISBlur5 - ps count 1
+[09:56:53.925] [31832] [I] BSShader::LoadShaders called on ISBlur7 - ps count 1
+[09:56:53.925] [31832] [I] BSShader::LoadShaders called on ISBlur9 - ps count 1
+[09:56:53.926] [31832] [I] BSShader::LoadShaders called on ISBlur11 - ps count 1
+[09:56:53.927] [31832] [I] BSShader::LoadShaders called on ISBlur13 - ps count 1
+[09:56:53.927] [31832] [I] BSShader::LoadShaders called on ISBlur15 - ps count 1
+[09:56:53.928] [31832] [I] BSShader::LoadShaders called on ISNonHDRBlur3 - ps count 1
+[09:56:53.929] [31832] [I] BSShader::LoadShaders called on ISNonHDRBlur5 - ps count 1
+[09:56:53.929] [31832] [I] BSShader::LoadShaders called on ISNonHDRBlur7 - ps count 1
+[09:56:53.930] [31832] [I] BSShader::LoadShaders called on ISNonHDRBlur9 - ps count 1
+[09:56:53.930] [31832] [I] BSShader::LoadShaders called on ISNonHDRBlur11 - ps count 1
+[09:56:53.931] [31832] [I] BSShader::LoadShaders called on ISNonHDRBlur13 - ps count 1
+[09:56:53.932] [31832] [I] BSShader::LoadShaders called on ISNonHDRBlur15 - ps count 1
+[09:56:53.933] [31832] [I] BSShader::LoadShaders called on ISBrightPassBlur3 - ps count 1
+[09:56:53.934] [31832] [I] BSShader::LoadShaders called on ISBrightPassBlur5 - ps count 1
+[09:56:53.935] [31832] [I] BSShader::LoadShaders called on ISBrightPassBlur7 - ps count 1
+[09:56:53.935] [31832] [I] BSShader::LoadShaders called on ISBrightPassBlur9 - ps count 1
+[09:56:53.936] [31832] [I] BSShader::LoadShaders called on ISBrightPassBlur11 - ps count 1
+[09:56:53.936] [31832] [I] BSShader::LoadShaders called on ISBrightPassBlur13 - ps count 1
+[09:56:53.936] [31832] [I] BSShader::LoadShaders called on ISBrightPassBlur15 - ps count 1
+[09:56:53.936] [31832] [I] BSShader::LoadShaders called on ISWaterDisplacementClearSimulation - ps count 1
+[09:56:53.937] [31832] [I] BSShader::LoadShaders called on ISWaterDisplacementTexOffset - ps count 1
+[09:56:53.937] [31832] [I] BSShader::LoadShaders called on ISWaterDisplacementWadingRipple - ps count 1
+[09:56:53.937] [31832] [I] BSShader::LoadShaders called on ISWaterDisplacementRainRipple - ps count 1
+[09:56:53.937] [31832] [I] BSShader::LoadShaders called on ISWaterWadingHeightmap - ps count 1
+[09:56:53.938] [31832] [I] BSShader::LoadShaders called on ISWaterRainHeightmap - ps count 1
+[09:56:53.938] [31832] [I] BSShader::LoadShaders called on ISWaterBlendHeightmaps - ps count 1
+[09:56:53.938] [31832] [I] BSShader::LoadShaders called on ISWaterSmoothHeightmap - ps count 1
+[09:56:53.938] [31832] [I] BSShader::LoadShaders called on ISWaterDisplacementNormals - ps count 1
+[09:56:53.939] [31832] [I] BSShader::LoadShaders called on ISNoiseScrollAndBlend - ps count 1
+[09:56:53.939] [31832] [I] BSShader::LoadShaders called on ISNoiseNormalmap - ps count 1
+[09:56:53.939] [31832] [I] BSShader::LoadShaders called on ISLocalMap - ps count 1
+[09:56:53.939] [31832] [I] BSShader::LoadShaders called on ISAlphaBlend - ps count 1
+[09:56:53.940] [31832] [I] BSShader::LoadShaders called on ISDepthOfFieldFogged - ps count 1
+[09:56:53.940] [31832] [I] BSShader::LoadShaders called on ISDepthOfFieldMaskedFogged - ps count 1
+[09:56:53.941] [31832] [I] BSShader::LoadShaders called on ISDistantBlurFogged - ps count 1
+[09:56:53.942] [31832] [I] BSShader::LoadShaders called on ISDistantBlurMaskedFogged - ps count 1
+[09:56:53.943] [31832] [I] BSShader::LoadShaders called on ISVolumetricLighting - ps count 1
+[09:56:53.944] [31832] [I] BSShader::LoadShaders called on ApplyReflections - ps count 1
+[09:56:53.944] [31832] [I] BSShader::LoadShaders called on ISApplyVolumetricLighting - ps count 1
+[09:56:53.944] [31832] [I] BSShader::LoadShaders called on ISBasicCopy - ps count 1
+[09:56:53.945] [31832] [I] BSShader::LoadShaders called on ISBlur - ps count 1
+[09:56:53.949] [31832] [I] BSShader::LoadShaders called on ISCompositeVolumetricLighting - ps count 1
+[09:56:53.950] [31832] [I] BSShader::LoadShaders called on ISCompositeLensFlare - ps count 1
+[09:56:53.951] [31832] [I] BSShader::LoadShaders called on ISCompositeLensFlareVolumetricLighting - ps count 1
+[09:56:53.951] [31832] [I] BSShader::LoadShaders called on ISDebugSnow - ps count 1
+[09:56:53.952] [31832] [I] BSShader::LoadShaders called on ISDownsample - ps count 1
+[09:56:53.952] [31832] [I] BSShader::LoadShaders called on ISDownsampleIgnoreBrightest - ps count 1
+[09:56:53.954] [31832] [I] BSShader::LoadShaders called on ISExp - ps count 1
+[09:56:53.954] [31832] [I] BSShader::LoadShaders called on ISIBLensFlares - ps count 1
+[09:56:53.955] [31832] [I] BSShader::LoadShaders called on ISLightingComposite - ps count 1
+[09:56:53.955] [31832] [I] BSShader::LoadShaders called on ISLightingCompositeNoDirectionalLight - ps count 1
+[09:56:53.956] [31832] [I] BSShader::LoadShaders called on ISLightingCompositeMenu - ps count 1
+[09:56:53.957] [31832] [I] BSShader::LoadShaders called on ReflectionsRayTracing - ps count 1
+[09:56:53.958] [31832] [I] BSShader::LoadShaders called on ReflectionsDebugSpecMask - ps count 1
+[09:56:53.958] [31832] [I] BSShader::LoadShaders called on ISSAOBlurH - ps count 1
+[09:56:53.958] [31832] [I] BSShader::LoadShaders called on ISSAOBlurV - ps count 1
+[09:56:53.959] [31832] [I] BSShader::LoadShaders called on ISSAOCameraZ - ps count 1
+[09:56:53.960] [31832] [I] BSShader::LoadShaders called on ISSAOCompositeSAO - ps count 1
+[09:56:53.961] [31832] [I] BSShader::LoadShaders called on ISSAOCompositeFog - ps count 1
+[09:56:53.962] [31832] [I] BSShader::LoadShaders called on ISSAOCompositeSAOFog - ps count 1
+[09:56:53.963] [31832] [I] BSShader::LoadShaders called on ISMinify - ps count 1
+[09:56:53.964] [31832] [I] BSShader::LoadShaders called on ISMinifyContrast - ps count 1
+[09:56:53.964] [31832] [I] BSShader::LoadShaders called on ISSAORawAO - ps count 1
+[09:56:53.966] [31832] [I] BSShader::LoadShaders called on ISSAORawAONoTemporal - ps count 1
+[09:56:53.967] [31832] [I] BSShader::LoadShaders called on ISSILComposite - ps count 1
+[09:56:53.967] [31832] [I] BSShader::LoadShaders called on ISSILRawInd - ps count 1
+[09:56:53.968] [31832] [I] BSShader::LoadShaders called on ISSimpleColor - ps count 1
+[09:56:53.968] [31832] [I] BSShader::LoadShaders called on ISDisplayDepth - ps count 1
+[09:56:53.968] [31832] [I] BSShader::LoadShaders called on ISSnowSSS - ps count 1
+[09:56:53.969] [31832] [I] BSShader::LoadShaders called on ISTemporalAA - ps count 1
+[09:56:53.969] [31832] [I] BSShader::LoadShaders called on ISTemporalAA_UI - ps count 1
+[09:56:53.969] [31832] [I] BSShader::LoadShaders called on ISTemporalAA_Water - ps count 1
+[09:56:53.969] [31832] [I] BSShader::LoadShaders called on ISUpsampleDynamicResolution - ps count 1
+[09:56:53.970] [31832] [I] BSShader::LoadShaders called on ISWaterBlend - ps count 1
+[09:56:53.970] [31832] [I] BSShader::LoadShaders called on ISUnderwaterMask - ps count 1
+[09:56:53.971] [31832] [I] BSShader::LoadShaders called on LensFlare - ps count 1
+[09:56:53.973] [31832] [I] BSShader::LoadShaders called on LensFlareVisibility - ps count 1
+[09:56:53.973] [31832] [I] BSShader::LoadShaders called on ISWaterFlow - ps count 1
+[09:56:54.079] [25696] [W] Failed to dispatch message to devbench
+[09:56:56.767] [31304] [I] Saved disk cache info (plugin version: 2-0-1-0)
+[09:56:56.768] [31304] [I] [LLF] Unlocked magic light limit
+[09:56:56.768] [31304] [I] Registered class MenuOpenCloseEventHandler
+[09:56:56.769] [31304] [I] Registered class InteriorSun::MenuOpenCloseEventHandler
+[09:56:56.770] [31304] [W] Failed to dispatch message to devbench
+[09:56:56.770] [31304] [I] DevBenchBridge: devbench not present; CS tools not registered
+[09:56:56.770] [31304] [I] [CSEditor] Registered MenuOpenCloseEventHandler
+[09:56:56.771] [31304] [I] [SceneSettings] Registered MenuOpenCloseEventHandler
+[09:56:56.780] [31304] [I] [Unified Water] Step: loading the flowmap texture
+[09:56:56.823] [31304] [I] [Unified Water] Step: loading worldspace caches
+[09:56:56.837] [31304] [I] [Unified Water] [Cache] Caches loaded in 14 ms
+[09:56:56.838] [31304] [I] [Unified Water] Registered MenuOpenCloseEventHandler
+[09:56:56.839] [31304] [I] NativeMenu: System menu hooks installed
+[09:58:12.372] [30476] [W] Failed to dispatch message to devbench
+[09:58:14.989] [31832] [I] [Presets] Discovered 0 pack(s); active='(none)'
+[09:58:15.153] [31832] [I] Vanity camera disabled while CS UI is open (saved delay: 120)
+[10:02:05.600] [31832] [I] Vanity camera restored (delay: 120)
+[10:02:06.319] [26072] [I] NativeMenu: found the System menu's SettingsPage
+[10:02:06.357] [31832] [I] VanillaSettingsEngine: added the 'Graphics' tab to the Settings list

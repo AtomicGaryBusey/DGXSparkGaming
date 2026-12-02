@@ -13,7 +13,11 @@
 
   WHAT IT TOUCHES (all under HKLM\SOFTWARE\NVIDIA Corporation\Global\NGXCore, so admin is needed)
     LogLevel              DWORD  1 = on, 2 = verbose   (NVIDIA/DLSS utils/ngx_log_*.reg)
-    ShowDlssIndicator     DWORD  1 = on-screen DLSS indicator  (utils/ngx_driver_onscreenindicator.reg)
+    ShowDlssIndicator     DWORD  0x400 = on-screen DLSS indicator for shipping game DLLs.
+                                 NVIDIA's utils/ngx_driver_onscreenindicator.reg writes 1, which only
+                                 covers developer DLSS builds: with 1 a game's DLSS 310.5.2 showed
+                                 nothing (Skyrim, 2026-12-02). 1024 matches NVIDIA's driver guide
+                                 (__NGX_SHOW_INDICATOR=1024).
   The previous values are saved to NgxLogging-backup.json beside this script and restored by -Off,
   so -Off leaves the key exactly as it was found (including "value absent").
 
@@ -51,7 +55,7 @@ try {
             $prev | ConvertTo-Json | Set-Content -Encoding UTF8 $backup
         }
         $k.SetValue('LogLevel', $(if ($Verbose2) { 2 } else { 1 }), [Microsoft.Win32.RegistryValueKind]::DWord)
-        if ($Indicator) { $k.SetValue('ShowDlssIndicator', 1, [Microsoft.Win32.RegistryValueKind]::DWord) }
+        if ($Indicator) { $k.SetValue('ShowDlssIndicator', 0x400,[Microsoft.Win32.RegistryValueKind]::DWord) }
     } else {
         if (-not (Test-Path $backup)) { Write-Host "No backup at $backup; nothing to restore."; exit 1 }
         $prev = Get-Content $backup -Raw | ConvertFrom-Json

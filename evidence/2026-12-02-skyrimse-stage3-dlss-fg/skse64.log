@@ -1,0 +1,96 @@
+SKSE64 runtime: initialize (version = 2.2.6 01064920 01DD82881E4F11AA, os = 6.2 (9200))
+imagebase = 00007FF75AFE0000
+reloc mgr imagebase = 00007FF75AFE0000
+config path = c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\skse.ini
+plugin directory = c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\
+scanning plugin directory c:\program files (x86)\steam\steamapps\common\Skyrim Special Edition\Data\SKSE\Plugins\
+checking plugin CommunityShaders.dll
+checking plugin CrashLogger.dll
+checking plugin EngineFixes.dll
+checking plugin msdia140.dll
+plugin msdia140.dll (00000000  00000000) no version data 0 (handle 0)
+loading plugin "CommunityShaders"
+plugin 1 allocated 1024 bytes from branch pool
+registering plugin listener for SKSE at 1 of 5
+plugin CommunityShaders.dll (00000001 CommunityShaders 02000010) loaded correctly (handle 1)
+loading plugin "CrashLogger"
+registering plugin listener for SKSE at 2 of 5
+plugin CrashLogger.dll (00000001 CrashLogger 011B0000) loaded correctly (handle 2)
+loading plugin "EngineFixes"
+registering plugin listener for SKSE at 3 of 5
+plugin EngineFixes.dll (00000001 EngineFixes 07000000) loaded correctly (handle 3)
+dispatch message (0) to plugin listeners
+sending message type 0 to plugin 1
+sending message type 0 to plugin 2
+sending message type 0 to plugin 3
+dispatched message.
+dispatch message (1) to plugin listeners
+sending message type 1 to plugin 1
+sending message type 1 to plugin 2
+sending message type 1 to plugin 3
+dispatched message.
+init complete
+hooked dinput
+dispatch message (6) to plugin listeners
+sending message type 6 to plugin 1
+sending message type 6 to plugin 2
+sending message type 6 to plugin 3
+dispatched message.
+dispatch message (-1707140088) to plugin listeners
+dispatch message (-1707140088) to plugin listeners
+dispatch message (-1707140088) to plugin listeners
+dispatch message (-1707140088) to plugin listeners
+dispatch message (-1707140088) to plugin listeners
+dispatch message (-1707140088) to plugin listeners
+dispatch message (-1707140088) to plugin listeners
+dispatch message (8) to plugin listeners
+sending message type 8 to plugin 1
+dispatch message (-1707140088) to plugin listeners
+sending message type 8 to plugin 2
+sending message type 8 to plugin 3
+dispatched message.
+save name is Quicksave0_A23CF81B_0_47726F67_HelgenKeep01_000012_20261202072718_1_1
+full save path: C:\Users\zebet\OneDrive\Documents\My Games\Skyrim Special Edition\Saves\\Quicksave0_A23CF81B_0_47726F67_HelgenKeep01_000012_20261202072718_1_1.skse
+dispatch message (2) to plugin listeners
+sending message type 2 to plugin 1
+sending message type 2 to plugin 2
+sending message type 2 to plugin 3
+dispatched message.
+loading co-save
+dispatch message (3) to plugin listeners
+sending message type 3 to plugin 1
+sending message type 3 to plugin 2
+sending message type 3 to plugin 3
+dispatched message.
+cleared save path
+dispatch message (-1707140088) to plugin listeners
+save name is Save1_A23CF81B_0_47726F67_HelgenKeep01_000014_20261202181033_1_1
+full save path: C:\Users\zebet\OneDrive\Documents\My Games\Skyrim Special Edition\Saves\\Save1_A23CF81B_0_47726F67_HelgenKeep01_000014_20261202181033_1_1.skse
+dispatch message (4) to plugin listeners
+sending message type 4 to plugin 1
+sending message type 4 to plugin 2
+sending message type 4 to plugin 3
+dispatched message.
+creating co-save
+Saving plugin list:
+	[0]	Skyrim.esm
+	[1]	Update.esm
+	[2]	Dawnguard.esm
+	[3]	HearthFires.esm
+	[4]	Dragonborn.esm
+	[5]	ccBGSSSE001-Fish.esm
+	[FE:0]	ccQDRSSE001-SurvivalMode.esl
+	[FE:1]	ccBGSSSE037-Curios.esl
+	[6]	ccBGSSSE025-AdvDSGS.esm
+	[FE:2]	_ResourcePack.esl
+Saving menu open/close event registrations...
+Saving key input event registrations...
+Saving control input event registrations...
+Saving mod callback event registrations...
+Saving crosshair ref event registrations...
+Saving camera event registrations...
+Saving actor action event registrations...
+Saving NiNode update event registrations...
+Saving SKSEPersistentObjectStorage data...
+Saving SKSEDelayFunctorManager data...
+cleared save path
