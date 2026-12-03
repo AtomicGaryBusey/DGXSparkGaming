@@ -1,0 +1,10 @@
+# Internal panel EDID, decoded 2026-12-03 from HKLM\SYSTEM\CurrentControlSet\Enum\DISPLAY\LGD07CD\*\Device Parameters\EDID
+# (serial descriptor deliberately not decoded). WmiMonitorID returned nothing on this machine, hence monitors.json = null.
+Manufacturer      LGD (LG Display), product code 07CD
+Model string      LP150UD1 (EDID text descriptor 0xFE), plus "LGD_MP_1.0"
+Windows name      Surface Calibrated Panel
+Year              2024
+EDID version      1.4, 2 extension blocks
+Image size        32 x 21 cm
+Range limits      vertical 24-120 Hz (descriptor 0xFD)
+Current mode      3270x2180 @ 119 Hz (Win32_VideoController)

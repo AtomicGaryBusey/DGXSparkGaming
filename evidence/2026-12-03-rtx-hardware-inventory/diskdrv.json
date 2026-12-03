@@ -1,0 +1,26 @@
+[
+  {
+    "Model": "HFS001TFM9X189N-SKhynix",
+    "InterfaceType": "SCSI",
+    "Size": 1024203640320,
+    "FirmwareRevision": "61002A50",
+    "Partitions": 3,
+    "BytesPerSector": 512
+  },
+  {
+    "Model": "Microsoft Virtual Disk",
+    "InterfaceType": "SCSI",
+    "Size": 534643200,
+    "FirmwareRevision": "1.0 ",
+    "Partitions": 1,
+    "BytesPerSector": 512
+  },
+  {
+    "Model": "Microsoft Virtual Disk",
+    "InterfaceType": "SCSI",
+    "Size": 534643200,
+    "FirmwareRevision": "1.0 ",
+    "Partitions": 1,
+    "BytesPerSector": 512
+  }
+]

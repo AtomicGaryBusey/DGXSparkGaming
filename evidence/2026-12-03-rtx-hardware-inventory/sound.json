@@ -1,0 +1,12 @@
+[
+  {
+    "ProductName": "NVIDIA High Definition Audio",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK"
+  },
+  {
+    "ProductName": "NVIDIA Virtual Audio Device (Wave Extensible) (WDM)",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK"
+  }
+]

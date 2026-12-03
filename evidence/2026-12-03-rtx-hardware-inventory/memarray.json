@@ -1,0 +1,6 @@
+{
+  "MaxCapacity": 134217728,
+  "MaxCapacityEx": 134217728,
+  "MemoryDevices": 1,
+  "MemoryErrorCorrection": 3
+}

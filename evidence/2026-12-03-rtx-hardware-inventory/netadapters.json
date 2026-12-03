@@ -1,0 +1,98 @@
+[
+  {
+    "InterfaceDescription": "MediaTek Wi-Fi 7 MT7925 Wireless LAN Card",
+    "DriverProvider": "MediaTek, Inc.",
+    "DriverVersionString": "6.4.0.3800",
+    "DriverDate": "2026-09-24",
+    "LinkSpeed": "0 bps",
+    "MediaType": "Native 802.11",
+    "PhysicalMediaType": "Native 802.11",
+    "Status": "Not Present",
+    "HardwareInterface": true,
+    "Virtual": false
+  },
+  {
+    "InterfaceDescription": "MediaTek Wi-Fi 7 MT7925 Wireless LAN Card",
+    "DriverProvider": "MediaTek, Inc.",
+    "DriverVersionString": "6.4.0.3800",
+    "DriverDate": "2026-09-24",
+    "LinkSpeed": "2.9 Gbps",
+    "MediaType": "Native 802.11",
+    "PhysicalMediaType": "Native 802.11",
+    "Status": "Disconnected",
+    "HardwareInterface": true,
+    "Virtual": false
+  },
+  {
+    "InterfaceDescription": "MediaTek Wi-Fi 7 MT7925 Wireless LAN Card",
+    "DriverProvider": "MediaTek, Inc.",
+    "DriverVersionString": "6.4.0.3800",
+    "DriverDate": "2026-09-24",
+    "LinkSpeed": "0 bps",
+    "MediaType": "Native 802.11",
+    "PhysicalMediaType": "Native 802.11",
+    "Status": "Not Present",
+    "HardwareInterface": true,
+    "Virtual": false
+  },
+  {
+    "InterfaceDescription": "Bluetooth Device (Personal Area Network)",
+    "DriverProvider": "Microsoft",
+    "DriverVersionString": "10.0.28000.3614",
+    "DriverDate": "2006-06-21",
+    "LinkSpeed": "3 Mbps",
+    "MediaType": "802.3",
+    "PhysicalMediaType": "BlueTooth",
+    "Status": "Disconnected",
+    "HardwareInterface": false,
+    "Virtual": true
+  },
+  {
+    "InterfaceDescription": "Realtek USB 5GbE Family Controller #2",
+    "DriverProvider": "Realtek",
+    "DriverVersionString": "11.19.20.602",
+    "DriverDate": "2018-03-30",
+    "LinkSpeed": "2.5 Gbps",
+    "MediaType": "802.3",
+    "PhysicalMediaType": "802.3",
+    "Status": "Up",
+    "HardwareInterface": true,
+    "Virtual": false
+  },
+  {
+    "InterfaceDescription": "Tailscale Tunnel",
+    "DriverProvider": "WireGuard LLC",
+    "DriverVersionString": "0.14.0.0",
+    "DriverDate": "2021-10-13",
+    "LinkSpeed": "100 Gbps",
+    "MediaType": "IP",
+    "PhysicalMediaType": "Unspecified",
+    "Status": "Up",
+    "HardwareInterface": false,
+    "Virtual": true
+  },
+  {
+    "InterfaceDescription": "Hyper-V Virtual Ethernet Adapter",
+    "DriverProvider": null,
+    "DriverVersionString": null,
+    "DriverDate": null,
+    "LinkSpeed": "10 Gbps",
+    "MediaType": "802.3",
+    "PhysicalMediaType": "Unspecified",
+    "Status": "Up",
+    "HardwareInterface": false,
+    "Virtual": true
+  },
+  {
+    "InterfaceDescription": "Hyper-V Virtual Ethernet Adapter #2",
+    "DriverProvider": null,
+    "DriverVersionString": null,
+    "DriverDate": null,
+    "LinkSpeed": "10 Gbps",
+    "MediaType": "802.3",
+    "PhysicalMediaType": "Unspecified",
+    "Status": "Up",
+    "HardwareInterface": false,
+    "Virtual": true
+  }
+]

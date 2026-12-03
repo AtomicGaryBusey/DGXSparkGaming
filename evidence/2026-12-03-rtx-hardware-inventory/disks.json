@@ -1,0 +1,32 @@
+[
+  {
+    "FriendlyName": "HFS001TFM9X189N-SKhynix",
+    "Model": "HFS001TFM9X189N-SKhynix",
+    "MediaType": "SSD",
+    "BusType": "NVMe",
+    "Size": 1024209543168,
+    "FirmwareVersion": "61002A50",
+    "SpindleSpeed": 0,
+    "HealthStatus": "Healthy"
+  },
+  {
+    "FriendlyName": "Msft Virtual Disk",
+    "Model": "Virtual Disk",
+    "MediaType": "SSD",
+    "BusType": "File Backed Virtual",
+    "Size": 536870912,
+    "FirmwareVersion": "1.0",
+    "SpindleSpeed": 0,
+    "HealthStatus": "Healthy"
+  },
+  {
+    "FriendlyName": "Msft Virtual Disk",
+    "Model": "Virtual Disk",
+    "MediaType": "SSD",
+    "BusType": "File Backed Virtual",
+    "Size": 536870912,
+    "FirmwareVersion": "1.0",
+    "SpindleSpeed": 0,
+    "HealthStatus": "Healthy"
+  }
+]

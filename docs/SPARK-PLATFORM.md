@@ -137,12 +137,51 @@ and the registry; nothing here comes from a review.
 | CPU | `NVIDIA RTX Spark N1X`, 20 cores / 20 logical processors (no SMT) | — |
 | Memory | **128.0 GB installed, split 64/64** (measured 2026-12-01). Installed: `Win32_PhysicalMemory` = 128.0 GB in one module. System: `TotalPhysicalMemory` = 63.98 GB. GPU: `nvidia-smi` `memory.total` = 64,000 MiB, and the display-driver registry key `HardwareInformation.qwMemorySize` = 62.5 GiB (the same 64,000 MiB). Two independent reads of the GPU side, plus the installed total, so this is no longer an inference | **yes** (split adjustable in the NVIDIA app: record it with every perf result, e.g. `nvidia-smi --query-gpu=memory.total --format=csv`) |
 | Power | Balanced plan, on AC | **yes**: record with every perf result |
-| Storage | 953 GB `C:` | per unit |
+| Storage | SK hynix `HFS001TFM9X189N`, 1 TB NVMe, firmware `61002A50`; 953 GB `C:` | per unit |
 | x86 translator | Prism, with **per-exe settings** (`tools/Windows-on-ARM-Tools/prism-flags/Set-PrismFlags.ps1`) | **yes**: record the exe's `Layers` value with every result |
+
+### Full hardware inventory (2026-12-03)
+
+The table above covers what a performance result must record. On 2026-12-03 the whole machine was
+enumerated: CIM, `Get-PnpDevice` (317 present devices), the panel's EDID and the ACPI tables, all
+read without elevation. Evidence, with serials, MACs and paired-device names stripped:
+`evidence/2026-12-03-rtx-hardware-inventory/`.
+
+| | Value |
+|---|---|
+| Firmware | UEFI `8.29.0` (2026-10-26), EDK II based, SMBIOS 3.8. SKU `Surface_Laptop_Ultra_2115` |
+| CPU detail | `MaxClockSpeed` 4,004 MHz; L2 25 MB, L3 24 MB (CIM). Core types still unmeasured |
+| Memory detail | One SK hynix package, 128 GB, **9,400 MT/s** (SMBIOS type 0x23, the LPDDR5 family). That confirms the speed half of the "LPDDR5X-9400" review figure; bandwidth is still unmeasured |
+| Display | LG Display `LGD07CD` (`LP150UD1`), 15.0", 32 x 21 cm, "Surface Calibrated Panel". EDID range limits **24–120 Hz**, so the panel is capable of VRR. Whether G-SYNC/VRR is **on** has not been checked. Windows runs it at 3270x2180 @ 119 Hz |
+| NPU | `ACPI\NVDA200A`, "NVIDIA NPU", enumerated as a second display-class adapter on the same driver (32.0.16.2147) |
+| USB-C | **3 ports, all USB4** (2 left; 1 right, which is also the magnetic charger port, "Magnetic Connect"). See below |
+| USB-A | 1 port, on a separate plain USB 3 controller (`USB5`), not USB4 |
+| Wi-Fi / BT | MediaTek MT7925, Wi-Fi 7 (PCIe `14C3:7925`); MediaTek Bluetooth (`USB\VID_13D3&PID_3609`) |
+| Card reader | Realtek `10EC:525A` (PCIe) |
+| Cameras | Front RGB (`OVTI02C1`), front IR for Windows Hello (`SMO55F1`); the ISP is NVIDIA's own (`ACPI\NVDA28xx`) |
+| Audio | NVIDIA SoundWire controller (`NVDA9100`), HiFi DSPs, SoundWire speakers and microphones; NVIDIA HDA for display audio |
+| Security | Microsoft Pluton (`ACPI\NVDA8601`) |
+| Battery | SMP cells; designed 89,290 mWh, full charge 98,950 mWh on 2026-12-03 |
+| Not hardware | Two 512 MB file-backed virtual disks mounted as `S:` and `R:`, and Hyper-V adapters. They are not part of the machine |
+
+**USB4, and why "Thunderbolt" is not settled.** Measured, not taken from a spec sheet:
+- Three USB4 host routers, `ACPI\NVDA8100\0–2` (vendor NVDA, product 8100), part of NVIDIA's chip
+  and driven by Microsoft's in-box USB4 stack. No Intel controller, no Thunderbolt device or service.
+- The ACPI tables give each USB-C port its own PCIe root port (`PCIB/PCIC/PCID.RP0`, `10DE:22CF`)
+  carrying `usb4-host-interface`. That is how firmware declares **PCIe tunnelling**, which eGPU
+  enclosures and PCIe docks need. Kernel DMA remapping is supported on them. Wired in, but not yet
+  exercised with a device.
+- The firmware describes a fourth port (`UBF3` / `USB4_Left_P1`) that never enumerates. It has no
+  connector entry (`_UPC`), so it is an unused slot. The firmware's Left/Right labels do **not**
+  match the chassis, so which physical port is which router is unmapped.
+- **Open:** Thunderbolt 3 device compatibility (optional for a USB4 host; it lives in router config
+  space, which user mode cannot read) and the link rate. Microsoft and reviews say 40 Gbps;
+  unmeasured here. The test is to plug in a Thunderbolt 3 device made before USB4.
+- "Thunderbolt 4/5" is an Intel certification and not something the hardware can report.
 
 Third-party figures that remain **unverified** here:
 - 10 performance + 10 efficiency cores (StorageReview)
-- LPDDR5X-9400, ~300 GB/s theoretical, ~122 GB/s STREAM Triad
+- ~300 GB/s theoretical, ~122 GB/s STREAM Triad (the 9,400 MT/s speed is now confirmed by SMBIOS)
 - the 45–80 W shared envelope
 - StorageReview's hard power-offs under sustained all-core load. Check Event Viewer for
   Kernel-Power 41 before blaming a game for a "crash".

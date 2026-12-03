@@ -1,0 +1,23 @@
+[
+  {
+    "DriveLetter": "C",
+    "FileSystem": "NTFS",
+    "Size": 1022824017920,
+    "SizeRemaining": 226616573952,
+    "HealthStatus": "Healthy"
+  },
+  {
+    "DriveLetter": "S",
+    "FileSystem": "FAT32",
+    "Size": 531562496,
+    "SizeRemaining": 531058688,
+    "HealthStatus": "Healthy"
+  },
+  {
+    "DriveLetter": "R",
+    "FileSystem": "exFAT",
+    "Size": 535625728,
+    "SizeRemaining": 534577152,
+    "HealthStatus": "Healthy"
+  }
+]

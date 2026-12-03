@@ -1,0 +1,12 @@
+{
+  "Manufacturer": "Microsoft Corporation",
+  "SMBIOSBIOSVersion": "8.29.0",
+  "BIOSVersion": [
+    "OVMF   - 20130221",
+    "8.29.0",
+    "EDK II - 10000"
+  ],
+  "ReleaseDate": "2026-10-26T17:00:00-07:00",
+  "SMBIOSMajorVersion": 3,
+  "SMBIOSMinorVersion": 8
+}

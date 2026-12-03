@@ -1,0 +1,13 @@
+{
+  "Manufacturer": "SK Hynix",
+  "PartNumber": null,
+  "Capacity": 137438953472,
+  "Speed": 9400,
+  "ConfiguredClockSpeed": 9400,
+  "SMBIOSMemoryType": 35,
+  "FormFactor": 0,
+  "DeviceLocator": "DIMM0",
+  "BankLabel": "BANK 0",
+  "DataWidth": 32,
+  "TotalWidth": 32
+}

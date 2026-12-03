@@ -1,0 +1,13 @@
+{
+  "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+  "Manufacturer": "NVIDIA",
+  "Caption": "ARMv8 (64-bit) Family 8 Model D87 Revision   1",
+  "Architecture": 12,
+  "NumberOfCores": 20,
+  "NumberOfLogicalProcessors": 20,
+  "MaxClockSpeed": 4004,
+  "L2CacheSize": 25600,
+  "L3CacheSize": 24576,
+  "VirtualizationFirmwareEnabled": true,
+  "SocketDesignation": "CPU01"
+}

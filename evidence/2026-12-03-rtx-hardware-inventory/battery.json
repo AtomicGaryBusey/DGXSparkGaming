@@ -1,0 +1,19 @@
+{
+  "Win32_Battery": {
+    "Caption": "Internal Battery",
+    "Chemistry": 6,
+    "DesignVoltage": 13090,
+    "EstimatedChargeRemaining": 100,
+    "BatteryStatus": 2
+  },
+  "Static": {
+    "ManufactureName": "SMP",
+    "DeviceName": "SurfaceBattery",
+    "Chemistry": 1313818956,
+    "DesignedCapacity": 89290,
+    "Technology": 1
+  },
+  "FullCharged": {
+    "FullChargedCapacity": 98950
+  }
+}

@@ -1,0 +1,54 @@
+# USB4 / Thunderbolt question, 2026-12-03, read-only, non-elevated
+## PnP (Get-PnpDevice)
+OK     True  PCI Express Root Port                    PCI\VEN_10DE&DEV_22CF&SUBSYS_00000000&REV_01\3&2663C9FF&0&00
+OK     True  USB4 Virtual power coordination device   USB4\VIRTUAL_POWER_PDO\3&16DA01CC&0&0
+OK     True  USB4(TM) Host Router (Microsoft)         ACPI\NVDA8100\0
+OK     True  USB4(TM) Host Router (Microsoft)         ACPI\NVDA8100\1
+OK     True  USB4(TM) Host Router (Microsoft)         ACPI\NVDA8100\2
+OK     True  PCI Express Root Port                    PCI\VEN_10DE&DEV_22CF&SUBSYS_00000000&REV_01\3&F068B5&0&00
+OK     True  USB4 Root Router (1.0)                   USB4\ROOT_DEVICE_ROUTER&VID_NVDA&PID_8100\3&16DA01CC&0&0
+OK     True  USB4 Virtual power coordination device   USB4\VIRTUAL_POWER_PDO\3&B2990F&0&0
+OK     True  USB4 Virtual power coordination device   USB4\VIRTUAL_POWER_PDO\3&2993B271&0&0
+OK     True  USB4 Root Router (1.0)                   USB4\ROOT_DEVICE_ROUTER&VID_NVDA&PID_8100\3&B2990F&0&0
+OK     True  PCI Express Root Port                    PCI\VEN_10DE&DEV_22CF&SUBSYS_00000000&REV_01\3&13AA195A&0&00
+OK     True  USB4 Root Router (1.0)                   USB4\ROOT_DEVICE_ROUTER&VID_NVDA&PID_8100\3&2993B271&0&0
+
+## ACPI tables (HKLM\HARDWARE\ACPI), _DSD owners located by acpi_where.py
+usb4-host-interface  0xafc   Scope \_SB_[..PBRR.... > PCIB > RP0_ | next: \._SB_UBF0.
+usb4-host-interface  0x101a  Scope \_SB_[..PBRR.... > PCIC > RP0_ | next: \._SB_UBF1.
+usb4-host-interface  0x1537  Scope \_SB_[..PBRR.... > PCID > RP0_ | next: \._SB_UBF2.
+usb4-host-interface  0x1a54  Scope \_SB_[..PBRR.... > PCIE > RP0_ | next: \._SB_UBF3.
+usb4-host-interface  0x2583  Scope \_SB_[..PBRR.... > Scope \/._SB_USB0RHUBP | next: \._SB_UBF0.
+usb4-host-interface  0x25f1  Scope \_SB_[..PBRR.... > Scope \/._SB_USB1RHUBP | next: \._SB_UBF1.
+usb4-host-interface  0x265f  Scope \_SB_[..PBRR.... > Scope \/._SB_USB2RHUBP | next: \._SB_UBF2.
+usb4-host-interface  0x26cd  Scope \_SB_[..PBRR.... > Scope \/._SB_USB3RHUBP | next: \._SB_UBF3.
+USB4_Right_P0        0x8e6   Scope \_SB_[..PBRR.... > PCIB | next: ...j.......
+USB4_Right_P1        0xe04   Scope \_SB_[..PBRR.... > PCIC | next: ...j.......
+USB4_Left_P0         0x1322  Scope \_SB_[..PBRR.... > PCID | next: ...j.......
+USB4_Left_P1         0x183f  Scope \_SB_[..PBRR.... > PCIE | next: ...j.......
+DmaProperty          0xa91   Scope \_SB_[..PBRR.... > PCIB > RP0_ | next: .....UID...
+DmaProperty          0xfaf   Scope \_SB_[..PBRR.... > PCIC > RP0_ | next: .....UID...
+DmaProperty          0x14cc  Scope \_SB_[..PBRR.... > PCID > RP0_ | next: .....UID...
+DmaProperty          0x19e9  Scope \_SB_[..PBRR.... > PCIE > RP0_ | next: .....UID...
+
+## Thunderbolt-named devices or services
+0
+0
+
+## _UPC (USB connector type) from SSD4 'SsdtPld_', decoded by acpi_upc_pld.py
+## Package{connectable, type, 0, 0}: type 0x09 = Type-C USB2+SS with switch, 0x03 = USB 3 Standard-A, 0xFF = proprietary/internal
+SSD4.aml \/._SB_USB0RHUBPRT1._U                                       _UPC raw=1209040aff0a090a3d0010235c2f
+SSD4.aml \/._SB_USB0RHUBPRT2._U                                       _UPC raw=1209040aff0a090a3d0010235c2f
+SSD4.aml \/._SB_USB1RHUBPRT1._U                                       _UPC raw=1209040aff0a090a3d0010235c2f
+SSD4.aml \/._SB_USB1RHUBPRT2._U                                       _UPC raw=1209040aff0a090a3d0010235c2f
+SSD4.aml \/._SB_USB2RHUBPRT1._U                                       _UPC raw=1209040aff0a090a3d0010235c2f
+SSD4.aml \/._SB_USB2RHUBPRT2._U                                       _UPC raw=1209040aff0a090a3d0010365c2f
+SSD4.aml \/._SB_USB5RHUBPRT1._U                                       _UPC raw=1208040aff0a03000014135f5354
+SSD4.aml \/._SB_USB5RHUBPRT2._U                                       _UPC raw=1208040aff0a03000014135f5354
+SSD4.aml \/._SB_USB5RHUBPRT3._U                                       _UPC raw=1208040aff0aff00001041045c2f
+
+AGB's physical count (2026-12-03, corrected by AGB the same day): left = 2x USB-C; right = 1x USB-C that is ALSO the
+magnetic charger port (Microsoft: 'Magnetic Connect', a magnetic USB-C, not a separate connector), plus 1x USB-A.
+So 3 physical USB-C = the 3 live USB4 routers UBF0-2 = the 3 Type-C _UPC entries; UBF3 is an unused slot.
+Firmware Right/Left labels say 2 right + 1 left live; the chassis is 2 left + 1 right. Port<->router mapping unmeasured.
+Spec (Microsoft/reviews, NOT measured here): all 3 are USB4 40 Gbps, DP 2.1, 140 W; HDMI 2.1b, SD reader, 3.5 mm jack.

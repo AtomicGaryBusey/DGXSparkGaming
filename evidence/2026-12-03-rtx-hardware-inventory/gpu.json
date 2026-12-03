@@ -1,0 +1,30 @@
+[
+  {
+    "Caption": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+    "AdapterCompatibility": "NVIDIA",
+    "DriverVersion": "32.0.16.2147",
+    "DriverDate": "2026-11-27T16:00:00-08:00",
+    "VideoProcessor": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+    "PNPDeviceID": "PCI\\VEN_10DE&DEV_2E03&SUBSYS_01091414&REV_A1\\<instance-redacted>",
+    "CurrentHorizontalResolution": 3270,
+    "CurrentVerticalResolution": 2180,
+    "CurrentRefreshRate": 119,
+    "MinRefreshRate": 24,
+    "MaxRefreshRate": 119,
+    "AdapterRAM": 4293918720
+  },
+  {
+    "Caption": "NVIDIA NPU",
+    "AdapterCompatibility": "NVIDIA",
+    "DriverVersion": "32.0.16.2147",
+    "DriverDate": "2026-11-27T16:00:00-08:00",
+    "VideoProcessor": null,
+    "PNPDeviceID": "ACPI\\NVDA200A\\0",
+    "CurrentHorizontalResolution": 3270,
+    "CurrentVerticalResolution": 2180,
+    "CurrentRefreshRate": 119,
+    "MinRefreshRate": 24,
+    "MaxRefreshRate": 119,
+    "AdapterRAM": null
+  }
+]

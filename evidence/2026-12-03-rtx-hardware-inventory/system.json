@@ -1,0 +1,12 @@
+{
+  "Manufacturer": "Microsoft Corporation",
+  "Model": "Microsoft Surface Laptop Ultra",
+  "SystemFamily": "Surface",
+  "SystemSKUNumber": "Surface_Laptop_Ultra_2115",
+  "SystemType": "ARM64-based PC",
+  "TotalPhysicalMemory": 68699033600,
+  "NumberOfProcessors": 1,
+  "NumberOfLogicalProcessors": 20,
+  "PCSystemType": 2,
+  "HypervisorPresent": true
+}

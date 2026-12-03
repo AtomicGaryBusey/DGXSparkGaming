@@ -1,0 +1,2855 @@
+[
+  {
+    "Class": null,
+    "Name": null,
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "HTREE",
+    "HardwareId": null,
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionDevice",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionDevice",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionDevice",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionDevice",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext Microphone",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionMicrophone",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext Microphone",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionMicrophone",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext Speaker",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionSpeaker",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext Speaker",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionSpeaker",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "SoundWire Audio Class Device Ext Speaker",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "SDCAXU",
+    "HardwareId": "SDCAXU\\ExtensionSpeaker",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "USB4 Virtual power coordination device",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "USB4",
+    "HardwareId": "USB4\\VIRTUAL_POWER_PDO&VID_NVDA&PID_8100&REV_0000",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "USB4 Virtual power coordination device",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "USB4",
+    "HardwareId": "USB4\\VIRTUAL_POWER_PDO&VID_NVDA&PID_8100&REV_0000",
+    "DriverVersion": null
+  },
+  {
+    "Class": null,
+    "Name": "USB4 Virtual power coordination device",
+    "Manufacturer": null,
+    "Status": "OK",
+    "Enumerator": "USB4",
+    "HardwareId": "USB4\\VIRTUAL_POWER_PDO&VID_NVDA&PID_8100&REV_0000",
+    "DriverVersion": null
+  },
+  {
+    "Class": "AudioEndpoint",
+    "Name": "Surface Omnisonic Speakers (SoundWire Speakers)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "MMDEVAPI\\AudioEndpoints",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "AudioEndpoint",
+    "Name": "Surface Stereo Microphones (SoundWire Audio)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "MMDEVAPI\\AudioEndpoints",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "DolbyAPO SWC Device",
+    "Manufacturer": "Dolby",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_DOLBY&PID_DAX3APOSVC",
+    "DriverVersion": "3.31000.1011.0"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "DolbyAPO SWC Device",
+    "Manufacturer": "Dolby",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_DOLBY&PID_DAX3APOSVC",
+    "DriverVersion": "3.31000.1011.0"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Microsoft Surface APO",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_MSFT&PID_SURFACEAPO",
+    "DriverVersion": "1.216.111.0"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Realtek Audio Effects Component",
+    "Manufacturer": "Realtek",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_RTK&AID_0033",
+    "DriverVersion": "14.5269.2469.792"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Realtek Audio Effects Component",
+    "Manufacturer": "Realtek",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_RTK&AID_0033",
+    "DriverVersion": "14.5269.2469.792"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Realtek Audio Effects Component",
+    "Manufacturer": "Realtek",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_RTK&AID_0033",
+    "DriverVersion": "14.5269.2469.792"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Realtek Audio Effects Component",
+    "Manufacturer": "Realtek",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_RTK&AID_0033",
+    "DriverVersion": "14.5269.2469.792"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Realtek Audio Effects Component",
+    "Manufacturer": "Realtek",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_RTK&AID_0033",
+    "DriverVersion": "14.5269.2469.792"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Realtek Audio Effects Component",
+    "Manufacturer": "Realtek",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_RTK&AID_0033",
+    "DriverVersion": "14.5269.2469.792"
+  },
+  {
+    "Class": "AudioProcessingObject",
+    "Name": "Voice Clarity",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_MSFT&AUDIO_EFFECTPACK_VOICECLARITY_V2",
+    "DriverVersion": "1.0.4.55794"
+  },
+  {
+    "Class": "Battery",
+    "Name": "Surface Battery Client Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{4AC6B371-5C32-41C4-A184-057DD7B02F7F}",
+    "HardwareId": "{4AC6B371-5C32-41C4-A184-057DD7B02F7F}\\SurfaceBatteryMptfClient",
+    "DriverVersion": "0.0.24.0"
+  },
+  {
+    "Class": "Battery",
+    "Name": "Surface Battery Miniport",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{4AC6B371-5C32-41C4-A184-057DD7B02F7F}",
+    "HardwareId": "{4AC6B371-5C32-41C4-A184-057DD7B02F7F}\\SurfaceBatteryMiniport",
+    "DriverVersion": "0.0.29.0"
+  },
+  {
+    "Class": "Battery",
+    "Name": "Surface Battery Miniport Adapter",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{4AC6B371-5C32-41C4-A184-057DD7B02F7F}",
+    "HardwareId": "{4AC6B371-5C32-41C4-A184-057DD7B02F7F}\\SurfaceBatteryMiniportAdapter",
+    "DriverVersion": "0.0.29.0"
+  },
+  {
+    "Class": "Biometric",
+    "Name": "Facial Recognition (Windows Hello) Software Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "Root\\WindowsHelloFaceSoftwareDriver",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTHLE",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTHLEDEVICE",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTHLEDEVICE",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTHLEDEVICE",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTHLEDEVICE",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "Bluetooth Device (RFCOMM Protocol TDI)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTH",
+    "HardwareId": "BTH\\MS_RFCOMM",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "MediaTek Bluetooth Adapter",
+    "Manufacturer": "Mediatek Inc.",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\VID_13D3&PID_3609&REV_0100&MI_00",
+    "DriverVersion": "1.1148.0.638"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "Microsoft Bluetooth Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTH",
+    "HardwareId": "BTH\\MS_BTHBRB",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Bluetooth",
+    "Name": "Microsoft Bluetooth LE Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTH",
+    "HardwareId": "BTH\\MS_BTHLE",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Command Queue",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2840",
+    "DriverVersion": "2.18.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Control Unit",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2808",
+    "DriverVersion": "2.20.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Face Detection",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2830",
+    "DriverVersion": "2.21.1.1"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Imaging System Processor Pass1",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2801",
+    "DriverVersion": "2.25.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Imaging System Processor Pass2",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2802",
+    "DriverVersion": "2.24.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Phase-Distortion Point Accelerator",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2850",
+    "DriverVersion": "2.13.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Secure Command Queue",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2841",
+    "DriverVersion": "2.18.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Secure Imaging System Processor Pass2",
+    "Manufacturer": "NVIDIA Corporation",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2803",
+    "DriverVersion": "2.24.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "NVIDIA Camera Sensor Interface",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2820",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "Surface Camera AVStream Device",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0731",
+    "DriverVersion": "2.480.14.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "Surface Camera Front",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_OVTI&DEV_02C1&SUBSYS_MSHW0730",
+    "DriverVersion": "2.480.14.0"
+  },
+  {
+    "Class": "Camera",
+    "Name": "Surface IR Camera Front",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_SMO&DEV_55F1&SUBSYS_MSHW0732",
+    "DriverVersion": "2.480.14.0"
+  },
+  {
+    "Class": "Computer",
+    "Name": "ACPI ARM64-based PC",
+    "Manufacturer": "(Standard computers)",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ACPIARM64",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Computer",
+    "Name": "Microsoft Corporation Microsoft Surface Laptop Ultra",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "COMPUTER\\{E6047066-D2DA-501B-91A3-CC02818A9B84}",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "DiskDrive",
+    "Name": "HFS001TFM9X189N-SKhynix",
+    "Manufacturer": "(Standard disk drives)",
+    "Status": "OK",
+    "Enumerator": "SCSI",
+    "HardwareId": "SCSI\\DiskNVMe_____________________HFS001TFM9X189N-SKhynix61002A50",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "DiskDrive",
+    "Name": "Microsoft Virtual Disk",
+    "Manufacturer": "(Standard disk drives)",
+    "Status": "OK",
+    "Enumerator": "SCSI",
+    "HardwareId": "SCSI\\DiskMsft____Virtual_Disk____1.0_",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "DiskDrive",
+    "Name": "Microsoft Virtual Disk",
+    "Manufacturer": "(Standard disk drives)",
+    "Status": "OK",
+    "Enumerator": "SCSI",
+    "HardwareId": "SCSI\\DiskMsft____Virtual_Disk____1.0_",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Display",
+    "Name": "NVIDIA NPU",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_200A&REV_0034",
+    "DriverVersion": "32.0.16.2147"
+  },
+  {
+    "Class": "Display",
+    "Name": "NVIDIA RTX Spark N1X (6144-core Blackwell RTX GPU)",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_2E03&SUBSYS_01091414&REV_A1",
+    "DriverVersion": "32.0.16.2147"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Hynix NVME HFS001TFM9X189N PCB01 Storage Firmware Update",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\StorageFwUpdate_Hynix_HFS001TFM9X189N",
+    "DriverVersion": "0.0.25.0"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface Regulatory E-Labeling Data",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{04172d6d-006f-481d-a99c-ce17fd5d4a79}&REV_1020200",
+    "DriverVersion": "1.2.2.0"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface Retimer (Port 0)",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{9fb2ce82-143b-4c07-a6f5-a5172944fdfe}&REV_53860101",
+    "DriverVersion": "83.134.1.1"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface Retimer (Port 1)",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{e5ced300-0bd8-4788-acb7-995042755e42}&REV_53860101",
+    "DriverVersion": "83.134.1.1"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface Retimer (Port 2)",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{95a0aa74-a4d3-411d-8e26-df7819082079}&REV_53860101",
+    "DriverVersion": "83.134.1.1"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface RF",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{604483cd-a834-4251-b3d8-90fb3bb0bf6f}&REV_1000003",
+    "DriverVersion": "1.0.0.3"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface System Aggregator",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{a7b8c9d0-1e2f-4a5b-8c7d-9e0f1a2b3c4d}&REV_6004475",
+    "DriverVersion": "6.68.117.0"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface TCON",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{cab77a59-cf9e-4f79-819f-7602a23ec1b1}&REV_A120012A",
+    "DriverVersion": "161.32.1.42"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface TCPM",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{51e187ee-b30d-4318-9907-4e3fef457391}&REV_3000404",
+    "DriverVersion": "3.4.4.0"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface Touch",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{2623db1f-8e44-489c-ae67-d463dec54524}&REV_4000200",
+    "DriverVersion": "4.0.2.0"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface Touchpad",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{8da7b090-d682-469d-85a7-80755604da1f}&REV_8E035813",
+    "DriverVersion": "142.856.19.0"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface TPM",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{4ba9555d-e320-4fac-9afc-e86bd93c949f}&REV_7020501",
+    "DriverVersion": "7.2.5.1"
+  },
+  {
+    "Class": "Firmware",
+    "Name": "Surface UEFI",
+    "Manufacturer": "Microsoft Corporation",
+    "Status": "OK",
+    "Enumerator": "UEFI",
+    "HardwareId": "UEFI\\RES_{70bf1945-a986-48d5-a853-65503d226d13}&REV_8001D00",
+    "DriverVersion": "8.29.0.0"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTHLEDEVICE",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "HID-compliant device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0794&Col07",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "HID-compliant device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0794&Col04",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "HID-compliant vendor-defined device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0794&Col06",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "I2C HID Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0794",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Portable Device Control device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\HID_DEVICE_SYSTEM_VHF&Col01",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "SPI HID Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFW&DEV_1111&REV_0001",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Button Converted Portable Button Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BUTTONCONVERTER",
+    "HardwareId": "ButtonConverter\\ConvertedDevice",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Button VHF HID Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "VHF",
+    "HardwareId": "HID_DEVICE_SYSTEM_VHF",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface HID Consumer Control Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\ConvertedDevice&Col02",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface HID Consumer Control Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\HID_DEVICE_SYSTEM_VHF&Col02",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface HID Consumer Control Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0794&Col02",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Hid Mini Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{2DEDC554-A829-42AB-90E9-E4E4B4772981}",
+    "HardwareId": "{2DEDC554-A829-42AB-90E9-E4E4B4772981}\\Target_SAM&Category_HID",
+    "DriverVersion": "0.9.186.0"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface HID System Controller",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\ConvertedDevice&Col03",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface HID System Controller",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0794&Col05",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface HID Touchpad",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0734&Col04",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Navigation Accessory",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0794&Col03",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Command Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0735&REV_0001&Col02",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Command Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0735&REV_0001&Col04",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Command Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0735&REV_0001&Col05",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Finger Declaration Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0735&REV_0001&Col01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Firmware Update",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0735&REV_0001&Col03",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Screen Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0735&REV_0001",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch System Command Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0734&Col02",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Vendor Feature 1 Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0735&REV_0001&Col06",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touch Vendor Feature 2 Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0735&REV_0001&Col07",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touchpad Communications",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0734&Col03",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touchpad Configuration",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0734&Col05",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "HIDClass",
+    "Name": "Surface Touchpad Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0734",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Keyboard",
+    "Name": "Surface HID Keyboard",
+    "Manufacturer": "(Standard keyboards)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\ConvertedDevice&Col01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Keyboard",
+    "Name": "Surface HID Keyboard",
+    "Manufacturer": "(Standard keyboards)",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0794&Col01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "Microsoft Streaming Service Proxy",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SW",
+    "HardwareId": "SW\\{96E080C7-143C-11D1-B40F-00A0C9223196}",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "NVIDIA ACX Streaming Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_9022&SUBSYS_MSHW0736",
+    "DriverVersion": "2.18.0.0"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "NVIDIA High Definition Audio",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "HDAUDIO",
+    "HardwareId": "HDAUDIO\\FUNC_01&VEN_10DE&DEV_0033&SUBSYS_10DE0101&REV_1001",
+    "DriverVersion": "1.4.6.6"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "NVIDIA Virtual Audio Device (Wave Extensible) (WDM)",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "USB\\VID_0955&PID_9000",
+    "DriverVersion": "4.92.0.0"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "Sdca Capture Audio Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}",
+    "HardwareId": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}\\Capture&CP_{15032e02-e2dc-11f1-a8bb-<node-redacted>}",
+    "DriverVersion": "2.18.0.0"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "Sdca Capture Audio Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}",
+    "HardwareId": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}\\Capture&CP_{15032e08-e2dc-11f1-a8bb-<node-redacted>}",
+    "DriverVersion": "2.18.0.0"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "Sdca Render Audio Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}",
+    "HardwareId": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}\\Render&CP_{15032e13-e2dc-11f1-a8bb-<node-redacted>}",
+    "DriverVersion": "2.18.0.0"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "Sdca Render Audio Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}",
+    "HardwareId": "{0B715B42-EB9D-48E9-BC20-05E0B9964E22}\\Render&CP_{15032e01-e2dc-11f1-a8bb-<node-redacted>}",
+    "DriverVersion": "2.18.0.0"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_1320&TYPE_01&VER_01&ADR_04&LID_00&UID_00&SUBSYS_308E10EC",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_1320&TYPE_03&VER_01&ADR_02&LID_00&UID_00&SUBSYS_308E10EC&DynamicEnumMicrophone0",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_0721&TYPE_06&VER_01&ADR_01&LID_00&UID_00&SUBSYS_308E10EC&DynamicEnumMicrophone0",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_0721&TYPE_06&VER_01&ADR_01&LID_00&UID_00&SUBSYS_308E10EC&DynamicEnumSpeaker0",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_1320&TYPE_01&VER_01&ADR_04&LID_00&UID_02&SUBSYS_308E10EC&DynamicEnumSpeaker0",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_1320&TYPE_01&VER_01&ADR_04&LID_00&UID_02&SUBSYS_308E10EC",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_AGGREGATOR",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_0721&TYPE_06&VER_01&ADR_01&LID_00&UID_00&SUBSYS_308E10EC",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_1320&TYPE_03&VER_01&ADR_02&LID_00&UID_00&SUBSYS_308E10EC",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Audio",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_1320&TYPE_01&VER_01&ADR_04&LID_00&UID_00&SUBSYS_308E10EC&DynamicEnumSpeaker0",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MEDIA",
+    "Name": "SoundWire Speakers",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_FUNCTION_10&MAN_025D&FUNC_1320&TYPE_01&VER_01&ADR_04&SUBSYS_308E10EC&AGGREGATEDSPEAKER",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Monitor",
+    "Name": "Surface Calibrated Panel",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "DISPLAY",
+    "HardwareId": "MONITOR\\LGD07CD",
+    "DriverVersion": "3.8.435.0"
+  },
+  {
+    "Class": "Mouse",
+    "Name": "Surface HID Mouse",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSHW&DEV_0734&Col01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "MTD",
+    "Name": "Realtek PCIE CardReader",
+    "Manufacturer": "Realtek Semiconductor Corp.",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10EC&DEV_525A&SUBSYS_00811414&REV_01",
+    "DriverVersion": "10.0.26200.21389"
+  },
+  {
+    "Class": "Net",
+    "Name": "Bluetooth Device (Personal Area Network)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "BTH",
+    "HardwareId": "BTH\\MS_BTHPAN",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Net",
+    "Name": "Hyper-V Virtual Switch Extension Adapter",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "vms_vsmp",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "Hyper-V Virtual Switch Extension Adapter #2",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "vms_vsmp",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "MediaTek Wi-Fi 7 MT7925 Wireless LAN Card",
+    "Manufacturer": "MediaTek, Inc.",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_14C3&DEV_7925&SUBSYS_63711A3B&REV_00",
+    "DriverVersion": "6.4.0.3800"
+  },
+  {
+    "Class": "Net",
+    "Name": "Microsoft Kernel Debug Network Adapter",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "root\\kdnic",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "Net",
+    "Name": "Realtek USB 5GbE Family Controller #2",
+    "Manufacturer": "Realtek",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\VID_0BDA&PID_8157&REV_30F0",
+    "DriverVersion": "11.19.20.602"
+  },
+  {
+    "Class": "Net",
+    "Name": "Tailscale Tunnel",
+    "Manufacturer": "WireGuard LLC",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "Wintun",
+    "DriverVersion": "0.14.0.0"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (IKEv2)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_agilevpnminiport",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (IP)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_ndiswanip",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (IPv6)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_ndiswanipv6",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (L2TP)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_l2tpminiport",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (Network Monitor)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_ndiswanbh",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (PPPOE)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_pppoeminiport",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (PPTP)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_pptpminiport",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Net",
+    "Name": "WAN Miniport (SSTP)",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "ms_sstpminiport",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "PrintQueue",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "PrintQueue",
+    "Name": "<paired/peripheral device - name redacted>",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Processor",
+    "Name": "NVIDIA RTX Spark N1X (6144-core GPU, 20-core CPU)",
+    "Manufacturer": "(Standard processor types)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0007",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "SCSIAdapter",
+    "Name": "Microsoft Storage Spaces Controller",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "Root\\Spaceport",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "SCSIAdapter",
+    "Name": "Microsoft VHD Loopback Controller",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "{8E7BD593-6E6C-4C52-86A6-77175494DD8E}",
+    "HardwareId": "{8e7bd593-6e6c-4c52-86a6-77175494dd8e}\\MsVhdHba",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "SCSIAdapter",
+    "Name": "Standard NVM Express Controller",
+    "Manufacturer": "Standard NVM Express Controller",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_1C5C&DEV_1069&SUBSYS_10691C5C&REV_00",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "SCSIAdapter",
+    "Name": "Xvdd SCSI Miniport",
+    "Manufacturer": "Xbox",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "XvddRootDevice",
+    "DriverVersion": "10.0.22030.1"
+  },
+  {
+    "Class": "SecurityDevices",
+    "Name": "Microsoft Pluton security processer",
+    "Manufacturer": "MSFT",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8601&REV_0001",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "SecurityDevices",
+    "Name": "Microsoft Pluton security processor",
+    "Manufacturer": "(Standard)",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "Root\\PlutonQc",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "SecurityDevices",
+    "Name": "Trusted Platform Module 2.0",
+    "Manufacturer": "(Standard)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NTC&DEV_0702",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Sensor",
+    "Name": "HID Sensor Collection V2",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\VEN_MSFW&DEV_1111&REV_0001",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "SoftwareComponent",
+    "Name": "DolbyAPO Software Device (HSA)",
+    "Manufacturer": "Dolby",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_DOLBY&PID_DAX3HSA_DolbyAccessOEM",
+    "DriverVersion": "3.30900.900.0"
+  },
+  {
+    "Class": "SoftwareComponent",
+    "Name": "DolbyAPO Software Device (HSA)",
+    "Manufacturer": "Dolby",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_DOLBY&PID_DAX3HSA_DolbyAccessOEM",
+    "DriverVersion": "3.30900.900.0"
+  },
+  {
+    "Class": "SoftwareComponent",
+    "Name": "Generic software component",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_DOLBY&PID_HSA_DolbyVisionExt",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "Bluetooth",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "MediaTek Bluetooth Audio Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SWC\\VEN_0E8D&SID_0001",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "Microsoft Device Association Root Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "Microsoft GS Wavetable Synth",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "Microsoft Radio Device Enumeration Bus",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "Microsoft RRAS Root Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "NVIDIA Platform Controllers and Framework",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0820",
+    "DriverVersion": "32.0.16.1679"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "Surface Camera Sensor Group",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": "SGDEVAPI\\SensorGroup",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "SoftwareDevice",
+    "Name": "Wi-Fi",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SWD",
+    "HardwareId": null,
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Audio Compositor Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0018",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Fan",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0C0B",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Lid",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0C0D",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Processor Container Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0010",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Processor Container Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0010",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Processor Container Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0010",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Processor Container Device",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_0010",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "ACPI Thermal Zone",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\ThermalZone",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Charge Arbitration Driver",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\CAD",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Composite Bus Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\CompositeBus",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "MeTelemetryKMD Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8810&REV_0001",
+    "DriverVersion": "2.9.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft ACPI-Compliant System",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI_HAL",
+    "HardwareId": "ACPI_HAL\\PNP0C08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Basic Display Driver",
+    "Manufacturer": "(Standard display types)",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\BasicDisplay",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Basic Render Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\BasicRender",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Hyper-V PCI Server",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "root\\Vpcivsp",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Hyper-V Virtual Disk Server",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "root\\storvsp",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Hyper-V Virtual Machine Bus Provider",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "root\\VMBus",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Hyper-V Virtualization Infrastructure Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\VID",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Hypervisor Service",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\hvservice",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft System Management BIOS Driver",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\mssmbios",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft UEFI-Compliant System",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI_HAL",
+    "HardwareId": "ACPI_HAL\\UEFI",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Microsoft Virtual Drive Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\vdrvroot",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Motherboard resources",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0C02",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Motherboard resources",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0C02",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "NDIS Virtual Network Adapter Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\NdisVirtualBus",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "System",
+    "Name": "NV DSP HiFi1",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8303&SUBSYS_MSHW0736",
+    "DriverVersion": "2.13.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NV DSP HiFi5-0",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8301&SUBSYS_MSHW0736",
+    "DriverVersion": "2.13.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NV DSP HiFi5-1",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8302&SUBSYS_MSHW0736",
+    "DriverVersion": "2.13.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA Camera Memory Allocator",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2860",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA GPIO Controller",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_9221",
+    "DriverVersion": "2.15.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA High Definition Audio Controller",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_2014&SUBSYS_010110DE&REV_0001",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA I2C Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0200",
+    "DriverVersion": "2.16.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA I2C Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0200",
+    "DriverVersion": "2.16.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA I2C Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0200",
+    "DriverVersion": "2.16.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA I2C Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0200",
+    "DriverVersion": "2.16.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA I2C Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0200",
+    "DriverVersion": "2.16.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA I2C Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0200",
+    "DriverVersion": "2.16.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA I2C Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0200",
+    "DriverVersion": "2.16.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA Platform Extension Plug-in",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_6210",
+    "DriverVersion": "2.27.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA SoundWire Controller Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_9100&SUBSYS_308E10EC",
+    "DriverVersion": "2.29.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA Spi Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0210",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA Spi Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0210",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVIDIA Spi Controller Driver",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0210",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "nvSCP Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8200",
+    "DriverVersion": "2.25.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "nvsrootmbx Device",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8600&REV_0001",
+    "DriverVersion": "2.17.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "NVUART Device",
+    "Manufacturer": "Nvidia",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_0240",
+    "DriverVersion": "15.13.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Complex",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0A08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Complex",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0A08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Complex",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0A08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Complex",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0A08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Complex",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0A08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Complex",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0A08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Complex",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_PNP&DEV_0A08",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Port",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_22CE&SUBSYS_00000000&REV_01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Port",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_22CF&SUBSYS_00000000&REV_01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Port",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_22D0&SUBSYS_00000000&REV_01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Port",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_22CF&SUBSYS_00000000&REV_01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Port",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_22D1&SUBSYS_00000000&REV_00",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Port",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_22CF&SUBSYS_00000000&REV_01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "PCI Express Root Port",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "PCI",
+    "HardwareId": "PCI\\VEN_10DE&DEV_22D0&SUBSYS_00000000&REV_01",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Plug and Play Software Device Enumerator",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\SWENUM",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Remote Desktop Device Redirector Bus",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\RDPBUS",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "SoundWire Audio Multifunction Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_PERIPHERAL&MAN_025D&PART_0721&UID_00&LID_00",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "SoundWire Audio Multifunction Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_PERIPHERAL&MAN_025D&PART_1320&UID_00&LID_00",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "SoundWire Audio Multifunction Device",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "SOUNDWIRE",
+    "HardwareId": "SOUNDWIRE\\SDCA_PERIPHERAL&MAN_025D&PART_1320&UID_02&LID_00",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface ACPI Platform Extension Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0299",
+    "DriverVersion": "3.63.44.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface ACPI Wake Alarm",
+    "Manufacturer": "(Standard system devices)",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_ACPI&DEV_000E&SUBSYS_MSHW0217",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Button",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0040",
+    "DriverVersion": "0.0.32.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Display Hardware Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0380",
+    "DriverVersion": "3.5.49.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Hot Plug - SAM",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{9086E8DA-C79D-4B1D-9B5A-9A7001F136CC}",
+    "HardwareId": "{9086E8DA-C79D-4B1D-9B5A-9A7001F136CC}\\Target_SAM&Category_HostRegister",
+    "DriverVersion": "3.207.0.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Integration",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0733",
+    "DriverVersion": "142.0.9.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Integration Service",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{98DE32A9-5D44-419E-B67D-66072BCEF58B}",
+    "HardwareId": "{98DE32A9-5D44-419E-B67D-66072BCEF58B}\\SISD_DEVICE",
+    "DriverVersion": "6.217.6.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Machine Learning Service Device",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{624C9537-FDD7-4EFF-8FB6-80962156E911}",
+    "HardwareId": "{624C9537-FDD7-4EFF-8FB6-80962156E911}\\SMLS_DEVICE",
+    "DriverVersion": "6.35.69.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Radio Monitor",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{98DE32A9-5D44-419E-B67D-66072BCEF58B}",
+    "HardwareId": "{98DE32A9-5D44-419E-B67D-66072BCEF58B}\\SurfaceSarManager",
+    "DriverVersion": "3.1194.7.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Serial Hub Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0084",
+    "DriverVersion": "9.167.27.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface System Telemetry Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{0F06E22B-D143-4476-A4A6-24AAAACACAF9}",
+    "HardwareId": "{0F06E22B-D143-4476-A4A6-24AAAACACAF9}\\SurfaceMptfTelemetryDriver",
+    "DriverVersion": "10.105.57.0"
+  },
+  {
+    "Class": "System",
+    "Name": "Surface Thermal Service",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{FB8E32DD-12C2-4644-868F-D2CBAD208072}",
+    "HardwareId": "{FB8E32DD-12C2-4644-868F-D2CBAD208072}\\SurfaceThermalService",
+    "DriverVersion": "0.1.17.0"
+  },
+  {
+    "Class": "System",
+    "Name": "UMBus Root Bus Enumerator",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "root\\umbus",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "System",
+    "Name": "Volume Manager",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ROOT",
+    "HardwareId": "ROOT\\VOLMGR",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Microsoft Customized IO Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_000B",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Microsoft Temperature Sensor Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_000A",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Microsoft Temperature Sensor Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_000A",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Microsoft Temperature Sensor Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_000A",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Microsoft Temperature Sensor Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_000A",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "MPTF Core",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "{16C280BF-D438-43C1-BBF3-688CA0D43E2F}",
+    "HardwareId": "{16C280BF-D438-43C1-BBF3-688CA0D43E2F}\\MptfBlobPackage",
+    "DriverVersion": "142.0.28.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "MPTF Custom IO Signal Client Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_0011",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "MPTF Power Limit Client Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_000F",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "MPTF Power Source Client Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_0010",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "MPTF Power Tracker Core",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_0012",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "MPTF Thermal Policy Driver",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSFT&DEV_000E",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "Thermal",
+    "Name": "Surface Native Temperature Sensor Driver",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_MSHW&DEV_0800",
+    "DriverVersion": "0.0.22.0"
+  },
+  {
+    "Class": "UCM",
+    "Name": "Surface UCM UCSI HID Client",
+    "Manufacturer": "Surface",
+    "Status": "OK",
+    "Enumerator": "HID",
+    "HardwareId": "HID\\Target_SAM&Category_HID",
+    "DriverVersion": "2.57.31.0"
+  },
+  {
+    "Class": "USB",
+    "Name": "Generic SuperSpeed USB Hub",
+    "Manufacturer": "(Standard USB HUBs)",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\VID_05E3&PID_0625&REV_0617",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "Generic USB Hub",
+    "Manufacturer": "(Standard USB HUBs)",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\VID_05E3&PID_0610&REV_0617",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "NVIDIA USB3.2 eXtensible Host Controller",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8000",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "USB",
+    "Name": "NVIDIA USB3.2 eXtensible Host Controller",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8000",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "USB",
+    "Name": "NVIDIA USB3.2 eXtensible Host Controller",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8000",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "USB",
+    "Name": "NVIDIA USB3.2 eXtensible Host Controller",
+    "Manufacturer": "NVIDIA",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8000",
+    "DriverVersion": "2.14.0.0"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB Composite Device",
+    "Manufacturer": "(Standard USB Host Controller)",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\VID_13D3&PID_3609&REV_0100",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB Root Hub (USB 3.0)",
+    "Manufacturer": "(Standard USB HUBs)",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\ROOT_HUB30&VIDNVDA&PID8000&REV0000",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB Root Hub (USB 3.0)",
+    "Manufacturer": "(Standard USB HUBs)",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\ROOT_HUB30&VIDNVDA&PID8000&REV0000",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB Root Hub (USB 3.0)",
+    "Manufacturer": "(Standard USB HUBs)",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\ROOT_HUB30&VIDNVDA&PID8000&REV0000",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB Root Hub (USB 3.0)",
+    "Manufacturer": "(Standard USB HUBs)",
+    "Status": "OK",
+    "Enumerator": "USB",
+    "HardwareId": "USB\\ROOT_HUB30&VIDNVDA&PID8000&REV0000",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB4 Root Router (1.0)",
+    "Manufacturer": "Generic USB4 Device Router",
+    "Status": "OK",
+    "Enumerator": "USB4",
+    "HardwareId": "USB4\\ROOT_DEVICE_ROUTER&VID_NVDA&PID_8100&REV_0000",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB4 Root Router (1.0)",
+    "Manufacturer": "Generic USB4 Device Router",
+    "Status": "OK",
+    "Enumerator": "USB4",
+    "HardwareId": "USB4\\ROOT_DEVICE_ROUTER&VID_NVDA&PID_8100&REV_0000",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB4 Root Router (1.0)",
+    "Manufacturer": "Generic USB4 Device Router",
+    "Status": "OK",
+    "Enumerator": "USB4",
+    "HardwareId": "USB4\\ROOT_DEVICE_ROUTER&VID_NVDA&PID_8100&REV_0000",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB4(TM) Host Router (Microsoft)",
+    "Manufacturer": "Generic USB4 Host Router",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8100",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB4(TM) Host Router (Microsoft)",
+    "Manufacturer": "Generic USB4 Host Router",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8100",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "USB",
+    "Name": "USB4(TM) Host Router (Microsoft)",
+    "Manufacturer": "Generic USB4 Host Router",
+    "Status": "OK",
+    "Enumerator": "ACPI",
+    "HardwareId": "ACPI\\VEN_NVDA&DEV_8100",
+    "DriverVersion": "10.0.28000.3614"
+  },
+  {
+    "Class": "Volume",
+    "Name": "Volume",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\Volume",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "Volume",
+    "Name": "Volume",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\Volume",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "Volume",
+    "Name": "Volume",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\Volume",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "Volume",
+    "Name": "Volume",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\Volume",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "Volume",
+    "Name": "Volume",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\Volume",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "Volume",
+    "Name": "Volume",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\Volume",
+    "DriverVersion": "10.0.28000.3365"
+  },
+  {
+    "Class": "VolumeSnapshot",
+    "Name": "Generic volume shadow copy",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\VolumeSnapshot",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "VolumeSnapshot",
+    "Name": "Generic volume shadow copy",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\VolumeSnapshot",
+    "DriverVersion": "10.0.28000.1"
+  },
+  {
+    "Class": "VolumeSnapshot",
+    "Name": "Generic volume shadow copy",
+    "Manufacturer": "Microsoft",
+    "Status": "OK",
+    "Enumerator": "STORAGE",
+    "HardwareId": "STORAGE\\VolumeSnapshot",
+    "DriverVersion": "10.0.28000.1"
+  }
+]
