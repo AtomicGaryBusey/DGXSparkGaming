@@ -189,6 +189,7 @@ Skip for now:
   - These DLLs are x64 and the game runs under Prism, so Streamline and DLSS load in an emulated process. That NGX works there is consistent with this project's War Thunder NR result, but it is **not tested for Skyrim**.
   - Streamline's interposer hooks DXGI/D3D; under emulation that is a fresh risk point. Test Upscaling on its own first, with Crash Logger.
   - At ~60% GPU for vanilla Ultra at 60 fps, **DLAA or DLSS Quality without FG** is probably the best-looking choice. FG only engages at ≥120 Hz, and the panel refresh rate is not known here.
+  > **Since measured (stage 3, `2a45dc2`, and §6):** Streamline, DLSS and AMD FG all run under Prism. The panel runs at 119 Hz (EDID range 24–120 Hz), and FG engages with the settings recorded in `docs/rtx/RESULTS.md`. Windows' Dynamic refresh rate must be off, or games see 60 Hz.
 
 ---
 
@@ -203,9 +204,11 @@ Skip for now:
    - RWR uses the Overrides JSON system, which its author says is "generally compatible between CS releases", but this is **unverified for 2.0**.
    - Fallback: Cathedral Weathers 398809.
    - RWR is also young (~18k unique downloads) compared with Cathedral (~1.2M).
+   > **Answered 2026-12-02: it is not compatible as shipped.** CS 2.0.1 no longer reads the old `Overrides\RealWeathers_*.json` files; it shows "Feature issues: 1", and RWR's feature tuning is silently ignored. Fix applied: five of the six files were moved into a **Baseline preset pack** at `Presets/RealWeathers/Baseline/`, with a manifest written to the format in the CS 2.0.1 source. The pack is then enabled in the CS menu (Presets → **Baseline** chip). The sixth file (HDR at 203 nits, which the author calls experimental) was left out; the originals are kept in `%USERPROFILE%\src\rwr-overrides-original\`. See §6.
 3. **202X Complex Terrain Parallax under CS.** No CS statement on its page (last update 2022). Works through Terrain Helper *(inferred)*. Test it before running DynDOLOD, because terrain parallax changes what xLODGen should bake.
 4. **Happy Little Trees is old** (2.03 from 2022, update from 2023), though its 3D LOD add-on is from 2025. Chosen because Tree Wind's page names it. **Not compared** against Myrkvior, Aspens Ablaze or Enhanced Vanilla Trees.
 5. **Lux requirements and FOMOD status not fully verified** (manifest truncated). Lux Orbis/Via for exteriors were not researched.
+   > **Corrected 2026-12-02 (applied on the laptop):** this plan missed two **hard** requirements. `Lux.esp` (7.0 and 7.1) lists `Lux - Resources.esp` as a master, and it is not in the Lux archive. Launching without it crashes at load. Lux's page names the **Lux resource pack** (the "No ENB light" variant for CS, about 600 MB, plus its small plugin update) and the **Lux patch hub** (about 290 MB; its installer picked patches for CC fish, Saints and Seducers, and Water for ENB). See §6.
 6. **DynDOLOD DLL NG on 1.6.1170.**
    - Inferred from the "1.6.x" / historic "1.6.11xx" file labels; not read from the current description.
    - PapyrusUtil as a requirement is inferred from DynDOLOD docs, not checked here.
@@ -223,3 +226,40 @@ Skip for now:
     - Particle-light mods (e.g. ENB Light) with CS's Light Limit Fix.
     - Simplicity of Sea, which search results attributed to CS docs; id not looked up.
     - Snow and PBR texture packs. A PBR pass via PGPatcher is a later-stage option.
+
+---
+
+## 6. Applied on the laptop, 2026-12-02 and 2026-12-03 (main session)
+
+Batches 1–2 of this plan are installed: the CS add-ons, Assorted Mesh Fixes, Real Weathers + Smoother Skies, Lux, Water for ENB, Happy Little Trees and the DrJacopo/Cathedral 3D grass. **Still to do:** batch 3 (Skyrim 202X, about 26 GB), batch 4 (LOD: PGPatcher, xLODGen, TexGen, DynDOLOD) and the grass-cache check.
+
+### What the plan got wrong or missed
+- **Lux needs two more mods** (§5 item 5): the resource pack (No ENB light) with its plugin update, and the patch hub.
+- **Real Weathers' CS overrides are dead under CS 2.0.1** until converted to a Baseline preset pack (§5 item 2).
+- **Vortex conflict rules** that had to be set by hand (each pair: the first loads **after** the second):
+  | Loads after | Over | Why |
+  |---|---|---|
+  | Lux (main plugin update) | Lux (main) | 7.1's `Lux.esp` replaces 7.0's |
+  | Lux (main) | Assorted Mesh Fixes | Lux's author: Lux overwrites everything except its own patches |
+  | Updated Lux - Resources plugin | Lux resource pack (No ENB light) | the update replaces the pack's plugin |
+  | Happy Little Trees | Assorted Mesh Fixes | HLT replaces the whole tree models |
+  | HLT Patch (2.05) | Happy Little Trees, Assorted Mesh Fixes | the patch updates HLT |
+  | DrJacopo's 3D Grass Library | Cathedral - 3D Landscapes | library is newer (16.53 vs 16.41). Our reasoning, not the author's |
+  
+  Checked afterwards by hash: the deployed `Lux.esp` is 7.1 and `Lux - Resources.esp` is the updated plugin. All 18 enabled plugins have their masters loaded, in order.
+- **Vortex's "Address Library requires SKSE 2.3.1" warning is a false alarm** on a 1.6.1170 downgrade. Vortex reads "1.7.104" from the mod name, but the All-in-One package ships the 1.6.1170 database (`versionlib-1-6-1170-0.bin`). Its "Enable this version" button would switch on SKSE 2.3.1, which cannot load on this exe. Hide the warning; **never enable SKSE 2.3.1**.
+
+### Performance tuning at 3270x2180 (CS 2.0.1, DLSS + AMD FG, Helgen outdoors)
+Read from CS's F10 overlay in F12 screenshots, same save and spot unless noted. These are overlay readings, not a frame-time capture.
+
+| Setting | Real fps | With FG | DLSS upscale | Present (CPU waiting on GPU) | Shadows ("Utility") |
+|---|---|---|---|---|---|
+| Preset M (CS "Default"), 7 shots | about 28–31 | — | 8.4–11.7 ms, about 10.6 avg | — | — |
+| **Preset K**, 5 shots | about 31 | about 63 | 6.1–6.9 ms, about 6.7 avg | about 14 ms | about 6 ms |
+| Preset K at **2560x1600** (right save) | 42.7–53.0, about 50 | 85–106, about 99 | 2.2–2.8 ms | 1.2–3.5 ms | 7.5–8.4 ms, about 3,400 draw calls |
+
+- **DLSS Model Preset: K, not "Default".** Default picks Preset M, the newest and most expensive model: it cost about 4 ms more per frame and swung about 3.3 ms frame to frame (K: about 0.8 ms). Set it in CS → Upscaling, **click Save**, restart the game.
+- **Resolution is the biggest lever.** At 2560x1600 the GPU stops being the limit (Present falls to about 1–3 ms). The one dip (42.7 fps) coincided with the overlay's unattributed "Other" row at 12.4 ms while shader rows held steady, which points to the CPU side, i.e. game code under Prism. That is an inference, not a measurement.
+- **2560x1706 is not offered** by the driver (modes: 1920x1080/1200/1440, 2048x1536, 2560x1440, 2560x1600, 3270x2180). In borderless mode the Windows desktop resolution must match `iSize`, so a lower game resolution means changing Windows too.
+- **AGB chose full 3270x2180** (no black bars) and to recover speed through shadows. Test in progress: `fShadowDistance` 10000 → 6000, baseline the Preset K row above. Next lever if needed: `iShadowMapResolution` 4096 → 2048.
+- **Editing `SkyrimPrefs.ini`:** only with the game closed (Skyrim rewrites it on exit), and in all three copies (`SkyrimPrefs.ini`, `.ini.base`, `.ini.baked`), because Vortex rebuilds the file from its copies. Edit byte-exact: Git Bash `sed -i` strips the CRLF line endings. Originals: `%USERPROFILE%\src\skyrim-ini-backup-20261202-211525\`.
