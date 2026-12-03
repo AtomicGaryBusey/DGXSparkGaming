@@ -151,13 +151,16 @@ cat > "$CFG" <<CFGEOF
 //
 // logFile 2 = log AND FLUSH EVERY WRITE. With 1 the buffer is lost in the crash,
 // which loses exactly the lines this exists to capture.
+//
+// NO SEMICOLONS IN THESE COMMENTS. id Tech 4 splits a line into commands on the
+// semicolon BEFORE it strips comments, so the text after one is executed.
 seta logFile "2"
 seta logFileName "qconsole.log"
 seta com_showFPS "1"
 seta com_allowConsole "1"
-// pinned so the run has no unrecorded variable; 0 is the stock default
+// Pinned so the run has no unrecorded variable (0 is the stock default).
 seta win_enableFPUExceptions "0"
-// id Tech 4 defaults to a 640x480 window here; r_mode -1 honours the custom size
+// id Tech 4 defaults to a 640x480 window here, and r_mode -1 honours the custom size.
 seta r_mode "-1"
 seta r_customWidth "$W"
 seta r_customHeight "$H"

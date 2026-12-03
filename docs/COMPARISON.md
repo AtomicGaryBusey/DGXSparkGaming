@@ -72,6 +72,6 @@ ones come from the Windows-on-ARM-Tools submodule.
 
 | Title | DGX Spark | RTX Spark | What the pair shows |
 |---|---|---|---|
-| **Quake 4** (32-bit OpenGL, id Tech 4) | — | Prism Default: plays, about 60 fps, and the engine's x87 check never fired in about 5 minutes. [`rtx/RESULTS.md`](rtx/RESULTS.md) | Waiting for the DGX column. If the DGX failure stands, the x87 stop is not intrinsic to the game on this GPU family |
+| **Quake 4** (32-bit OpenGL, id Tech 4) | **Depends on the translator.** Box64: plays (`game/airdefense1`, movement and weapons, human at the keyboard, 2026-09-07; the run did not record whether the local Box64 patches were in). FEX: `SetPixelFormat failed`, no GL context, so the x87 check is never reached. The one frame-1 x87 stop on record (`TAGS=0000ffc0`) cannot be attributed to a translator: its log was overwritten. [`dgx/RESULTS.md`](dgx/RESULTS.md) | Prism Default: plays, about 60 fps, and the engine's x87 check never fired in about 5 minutes. [`rtx/RESULTS.md`](rtx/RESULTS.md) | The game plays on both platforms, so nothing about it is intrinsic to the title on this GPU family. On the DGX the translator decides: FEX stops at WGL pixel-format selection, before the engine's x87 check can run. The x87 check has not fired in any run whose translator is known, on either platform |
 
 Per-platform results: [`dgx/RESULTS.md`](dgx/RESULTS.md), [`rtx/RESULTS.md`](rtx/RESULTS.md).
