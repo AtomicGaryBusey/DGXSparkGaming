@@ -1,0 +1,22 @@
+run: Quake 4 (Steam 2210), first launch on RTX Spark, Prism DEFAULT
+armed: 2026-12-02T22:50:58.6335016-08:00
+exe: C:\Program Files (x86)\Steam\steamapps\common\Quake 4\Quake4.exe  sha256 A5A9A1F9C17A87CC1FD6B0B32D1E0F7A8C3A18ED3B49CD998474D5FC4B45AE80  5042176 bytes
+machine: C:\Program Files (x86)\Steam\steamapps\common\Quake 4\Quake4.exe	(none: Prism defaults)   [other layers kept: HIGHDPIAWARE]
+
+layers value (HKCU): ~ HIGHDPIAWARE   <- HIGHDPIAWARE is a Windows display setting, not Prism (Skyrim needed it at 200% scaling)
+windows: 10.0.28000  build 28000.3620
+gpu driver: 32.0.16.2147
+display: 3270x2180 @119 desktop; game set to 2560x1600 fullscreen via autoexec.cfg
+qconsole.log present before run: False
+
+--- result (recorded after the run) ---
+session: log opened 22:57:57, last write 23:03:20 (about 5 minutes), process gone, clean "Game Map Shutdown"
+power: Balanced, AC
+map: game/airdefense1 loaded in 11402 msec, autosave written
+x87: qconsole.log (logFile 2, flushed per line) has NO "FPU stack is not empty", NO "TAGS =", NO "num values on stack"
+Windows Application log: no Quake4 error/WER events since 22:55
+performance: about 60 fps on the in-game com_showFPS counter, read by AGB (id Tech 4 runs its game tic at 60 Hz). No frame-time capture.
+observed by AGB: "running extremely well", stable; no controller support (the game has none);
+  the touchpad stops responding while WASD/arrow keys are held (Windows touchpad palm-rejection setting, not the game)
+config diff pre->post: the game wrote r_mode 24, r_customHeight 1600, r_aspectRatio 2 back into Quake4Config.cfg
+known noise: "Unknown command '0'" = a ';' inside a comment in our autoexec.cfg; OpenAL32.dll absent -> stereo fallback

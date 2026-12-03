@@ -72,9 +72,6 @@ ones come from the Windows-on-ARM-Tools submodule.
 
 | Title | DGX Spark | RTX Spark | What the pair shows |
 |---|---|---|---|
-
-*None yet. The RTX test plan in [`rtx/RESULTS.md`](rtx/RESULTS.md#test-plan) starts with titles
-whose DGX status is a known failure (Quake 4, RDR2, Elden Ring), so the first rows will be
-controls for open DGX diagnoses.*
+| **Quake 4** (32-bit OpenGL, id Tech 4) | — | Prism Default: plays, about 60 fps, and the engine's x87 check never fired in about 5 minutes. [`rtx/RESULTS.md`](rtx/RESULTS.md) | Waiting for the DGX column. If the DGX failure stands, the x87 stop is not intrinsic to the game on this GPU family |
 
 Per-platform results: [`dgx/RESULTS.md`](dgx/RESULTS.md), [`rtx/RESULTS.md`](rtx/RESULTS.md).
