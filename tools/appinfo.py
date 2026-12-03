@@ -1,5 +1,23 @@
-import struct
-P="/home/aharmon/.local/share/Steam/appcache/appinfo.vdf"
+import os, struct, sys
+
+def steam_root():
+    """Where Steam lives. This file once hardcoded one user's Linux path, so it could not run for
+    anyone else, or on Windows (the RTX Spark session used a patched copy, 2026-12-02).
+    Order: $STEAM (the variable every tool here uses), the Windows registry, the Linux default."""
+    env = os.environ.get("STEAM")
+    if env: return env
+    if os.name == "nt":
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as k:
+                return winreg.QueryValueEx(k, "SteamPath")[0]
+        except OSError:
+            pass
+    return os.path.expanduser("~/.local/share/Steam")
+
+P=os.path.join(steam_root(), "appcache", "appinfo.vdf")
+if not os.path.isfile(P):
+    sys.exit(f"appinfo.py: no appinfo.vdf at {P} (set STEAM= to the Steam folder)")
 d=open(P,'rb').read()
 stroff=struct.unpack_from('<q',d,8)[0]
 n=struct.unpack_from('<I',d,stroff)[0]
